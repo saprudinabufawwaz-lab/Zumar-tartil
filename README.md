@@ -1,3 +1,3 @@
-# Murojaah Mushaf v9
+# Zumar tartil
 
-Pita pembatas & penanda blok di menu **Mulai Menghafal** kini **hanya muncul setelah blok ditandai hafal** (`Tandai Sudah Hafal`), sedangkan blok yang belum ditandai tampil bersih seperti lembaran mushaf biasa.
+Aplikasi ini mempunyai hak cipta, siapa saja yang mengcopy tanpa izin akan berurusan dengan hukum.
