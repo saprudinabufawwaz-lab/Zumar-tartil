@@ -1324,358 +1324,124 @@
       "الْجُزْءُ السَّادِسُ وَالْعِشْرُونَ", "الْجُزْءُ السَّابِعُ وَالْعِشْرُونَ", "الْجُزْءُ الثَّامِنُ وَالْعِشْرُونَ", "الْجُزْءُ التَّاسِعُ وَالْعِشْرُونَ", "الْجُزْءُ الثَّلَاثُونَ"
     ];
 
-    function colorizeTajwidSegments(arabicText) {
-      if (!arabicText) return "";
+  const TAJWID_RULE_DEFINITIONS = [
+      {
+        key: "merah",
+        cls: "tajwid-merah",
+        colorVar: "var(--tajwid-merah)",
+        label: "Merah",
+        rule: "Idgham Bilaghunnah / Mutamasilain / Mutajanisain / Mutaqaribain",
+        patterns: [
+          /(?:نْ?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[لر][ّ]?[^\s]*/gu,
+          /(?:قَد|لَقَد)\s*تَّ[^\s]*/gu,
+          /(?:إِذ|اِذ)\s*ذَّ[^\s]*/gu,
+          /(?:بَل|قُل)\s*رَّ[^\s]*/gu,
+          /(?:أُجِيبَت|أَثْقَلَت)\s*دَّ[^\s]*/gu,
+          /يَلْهَث\s*ذَّ[^\s]*/gu,
+          /ارْكَب\s*مَّ[^\s]*/gu
+        ]
+      },
+      {
+        key: "pink",
+        cls: "tajwid-pink",
+        colorVar: "var(--tajwid-pink)",
+        label: "Pink",
+        rule: "Ghunnah / Idgham Bighunnah / Idgham Mimi / Mad Lazim / Mad Farq",
+        patterns: [
+          /[^\s]*[نم]ّ[^\s]*/gu,
+          /(?:نْ?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[ينمو][ّ]?[^\s]*/gu,
+          /[^\s]*مْ?\s+مِ?ّ?[^\s]*/gu,
+          /[^\s]*[اويٰ]ٓ[^\s]*[ّْ][^\s]*/gu
+        ]
+      },
+      {
+        key: "hijau",
+        cls: "tajwid-hijau",
+        colorVar: "var(--tajwid-hijau)",
+        label: "Hijau",
+        rule: "Ikhfa Haqiqi / Ikhfa Syafawi / Mad Jaiz Munfashil / Mad Silah Thawilah",
+        patterns: [
+          /(?:نْ?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[تثجدذزسشصضطظفقك][^\s]*/gu,
+          /[^\s]*مْ?\s+ب[^\s]*/gu,
+          /[^\s]*[اويٰۦۥ]ٓ\s+[أإآٱء][^\s]*/gu
+        ]
+      },
+      {
+        key: "biru",
+        cls: "tajwid-biru",
+        colorVar: "var(--tajwid-biru)",
+        label: "Biru",
+        rule: "Iqlab / Mad Wajib Muttashil",
+        patterns: [
+          /(?:ن[ْۭۢ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲۭۢ]?\s*ب[^\s]*/gu,
+          /[^\s]*[اويٰ]ٓ[ءأإؤئ][^\s]*/gu
+        ]
+      },
+      {
+        key: "ungu",
+        cls: "tajwid-ungu",
+        colorVar: "var(--tajwid-ungu)",
+        label: "Ungu",
+        rule: "Qalqalah (Sughra & Kubra)",
+        patterns: [
+          /[^\s]*[قطبجد]ْ[^\s]*/gu
+        ]
+      }
+    ];
 
-      const rules = [
-        { cls: "tajwid-merah", regex: /(مِنْ\s*لَّ[^\s]*|مِنْ\s*رَّ[^\s]*|[ًٌٍ]\s*لَّ[^\s]*|[ًٌٍ]\s*رَّ[^\s]*|قَدْ\s*تَّ[^\s]*|إِذْ\s*ذَّ[^\s]*|بَلْ\s*رَّ[^\s]*)/g },
-        { cls: "tajwid-pink", regex: /(نّ[^\s]*|مّ[^\s]*|مِنْ\s*[وَي][ّ]?[^\s]*|[ًٌٍ]\s*[وَي][ّ]?[^\s]*|مِمْ\s*بِ[^\s]*|الْحَاقَّةُ|الضَّالِّينَ|ءَآلْآنَ)/g },
-        { cls: "tajwid-hijau", regex: /(مِنْ\s*[تثجدرزسشصضطظفقك][^\s]*|[ًٌٍ]\s*[تثجدرزسشصضطظفقك][^\s]*|تَرْمِيهِمْ\s*بِ[^\s]*|فِي\s*أَنفُسِكُمْ|بِمَا\s*أُنزِلَ|لَهُ\s*مَا)/g },
-        { cls: "tajwid-biru", regex: /(مِنْ\s*بَعْدِ[^\s]*|[ًٌٍ]\s*ب[^\s]*|جَاءَ[^\s]*|أُولَٰئِكَ|السَّمَاءِ|الْمَلَائِكَةِ)/g },
-        { cls: "tajwid-ungu", regex: /([^\s]*[قطبجد]ْ[^\s]*)/g }
-      ];
-
+    function findTajwidMatches(arabicText) {
       const matches = [];
-      rules.forEach((rule) => {
-        const re = new RegExp(rule.regex.source, "g");
-        let m;
-        while ((m = re.exec(arabicText)) !== null) {
-          const start = m.index;
-          const end = start + m[0].length;
-          const overlaps = matches.some((item) => start < item.end && end > item.start);
-          if (!overlaps) matches.push({ start, end, cls: rule.cls, text: m[0] });
-        }
+      if (!arabicText) return matches;
+
+      TAJWID_RULE_DEFINITIONS.forEach((def) => {
+        def.patterns.forEach((rx) => {
+          const re = new RegExp(rx.source, rx.flags);
+          let m;
+          while ((m = re.exec(arabicText)) !== null) {
+            const rawHit = m[0];
+            if (!rawHit || !rawHit.trim()) continue;
+            const start = m.index;
+            const end = start + rawHit.length;
+            const overlaps = matches.some((item) => start < item.end && end > item.start);
+            if (!overlaps) {
+              matches.push({
+                start,
+                end,
+                key: def.key,
+                cls: def.cls,
+                colorVar: def.colorVar,
+                label: def.label,
+                rule: def.rule,
+                text: rawHit.trim()
+              });
+            }
+          }
+        });
       });
 
       matches.sort((a, b) => a.start - b.start);
+      return matches;
+    }
+
+    function colorizeTajwidSegments(arabicText) {
+      if (!arabicText) return "";
+      const matches = findTajwidMatches(arabicText);
       let cursor = 0;
       const parts = [];
+
       matches.forEach((item) => {
         if (item.start > cursor) {
           parts.push(`<span class="tajwid-hitam quran-text">${arabicText.slice(cursor, item.start)}</span>`);
         }
-        parts.push(`<span class="${item.cls} quran-text">${item.text}</span>`);
+        parts.push(`<span class="${item.cls} quran-text">${arabicText.slice(item.start, item.end)}</span>`);
         cursor = item.end;
       });
+
       if (cursor < arabicText.length) {
         parts.push(`<span class="tajwid-hitam quran-text">${arabicText.slice(cursor)}</span>`);
       }
       return parts.join("");
     }
-
-    const QuranMushafService = {
-      pageCache: {},
-      surahCache: {},
-      qariFolder: "Alafasy_128kbps",
-      qariLabel: "Mishary Rashid Alafasy",
-
-      setQari(folder, label) {
-        if (folder) this.qariFolder = folder;
-        if (label) this.qariLabel = label;
-      },
-
-      pad3(num) { return String(num).padStart(3, "0"); },
-
-      toArabicDigits(num) {
-        const map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-        return String(num).split("").map((ch) => (/[0-9]/.test(ch) ? map[Number(ch)] : ch)).join("");
-      },
-
-      buildAudioUrl(surahNum, ayahNum) {
-        return `https://everyayah.com/data/${this.qariFolder}/${this.pad3(surahNum)}${this.pad3(ayahNum)}.mp3`;
-      },
-
-      stripHtml(html) { return html ? html.replace(/<[^>]+>/g, "").trim() : ""; },
-
-      detectBasicTajwid(arabicText) {
-        const rules = [];
-        if (/[نّمّ]/.test(arabicText)) rules.push("Ghunnah / Idgham Bighunnah / Mimi (Pink)");
-        if (/مِنْ\s*[لر]|[ًٌٍ]\s*[لر]/.test(arabicText)) rules.push("Idgham Bilaghunnah / Mutajanisain / Mutaqaribain (Merah)");
-        if (/مِنْ\s*[تثجدرزسشصضطظفقك]|تَرْمِيهِمْ\s*بِ/.test(arabicText)) rules.push("Ikhfa Haqiqi / Syafawi / Mad Jaiz (Hijau)");
-        if (/مِنْ\s*بَعْدِ|جَاءَ|أُولَٰئِكَ/.test(arabicText)) rules.push("Iqlab / Mad Wajib Muttashil (Biru)");
-        if (/[قطبجد]ْ/.test(arabicText)) rules.push("Qalqalah (Ungu)");
-        if (!rules.length) rules.push("Hukum / bacaan lainnya (Hitam)");
-        return rules;
-      },
-
-      getSurahMeta(surahNumber) {
-        return SURAH_INDEX_114.find((s) => s.number === Number(surahNumber)) || SURAH_INDEX_114[11];
-      },
-
-      getFallbackPageData(pageNumber) {
-        const page = Math.min(604, Math.max(1, Number(pageNumber) || 6));
-        const surah = SURAH_INDEX_114.find((s) => s.startPage >= page)
-          ? [...SURAH_INDEX_114].reverse().find((s) => s.startPage <= page) || SURAH_INDEX_114[0]
-          : SURAH_INDEX_114[11];
-
-        const sampleLines = [
-          { lineNumber: 1, segments: [{ verseKey: "2:30", surahNumber: 2, ayah: 30, text: "وَإِذْ قَالَ رَبُّكَ لِلْمَلَائِكَةِ إِنِّي جَاعِلٌ فِي الْأَرْضِ خَلِيفَةً", isEnd: false }] },
-          { lineNumber: 2, segments: [{ verseKey: "2:30", surahNumber: 2, ayah: 30, text: "قَالُوا أَتَجْعَلُ فِيهَا مَنْ يُفْسِدُ فِيهَا وَيَسْفِكُ الدِّمَاءَ وَنَحْنُ", isEnd: false }] },
-          { lineNumber: 3, segments: [{ verseKey: "2:30", surahNumber: 2, ayah: 30, text: "نُسَبِّحُ بِحَمْدِكَ وَنُقَدِّسُ لَكَ قَالَ إِنِّي أَعْلَمُ مَا لَا تَعْلَمُونَ", isEnd: false }, { verseKey: "2:30", surahNumber: 2, ayah: 30, text: "﴿٣٠﴾", isEnd: true }] },
-          { lineNumber: 4, segments: [{ verseKey: "2:31", surahNumber: 2, ayah: 31, text: "وَعَلَّمَ آدَمَ الْأَسْمَاءَ كُلَّهَا ثُمَّ عَرَضَهُمْ عَلَى الْمَلَائِكَةِ", isEnd: false }] },
-          { lineNumber: 5, segments: [{ verseKey: "2:31", surahNumber: 2, ayah: 31, text: "فَقَالَ أَنْبِئُونِي بِأَسْمَاءِ هَٰؤُلَاءِ إِنْ كُنْتُمْ صَادِقِينَ", isEnd: false }, { verseKey: "2:31", surahNumber: 2, ayah: 31, text: "﴿٣١﴾", isEnd: true }] },
-          { lineNumber: 6, segments: [{ verseKey: "2:32", surahNumber: 2, ayah: 32, text: "قَالُوا سُبْحَانَكَ لَا عِلْمَ لَنَا إِلَّا مَا عَلَّمْتَنَا", isEnd: false }, { verseKey: "2:32", surahNumber: 2, ayah: 32, text: "﴿٣٢﴾", isEnd: true }] },
-          { lineNumber: 7, segments: [{ verseKey: "2:33", surahNumber: 2, ayah: 33, text: "قَالَ يَا آدَمُ أَنْبِئْهُمْ بِأَسْمَائِهِمْ فَلَمَّا أَنْبَأَهُمْ بِأَسْمَائِهِمْ", isEnd: false }] },
-          { lineNumber: 8, segments: [{ verseKey: "2:33", surahNumber: 2, ayah: 33, text: "قَالَ أَلَمْ أَقُلْ لَكُمْ إِنِّي أَعْلَمُ غَيْبَ السَّمَاوَاتِ وَالْأَرْضِ", isEnd: false }, { verseKey: "2:33", surahNumber: 2, ayah: 33, text: "﴿٣٣﴾", isEnd: true }] },
-          { lineNumber: 9, segments: [{ verseKey: "2:34", surahNumber: 2, ayah: 34, text: "وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا إِبْلِيسَ", isEnd: false }, { verseKey: "2:34", surahNumber: 2, ayah: 34, text: "﴿٣٤﴾", isEnd: true }] },
-          { lineNumber: 10, segments: [{ verseKey: "2:35", surahNumber: 2, ayah: 35, text: "وَقُلْنَا يَا آدَمُ اسْكُنْ أَنْتَ وَزَوْجُكَ الْجَنَّةَ", isEnd: false }] },
-          { lineNumber: 11, segments: [{ verseKey: "2:35", surahNumber: 2, ayah: 35, text: "وَكُلَا مِنْهَا رَغَدًا حَيْثُ شِئْتُمَا وَلَا تَقْرَبَا هَٰذِهِ الشَّجَرَةَ", isEnd: false }, { verseKey: "2:35", surahNumber: 2, ayah: 35, text: "﴿٣٥﴾", isEnd: true }] },
-          { lineNumber: 12, segments: [{ verseKey: "2:36", surahNumber: 2, ayah: 36, text: "فَأَزَلَّهُمَا الشَّيْطَانُ عَنْهَا فَأَخْرَجَهُمَا مِمَّا كَانَا فِيهِ", isEnd: false }, { verseKey: "2:36", surahNumber: 2, ayah: 36, text: "﴿٣٦﴾", isEnd: true }] },
-          { lineNumber: 13, segments: [{ verseKey: "2:37", surahNumber: 2, ayah: 37, text: "فَتَلَقَّىٰ آدَمُ مِنْ رَبِّهِ كَلِمَاتٍ فَتَابَ عَلَيْهِ", isEnd: false }, { verseKey: "2:37", surahNumber: 2, ayah: 37, text: "﴿٣٧﴾", isEnd: true }] },
-          { lineNumber: 14, segments: [{ verseKey: "2:38", surahNumber: 2, ayah: 38, text: "قُلْنَا اهْبِطُوا مِنْهَا جَمِيعًا فَإِمَّا يَأْتِيَنَّكُمْ مِنِّي هُدًى", isEnd: false }, { verseKey: "2:38", surahNumber: 2, ayah: 38, text: "﴿٣٨﴾", isEnd: true }] },
-          { lineNumber: 15, segments: [{ verseKey: "2:39", surahNumber: 2, ayah: 39, text: "وَالَّذِينَ كَفَرُوا وَكَذَّبُوا بِآيَاتِنَا أُولَٰئِكَ أَصْحَابُ النَّارِ", isEnd: false }, { verseKey: "2:39", surahNumber: 2, ayah: 39, text: "﴿٣٩﴾", isEnd: true }] }
-        ];
-
-        const versesMap = {};
-        for (let a = 30; a <= 39; a++) {
-          const key = `2:${a}`;
-          const arabic = sampleLines
-            .filter((ln) => ln.segments.some((s) => s.verseKey === key && !s.isEnd))
-            .map((ln) => ln.segments.filter((s) => s.verseKey === key && !s.isEnd).map((s) => s.text).join(" "))
-            .join(" ");
-          versesMap[key] = {
-            verseKey: key, surahNumber: 2, surahName: "QS. Al-Baqarah", surahArabic: "سُورَةُ الْبَقَرَةِ",
-            ayah: a, arabic, translation: "Terjemahan ayat ditampilkan saat terhubung jaringan Quran.com API.",
-            audioUrl: this.buildAudioUrl(2, a), tajwid: this.detectBasicTajwid(arabic)
-          };
-        }
-
-        return {
-          page, juz: surah.juz, juzArabic: JUZ_ARABIC_NAMES[surah.juz] || JUZ_ARABIC_NAMES[1],
-          surahNumber: surah.number, surahName: surah.name, surahArabic: surah.arabicName,
-          versesMap, lines: sampleLines
-        };
-      },
-
-      async fetchMushafPage(pageNumber) {
-        const page = Math.min(604, Math.max(1, Number(pageNumber) || 6));
-        if (this.pageCache[page]) return { source: "Cache Memori", data: this.pageCache[page] };
-
-        const storageKey = `zumar_tartil_page_v1_${page}`;
-        try {
-          const saved = localStorage.getItem(storageKey);
-          if (saved) {
-            const parsed = JSON.parse(saved);
-            if (parsed && Array.isArray(parsed.lines) && parsed.lines.length) {
-              this.pageCache[page] = parsed;
-              return { source: "Cache Lokal", data: parsed };
-            }
-          }
-        } catch (_) {}
-
-        try {
-          const url = `https://api.quran.com/api/v4/verses/by_page/${page}?language=id&words=true&word_fields=text_uthmani,line_number&fields=text_uthmani,verse_key,juz_number,page_number&translations=33&per_page=50`;
-          const resp = await fetch(url);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const json = await resp.json();
-          const rawVerses = json.verses || [];
-
-          const versesMap = {};
-          const linesMap = {};
-          for (let l = 1; l <= 15; l++) linesMap[l] = [];
-
-          let pageJuz = 1;
-          let firstSurahNum = 1;
-
-          rawVerses.forEach((v, vIdx) => {
-            const [sStr, aStr] = (v.verse_key || "1:1").split(":");
-            const surahNum = Number(sStr);
-            const ayahNum = Number(aStr);
-            if (vIdx === 0) { pageJuz = v.juz_number || 1; firstSurahNum = surahNum; }
-
-            const surahMeta = this.getSurahMeta(surahNum);
-            const transObj = (v.translations && v.translations[0]) || {};
-            const translationId = this.stripHtml(transObj.text || "");
-            const fullArabic = v.text_uthmani || "";
-
-            versesMap[v.verse_key] = {
-              verseKey: v.verse_key, surahNumber: surahNum, surahName: surahMeta.name,
-              surahArabic: surahMeta.arabicName, ayah: ayahNum, arabic: fullArabic,
-              translation: translationId, audioUrl: this.buildAudioUrl(surahNum, ayahNum),
-              tajwid: this.detectBasicTajwid(fullArabic)
-            };
-
-            (v.words || []).forEach((w) => {
-              const ln = Math.min(15, Math.max(1, Number(w.line_number) || 1));
-              const isEnd = w.char_type_name === "end";
-              const wordText = isEnd ? `﴿${this.toArabicDigits(ayahNum)}﴾` : (w.text_uthmani || "");
-              const lineItems = linesMap[ln];
-              const prevItem = lineItems[lineItems.length - 1];
-              if (prevItem && prevItem.verseKey === v.verse_key && !isEnd && !prevItem.isEnd) {
-                prevItem.text += ` ${wordText}`;
-              } else {
-                lineItems.push({ verseKey: v.verse_key, surahNumber: surahNum, ayah: ayahNum, text: wordText, isEnd });
-              }
-            });
-          });
-
-          const lines = [];
-          for (let l = 1; l <= 15; l++) {
-            if (linesMap[l].length > 0) lines.push({ lineNumber: l, segments: linesMap[l] });
-          }
-
-          const firstMeta = this.getSurahMeta(firstSurahNum);
-          const pageData = {
-            page, juz: pageJuz, juzArabic: JUZ_ARABIC_NAMES[pageJuz] || JUZ_ARABIC_NAMES[1],
-            surahNumber: firstSurahNum, surahName: firstMeta.name, surahArabic: firstMeta.arabicName,
-            versesMap, lines
-          };
-
-          this.pageCache[page] = pageData;
-          try { localStorage.setItem(storageKey, JSON.stringify(pageData)); } catch (_) {}
-          return { source: "Mushaf Madinah API", data: pageData };
-        } catch (_) {
-          const fallback = this.getFallbackPageData(page);
-          this.pageCache[page] = fallback;
-          return { source: "Mode Offline", data: fallback };
-        }
-      },
-
-      async fetchSurahVerses(surahNumber) {
-        const num = Number(surahNumber);
-        if (this.surahCache[num]) {
-          return this.surahCache[num].map((v) => ({ ...v, audioUrl: this.buildAudioUrl(num, v.ayah) }));
-        }
-        try {
-          const url = `https://api.quran.com/api/v4/verses/by_chapter/${num}?language=id&words=false&fields=text_uthmani,page_number,juz_number&per_page=300`;
-          const resp = await fetch(url);
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          const json = await resp.json();
-          const mapped = (json.verses || []).map((item, idx) => {
-            const ayahNum = item.verse_number || idx + 1;
-            return { ayah: ayahNum, arabic: item.text_uthmani || "", audioUrl: this.buildAudioUrl(num, ayahNum) };
-          });
-          if (mapped.length) {
-            this.surahCache[num] = mapped;
-            return mapped;
-          }
-        } catch (_) {}
-
-        const meta = this.getSurahMeta(num);
-        const fallbackVerses = Array.from({ length: meta.ayahCount }, (_, idx) => {
-          const a = idx + 1;
-          return { ayah: a, arabic: `${BASMALAH_TEXT} ﴿${this.toArabicDigits(a)}﴾`, audioUrl: this.buildAudioUrl(num, a) };
-        });
-        this.surahCache[num] = fallbackVerses;
-        return fallbackVerses;
-      }
-    };
-
-    const QuranSpeechEngine = {
-      recognition: null,
-      isSupported: false,
-      isListening: false,
-      keepAlive: false,
-
-      normalizeArabic(text) {
-        if (!text) return "";
-        return text
-          .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-          .replace(/\u0640/g, "")
-          .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
-          .replace(/[^\u0621-\u064A\s]/g, "").replace(/\s+/g, " ").trim();
-      },
-
-      levenshtein(a, b) {
-        const m = a.length, n = b.length;
-        if (!m) return n; if (!n) return m;
-        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-        for (let i = 0; i <= m; i++) dp[i][0] = i;
-        for (let j = 0; j <= n; j++) dp[0][j] = j;
-        for (let i = 1; i <= m; i++) {
-          for (let j = 1; j <= n; j++) {
-            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-          }
-        }
-        return dp[m][n];
-      },
-
-      wordSimilarity(spokenWord, targetWord) {
-        const sN = this.normalizeArabic(spokenWord);
-        const tN = this.normalizeArabic(targetWord);
-        if (!tN) return 100; if (!sN) return 0;
-        if (sN === tN || sN.includes(tN) || tN.includes(sN)) return 100;
-        const dist = this.levenshtein(sN, tN);
-        return Math.round(Math.max(0, 1 - dist / Math.max(sN.length, tN.length)) * 100);
-      },
-
-      evaluateWords(spokenArabic, targetArabic) {
-        const targetWords = (targetArabic || "").trim().split(/\s+/).filter(Boolean);
-        const spokenWords = (spokenArabic || "").trim().split(/\s+/).filter(Boolean);
-        return targetWords.map((tw, idx) => ({ word: tw, isWrong: this.wordSimilarity(spokenWords[idx] || "", tw) < 65 }));
-      },
-
-      similarityScore(spokenArabic, targetArabic) {
-        const wordsEval = this.evaluateWords(spokenArabic, targetArabic);
-        if (!wordsEval.length) return 0;
-        return Math.round((wordsEval.filter((w) => !w.isWrong).length / wordsEval.length) * 100);
-      },
-
-      init({ onResult, onInterim, onError, onEnd }) {
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRec) { this.isSupported = false; return false; }
-
-        this.isSupported = true;
-        this.recognition = new SpeechRec();
-        this.recognition.lang = "ar-SA";
-        this.recognition.continuous = true;
-        this.recognition.interimResults = true;
-        this.recognition.maxAlternatives = 3;
-
-        this.recognition.onresult = (event) => {
-          let interimText = "";
-          let finalAlts = [];
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const res = event.results[i];
-            if (res.isFinal) {
-              for (let j = 0; j < res.length; j++) finalAlts.push(res[j].transcript);
-            } else {
-              interimText += res[0].transcript;
-            }
-          }
-          if (interimText && onInterim) onInterim(interimText);
-          if (finalAlts.length && onResult) onResult(finalAlts);
-        };
-
-        this.recognition.onerror = (event) => {
-          if ((event.error === "no-speech" || event.error === "aborted") && this.keepAlive) return;
-          this.isListening = false;
-          if (onError) onError(event.error);
-        };
-
-        this.recognition.onend = () => {
-          this.isListening = false;
-          if (this.keepAlive) {
-            setTimeout(() => {
-              if (!this.keepAlive) return;
-              try { this.recognition.start(); this.isListening = true; } catch (_) {}
-            }, 160);
-            return;
-          }
-          if (onEnd) onEnd();
-        };
-
-        return true;
-      },
-
-      start(keepAliveMode = true) {
-        if (!this.isSupported || !this.recognition) return false;
-        this.keepAlive = keepAliveMode;
-        if (this.isListening) return true;
-        try { this.recognition.start(); this.isListening = true; return true; } catch (_) { return false; }
-      },
-
-      stop() {
-        this.keepAlive = false;
-        if (!this.isSupported || !this.recognition) return;
-        try { this.recognition.stop(); } catch (_) {}
-        this.isListening = false;
-      }
-    };
-
-    const STORAGE_KEY = "zumar_tartil_state_v1";
-
     function getTodayKey() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -2066,6 +1832,32 @@
       return items;
     }
 
+  function buildVerseTajwidItems(verse) {
+      const rawArabic = verse?.arabic || "";
+      const arabic = rawArabic.replace(/﴿[٠-٩0-9]+﴾/g, "").trim();
+      if (!arabic) return [];
+
+      const matches = findTajwidMatches(arabic);
+      const grouped = new Map();
+
+      matches.forEach((m) => {
+        if (!grouped.has(m.key)) {
+          grouped.set(m.key, {
+            colorVar: m.colorVar,
+            label: m.label,
+            rule: m.rule,
+            examples: []
+          });
+        }
+        const entry = grouped.get(m.key);
+        if (!entry.examples.includes(m.text) && entry.examples.length < 5) {
+          entry.examples.push(m.text);
+        }
+      });
+
+      return Array.from(grouped.values());
+    }
+
     function updateBacaBottomDrawer() {
       const pageData = appState.baca.pageData;
       const drawer = document.getElementById("bacaBottomDrawer");
@@ -2084,18 +1876,27 @@
       const tajwidItems = buildVerseTajwidItems(verse);
       const tajwidBox = document.getElementById("bacaDrawerTajwidBox");
       tajwidBox.innerHTML = `
-        <strong>Tajwid Ayat ${verse.ayah} (${verse.surahName}):</strong>
-        <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
-          ${tajwidItems
-            .map(
-              (item) => `
-                <div style="display:flex;align-items:center;gap:7px;font-size:0.77rem;">
-                  <span style="width:10px;height:10px;border-radius:50%;background:${item.colorVar};flex-shrink:0;display:inline-block;"></span>
-                  <span><strong>${item.label}:</strong> ${item.desc}</span>
-                </div>
-              `
-            )
-            .join("")}
+        <strong>Tajwid Spesifik Ayat ${verse.ayah} (${verse.surahName}):</strong>
+        <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px;">
+          ${
+            tajwidItems.length
+              ? tajwidItems
+                  .map(
+                    (item) => `
+                      <div style="display:flex;align-items:flex-start;gap:8px;font-size:0.77rem;">
+                        <span style="width:10px;height:10px;border-radius:50%;background:${item.colorVar};flex-shrink:0;margin-top:4px;display:inline-block;"></span>
+                        <div>
+                          <div><strong>${item.label}:</strong> ${item.rule}</div>
+                          <div class="quran-text" dir="rtl" style="font-size:1.05rem;margin-top:2px;">
+                            Contoh di ayat ini: ${item.examples.join(" • ")}
+                          </div>
+                        </div>
+                      </div>
+                    `
+                  )
+                  .join("")
+              : `<div style="font-size:0.77rem;">Tidak ada pola tajwid khusus yang terdeteksi pada ayat ini.</div>`
+          }
         </div>
       `;
 
