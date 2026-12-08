@@ -825,14 +825,6 @@
           </div>
         </div>
 
-        <div class="tajwid-legend-strip">
-          <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-merah)"></span>Merah: Idgham bilaghunnah, mutamasilain, mutajanisain, mutaqaribain</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-pink)"></span>Pink: Idgham bighunnah, idgham mimi, ghunnah, mad lazim, mad farq</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-hijau)"></span>Hijau: Ikhfa haqiqi/syafawi, mad jaiz munfashil, mad silah thawilah</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-biru)"></span>Biru: Iqlab, mad wajib muttashil</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-ungu)"></span>Ungu: Qalqalah</span>
-          <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-hitam)"></span>Hitam: Hukum lainnya</span>
-        </div>
 
         <div class="mushaf-frame-outer">
           <div class="mushaf-frame-inner">
@@ -2024,10 +2016,63 @@
 
       updateBacaBottomDrawer();
     }
+ function buildVerseTajwidItems(verse) {
+      const arabic = verse?.arabic || "";
+      const items = [];
+
+      if (/مِنْ\s*[لر]|[ًٌٍ]\s*[لر]|قَدْ\s*تَّ|إِذْ\s*ذَّ|بَلْ\s*رَّ/.test(arabic)) {
+        items.push({
+          colorVar: "var(--tajwid-merah)",
+          label: "Merah",
+          desc: "Idgham bilaghunnah, mutamasilain, mutajanisain, atau mutaqaribain"
+        });
+      }
+      if (/[نّ]|مّ|مِنْ\s*[وَي]|[ًٌٍ]\s*[وَي]|مِمْ\s*بِ|الْحَاقَّةُ|الضَّالِّينَ|ءَآلْآنَ/.test(arabic)) {
+        items.push({
+          colorVar: "var(--tajwid-pink)",
+          label: "Pink",
+          desc: "Idgham bighunnah, idgham mimi, ghunnah, mad lazim, atau mad farq"
+        });
+      }
+      if (/مِنْ\s*[تثجدرزسشصضطظفقك]|[ًٌٍ]\s*[تثجدرزسشصضطظفقك]|تَرْمِيهِمْ\s*بِ|فِي\s*أَنفُسِكُمْ|بِمَا\s*أُنزِلَ|لَهُ\s*مَا/.test(arabic)) {
+        items.push({
+          colorVar: "var(--tajwid-hijau)",
+          label: "Hijau",
+          desc: "Ikhfa haqiqi/syafawi, mad jaiz munfashil, atau mad silah thawilah"
+        });
+      }
+      if (/مِنْ\s*بَعْدِ|[ًٌٍ]\s*ب|جَاءَ|أُولَٰئِكَ|السَّمَاءِ|الْمَلَائِكَةِ/.test(arabic)) {
+        items.push({
+          colorVar: "var(--tajwid-biru)",
+          label: "Biru",
+          desc: "Iqlab atau mad wajib muttashil"
+        });
+      }
+      if (/[قطبجد]ْ/.test(arabic)) {
+        items.push({
+          colorVar: "var(--tajwid-ungu)",
+          label: "Ungu",
+          desc: "Qalqalah"
+        });
+      }
+      if (!items.length || arabic.trim().length > 0) {
+        items.push({
+          colorVar: "var(--tajwid-hitam)",
+          label: "Hitam",
+          desc: "Hukum bacaan / mad thabi'i / tanda waqaf lainnya pada ayat ini"
+        });
+      }
+
+      return items;
+    }
+
     function updateBacaBottomDrawer() {
       const pageData = appState.baca.pageData;
       const drawer = document.getElementById("bacaBottomDrawer");
-      if (!pageData || !appState.baca.selectedVerseKey) { drawer.classList.add("hidden"); return; }
+      if (!pageData || !appState.baca.selectedVerseKey) {
+        drawer.classList.add("hidden");
+        return;
+      }
       const verse = pageData.versesMap[appState.baca.selectedVerseKey];
       if (!verse) return;
 
@@ -2035,13 +2080,28 @@
       document.getElementById("bacaDrawerTag").textContent = `${verse.surahName} • Ayat ${verse.ayah}`;
       document.getElementById("bacaDrawerTranslation").textContent =
         `( ${verse.ayah} ) ${verse.translation || "Terjemahan tersedia saat terhubung internet."}`;
-      document.getElementById("bacaDrawerTajwidBox").innerHTML = `
-        <strong>Hukum Tajwid Ayat ${verse.ayah}:</strong>
-        <ul style="margin:4px 0 0;padding-left:18px;">${(verse.tajwid || []).map((t) => `<li>${t}</li>`).join("")}</ul>
-      `;
-      document.getElementById("bacaDrawerPlayBtn").onclick = () => playMurottalAudio(verse.audioUrl, `${verse.surahName} Ayat ${verse.ayah}`);
-    }
 
+      const tajwidItems = buildVerseTajwidItems(verse);
+      const tajwidBox = document.getElementById("bacaDrawerTajwidBox");
+      tajwidBox.innerHTML = `
+        <strong>Tajwid Ayat ${verse.ayah} (${verse.surahName}):</strong>
+        <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
+          ${tajwidItems
+            .map(
+              (item) => `
+                <div style="display:flex;align-items:center;gap:7px;font-size:0.77rem;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:${item.colorVar};flex-shrink:0;display:inline-block;"></span>
+                  <span><strong>${item.label}:</strong> ${item.desc}</span>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+
+      document.getElementById("bacaDrawerPlayBtn").onclick = () =>
+        playMurottalAudio(verse.audioUrl, `${verse.surahName} Ayat ${verse.ayah}`);
+    }
     /* ---------------- 2. MUROJAAH ---------------- */
     async function loadMenghafalPage(pageNum) {
       const safePage = Math.min(604, Math.max(1, Number(pageNum) || 6));
