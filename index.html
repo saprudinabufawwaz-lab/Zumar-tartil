@@ -253,6 +253,137 @@
     .page-stepper-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .stepper-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-align: center; }
 
+    .mushaf-frame-outer {
+      border-radius: 14px; overflow: hidden; box-shadow: var(--card-shadow);
+      border: 1.5px solid var(--mushaf-line); background: var(--mushaf-bg);
+    }
+    .mushaf-frame-inner { background-color: var(--mushaf-bg); padding: 10px 12px 10px; }
+    .mushaf-top-header {
+      display: flex; align-items: center; justify-content: space-between; padding: 6px 10px;
+      margin-bottom: 8px; border-bottom: 1px solid var(--mushaf-line); font-size: 1rem; font-weight: 700; color: var(--mushaf-accent);
+    }
+    .mushaf-top-page-num { padding: 1px 10px; border-radius: 999px; border: 1px solid var(--mushaf-line); background: var(--bg-soft); font-size: 0.85rem; color: var(--text-main); }
+    .mushaf-page-canvas { padding: 4px 6px; min-height: 495px; display: flex; flex-direction: column; justify-content: space-between; background: var(--mushaf-bg); }
+    .mushaf-line-row { font-size: clamp(1.15rem, 2.9vw, 1.48rem); line-height: 2.08; text-align: justify; text-align-last: justify; padding: 2px 2px; border-bottom: 1px solid var(--mushaf-line); }
+    .mushaf-line-row:last-child { border-bottom: none; }
+    .mushaf-ayah-span { cursor: pointer; border-radius: 4px; padding: 1px 2px; }
+    .mushaf-ayah-span.selected-ayah { background-color: var(--mushaf-highlight); }
+    .ayah-end-ornament { font-size: 0.92em; color: var(--mushaf-accent); }
+
+    .surah-divider-banner { margin: 6px 0 4px; padding: 8px 12px; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--mushaf-line); text-align: center; }
+    .surah-divider-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    .surah-divider-num-badge { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--brand-blue-soft); color: var(--brand-blue); }
+    .surah-divider-title { font-size: 1.08rem; font-weight: 700; color: var(--mushaf-accent); }
+    .surah-divider-meaning { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+    .surah-divider-basmalah-center { font-size: 1.12rem; line-height: 1.85; text-align: center; color: var(--text-main); padding-top: 4px; border-top: 1px dashed var(--mushaf-line); }
+
+    .five-blocks-mode { gap: 7px; padding: 4px 2px; }
+    .hafal-five-block { position: relative; border-radius: 10px; padding: 6px 10px; border: 1px solid transparent; cursor: pointer; }
+    .hafal-five-block.block-tint-0 { background: rgba(21, 78, 168, 0.055); border-color: rgba(21, 78, 168, 0.14); }
+    .hafal-five-block.block-tint-1 { background: rgba(15, 138, 95, 0.065); border-color: rgba(15, 138, 95, 0.16); }
+    .hafal-five-block.block-tint-2 { background: rgba(180, 120, 24, 0.07); border-color: rgba(180, 120, 24, 0.16); }
+    .hafal-five-block.block-tint-3 { background: rgba(109, 40, 217, 0.055); border-color: rgba(109, 40, 217, 0.14); }
+    .hafal-five-block.block-tint-4 { background: rgba(14, 116, 144, 0.065); border-color: rgba(14, 116, 144, 0.16); }
+    .hafal-block-ribbon-row { display: none; }
+    .hafal-five-block.memorized-block { background: rgba(22, 163, 74, 0.12); border: 1.5px solid #16a34a; padding-right: 14px; }
+    .hafal-five-block.memorized-block .hafal-block-ribbon-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .block-ribbon-tag { display: inline-flex; align-items: center; gap: 4px; background: #16a34a; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.65rem; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+    .block-status-flag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.67rem; font-weight: 800; color: #15803d; }
+    .hafal-five-block .mushaf-line-row { border-bottom: none; line-height: 1.92; }
+
+    .murojaah-history-box { margin-top: 12px; background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 18px; padding: 13px 14px; box-shadow: var(--card-shadow); }
+    .murojaah-history-list { margin: 6px 0 0; padding-left: 18px; font-size: 0.78rem; color: var(--text-muted); }
+    .murojaah-history-list li { margin-bottom: 4px; }
+
+    .mushaf-bottom-footer { display: flex; justify-content: center; padding: 6px 0 2px; margin-top: 6px; border-top: 1px solid var(--mushaf-line); }
+    .page-medallion { min-width: 48px; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--mushaf-line); background: var(--bg-soft); font-size: 0.9rem; font-weight: 700; text-align: center; }
+
+    .mushaf-bottom-drawer { background: var(--mushaf-drawer); border-top: 1.5px solid var(--mushaf-line); padding: 10px 12px 12px; }
+    .drawer-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    .drawer-circle-btn { width: 24px; height: 24px; border-radius: 50%; border: none; background: #18202c; color: #ffffff; font-size: 0.72rem; cursor: pointer; }
+    .drawer-actions { display: flex; gap: 5px; }
+    .drawer-ayah-tag { font-size: 0.74rem; font-weight: 800; color: var(--brand-blue); }
+    .drawer-translation-text { font-size: 0.85rem; line-height: 1.55; }
+    .drawer-tajwid-detail { margin-top: 7px; padding-top: 7px; border-top: 1px dashed rgba(0, 0, 0, 0.15); font-size: 0.79rem; }
+
+    .mode-switcher-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .mode-tab-btn {
+      border: 1.5px solid var(--border-light); background: var(--bg-soft); color: var(--text-main);
+      border-radius: 12px; padding: 9px 10px; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; text-align: center;
+    }
+    .mode-tab-btn.active { background: var(--brand-blue); border-color: var(--brand-blue); color: #ffffff; }
+
+    .warm-guide-box {
+      background: linear-gradient(135deg, #eef6ff 0%, #f5f9ff 100%); border: 1px solid #c9def8;
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    html[data-theme="dark"] .warm-guide-box { background: #1b283b; border-color: #2d4363; }
+    .warm-bismillah { font-size: 1.06rem; line-height: 1.7; text-align: center; color: var(--brand-blue); margin-bottom: 6px; }
+    .warm-guide-text { margin: 0; font-size: 0.8rem; line-height: 1.6; color: var(--text-main); }
+
+    .game-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .game-round-counter { font-size: 0.78rem; font-weight: 800; color: var(--text-muted); }
+    .countdown-timer-pill {
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+    }
+
+    .ten-question-progress { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 12px; }
+    .q-seg-bar { height: 6px; border-radius: 99px; background: #d8e1ec; }
+    .q-seg-bar.current { background: var(--brand-blue); height: 7px; }
+    .q-seg-bar.is-correct { background: #22c55e; }
+    .q-seg-bar.is-wrong { background: #ef4444; }
+    .q-seg-bar.is-mixed { background: #f59e0b; }
+
+    .mushaf-stack-wrap {
+      position: relative;
+      padding-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stack-layer-back-1 {
+      position: absolute;
+      top: 0;
+      left: 26px;
+      right: 26px;
+      height: 22px;
+      border-radius: 18px 18px 0 0;
+      background: linear-gradient(180deg, #dce8f8 0%, #e7f0fc 100%);
+      border: 1px solid #c6daf5;
+      z-index: 1;
+    }
+
+    .stack-layer-back-2 {
+      position: absolute;
+      top: 6px;
+      left: 13ptle { font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; }
+    .tip-desc { margin: 0 0 10px; font-size: 0.81rem; color: var(--text-muted); }
+    .tip-compare-box { background: var(--bg-soft); border-radius: 13px; padding: 11px 12px; }
+    .tip-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.75rem; font-weight: 700; margin-bottom: 6px; }
+    .tip-num { background: var(--bg-card); padding: 2px 7px; border-radius: 6px; color: var(--brand-blue); }
+    .tip-ok-pill { background: var(--brand-green-soft); color: var(--brand-green); padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; }
+    .basmalah-proportional { font-size: 1.08rem; line-height: 1.75; text-align: center; padding: 4px 6px; color: var(--text-main); }
+    .tip-caption-center { font-size: 0.75rem; color: var(--text-muted); text-align: center; font-style: italic; margin-top: 4px; }
+
+    .section-top-card {
+      background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 18px;
+      padding: 13px 14px; box-shadow: var(--card-shadow); margin-bottom: 12px;
+    }
+    .mini-kicker { display: block; font-size: 0.71rem; font-weight: 700; color: var(--brand-blue); }
+    .section-heading { margin: 1px 0 0; font-size: 1.15rem; font-weight: 800; }
+    .pill-soft-blue { background: var(--brand-blue-soft); color: var(--brand-blue); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .pill-soft-green { background: var(--brand-green-soft); color: var(--brand-green); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+
+    .filter-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+    .filter-row-3 label, .form-row label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+    .select-clean {
+      width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-light);
+      background: var(--bg-soft); color: var(--text-main); font-family: inherit; font-size: 0.8rem; font-weight: 700;
+    }
+
+    .page-stepper-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .stepper-label { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+
     .tajwid-legend-strip {
       display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 8px 10px; border-radius: 12px;
       background: var(--bg-soft); border: 1px solid var(--border-light); margin-bottom: 10px; font-size: 0.7rem; font-weight: 700;
