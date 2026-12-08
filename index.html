@@ -580,7 +580,6 @@
       color: var(--text-main);
     }
 
-    /* Pembatas Awal Surah: Nama Surah, Nomor, Arti + Basmalah di Tengah */
     .surah-divider-banner {
       margin: 6px 0 4px;
       padding: 8px 12px;
@@ -1176,7 +1175,7 @@
       background: rgba(148, 179, 224, 0.24);
       border: 1.5px dashed rgba(21, 78, 168, 0.28);
       text-align: center;
-      min-height: 48px;
+      min-height: 50px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1185,13 +1184,13 @@
     }
 
     .chain-ayah-slot.active-turn {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 2px solid var(--brand-blue);
       cursor: pointer;
     }
 
     html[data-theme="dark"] .chain-ayah-slot.active-turn {
-      background: rgba(30, 46, 70, 0.92);
+      background: rgba(30, 46, 70, 0.94);
     }
 
     .chain-ayah-slot.hint-shown {
@@ -1201,11 +1200,18 @@
     }
 
     .chain-ayah-slot.answered-evaluated {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1.5px solid rgba(21, 78, 168, 0.22);
       font-size: 1.38rem;
       line-height: 1.95;
       cursor: default;
+    }
+
+    .live-slot-transcript {
+      font-size: 1.32rem;
+      line-height: 1.85;
+      color: var(--brand-blue);
+      font-weight: 700;
     }
 
     .word-ok {
@@ -1268,27 +1274,6 @@
       padding: 14px;
     }
 
-    .stt-live-box {
-      background: var(--bg-soft);
-      border-radius: 10px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .stt-live-box strong {
-      font-size: 1.15rem;
-    }
-
-    .stt-score-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--brand-blue);
-    }
-
     .mic-center-stage {
       display: flex;
       flex-direction: column;
@@ -1303,20 +1288,27 @@
     }
 
     .mic-fab-btn {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       border: none;
       background: #22c55e;
       color: #ffffff;
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(34, 197, 94, 0.35);
     }
 
     .mic-fab-btn.recording {
       background: #ef4444;
-      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.38);
+      animation: pulseMic 1.25s infinite;
+    }
+
+    @keyframes pulseMic {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
     }
 
     .mic-fab-btn.locked-done {
@@ -1756,7 +1748,6 @@
           </div>
         </div>
 
-        <!-- Keterangan Warna Hukum Tajwid (Per Hukum, Bukan Per Kata) -->
         <div class="tajwid-legend-strip">
           <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-merah)"></span>Merah: Idgham bilaghunnah, mutamasilain, mutajanisain, mutaqaribain</span>
           <span class="legend-chip"><span class="legend-dot" style="background:var(--tajwid-pink)"></span>Pink: Idgham bighunnah, idgham mimi, ghunnah, mad lazim, mad farq</span>
@@ -1877,7 +1868,7 @@
       </section>
 
       <!-- =========================================================
-           3. MENU GAME TES HAFALAN (REKAM 1X / SOAL, LEVEL & POIN KECEPATAN)
+           3. MENU GAME TES HAFALAN (REKAM 1X / SOAL BERKELANJUTAN)
            ========================================================= -->
       <section id="view-tes" class="view-section hidden">
         <div id="tesSetupPanel" class="info-card full-card">
@@ -1901,7 +1892,7 @@
           <div class="warm-guide-box">
             <div class="warm-bismillah quran-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <p id="tesWarmGuideText" class="warm-guide-text">
-              Pada setiap soal, tombol rekam ditekan <strong>sekali saja</strong> untuk soal tersebut. Poin dihitung dari kebenaran dan kecepatan menjawab (mulai dari <strong>2 poin</strong>).
+              Tekan tombol mikrofon <strong>sekali saja</strong> pada awal soal, lalu baca lanjutan ayat secara beruntun hingga seluruh kotak pada soal terisi. Poin dimulai dari <strong>2 poin</strong> berdasarkan kecepatan dan kebenaran.
             </p>
           </div>
 
@@ -1979,12 +1970,6 @@
           </div>
 
           <div class="info-card full-card mic-only-card" style="margin-top:12px;">
-            <div class="stt-live-box hidden" id="sttLiveBox" dir="rtl">
-              <span class="stt-label" dir="ltr">Suara:</span>
-              <strong class="quran-text" id="sttLiveArabic">...</strong>
-              <span class="stt-score-pill" id="sttMatchScore" dir="ltr">0%</span>
-            </div>
-
             <div class="mic-center-stage">
               <div class="timer-running-label" id="tesRunningTimerText">Waktu berjalan: 02:00</div>
               <button type="button" id="tesMicBtn" class="mic-fab-btn" title="Tekan Mikrofon Sekali untuk Soal Ini">🎙️</button>
@@ -2298,40 +2283,26 @@
       "الْجُزْءُ السَّادِسُ وَالْعِشْرُونَ", "الْجُزْءُ السَّابِعُ وَالْعِشْرُونَ", "الْجُزْءُ الثَّامِنُ وَالْعِشْرُونَ", "الْجُزْءُ التَّاسِعُ وَالْعِشْرُونَ", "الْجُزْءُ الثَّلَاثُونَ"
     ];
 
-    /* =========================================================================
-       PEWARNAAN PER HUKUM TAJWID (BUKAN PER KATA)
-       - Merah: idgham bilaghunnah, mutamasilain, mutajanisain, mutaqaribain
-       - Pink: idgham bighunnah, idgham mimi, ghunnah, mad lazim, mad farq
-       - Hijau: ikhfa haqiqi/syafawi, mad jaiz munfashil, mad silah thawilah
-       - Biru: iqlab, mad wajib muttashil
-       - Ungu: qalqalah
-       - Hitam: lainnya
-       ========================================================================= */
     function colorizeTajwidSegments(arabicText) {
       if (!arabicText) return "";
 
       const rules = [
-        // Merah: bilaghunnah, mutamasilain, mutajanisain, mutaqaribain
         {
           cls: "tajwid-merah",
           regex: /(مِنْ\s*لَّ[^\s]*|مِنْ\s*رَّ[^\s]*|[ًٌٍ]\s*لَّ[^\s]*|[ًٌٍ]\s*رَّ[^\s]*|قَدْ\s*تَّ[^\s]*|إِذْ\s*ذَّ[^\s]*|بَلْ\s*رَّ[^\s]*)/g
         },
-        // Pink: bighunnah, idgham mimi, ghunnah, mad lazim, mad farq
         {
           cls: "tajwid-pink",
           regex: /(نّ[^\s]*|مّ[^\s]*|مِنْ\s*[وَي][ّ]?[^\s]*|[ًٌٍ]\s*[وَي][ّ]?[^\s]*|مِمْ\s*بِ[^\s]*|الْحَاقَّةُ|الضَّالِّينَ|ءَآلْآنَ)/g
         },
-        // Hijau: ikhfa haqiqi/syafawi, mad jaiz munfashil, mad silah thawilah
         {
           cls: "tajwid-hijau",
           regex: /(مِنْ\s*[تثجدرزسشصضطظفقك][^\s]*|[ًٌٍ]\s*[تثجدرزسشصضطظفقك][^\s]*|تَرْمِيهِمْ\s*بِ[^\s]*|فِي\s*أَنفُسِكُمْ|بِمَا\s*أُنزِلَ|لَهُ\s*مَا)/g
         },
-        // Biru: iqlab, mad wajib muttashil
         {
           cls: "tajwid-biru",
           regex: /(مِنْ\s*بَعْدِ[^\s]*|[ًٌٍ]\s*ب[^\s]*|جَاءَ[^\s]*|أُولَٰئِكَ|السَّمَاءِ|الْمَلَائِكَةِ)/g
         },
-        // Ungu: qalqalah
         {
           cls: "tajwid-ungu",
           regex: /([^\s]*[قطبجد]ْ[^\s]*)/g
@@ -2637,6 +2608,7 @@
       recognition: null,
       isSupported: false,
       isListening: false,
+      keepAlive: false,
 
       normalizeArabic(text) {
         if (!text) return "";
@@ -2712,7 +2684,7 @@
         this.isSupported = true;
         this.recognition = new SpeechRec();
         this.recognition.lang = "ar-SA";
-        this.recognition.continuous = false;
+        this.recognition.continuous = true;
         this.recognition.interimResults = true;
         this.recognition.maxAlternatives = 3;
 
@@ -2736,20 +2708,34 @@
         };
 
         this.recognition.onerror = (event) => {
+          if (event.error === "no-speech" && this.keepAlive) {
+            return;
+          }
           this.isListening = false;
           if (onError) onError(event.error);
         };
 
         this.recognition.onend = () => {
           this.isListening = false;
+          if (this.keepAlive) {
+            setTimeout(() => {
+              if (!this.keepAlive) return;
+              try {
+                this.recognition.start();
+                this.isListening = true;
+              } catch (_) {}
+            }, 180);
+            return;
+          }
           if (onEnd) onEnd();
         };
 
         return true;
       },
 
-      start() {
+      start(keepAliveMode = true) {
         if (!this.isSupported || !this.recognition) return false;
+        this.keepAlive = keepAliveMode;
         if (this.isListening) return true;
         try {
           this.recognition.start();
@@ -2761,6 +2747,7 @@
       },
 
       stop() {
+        this.keepAlive = false;
         if (!this.isSupported || !this.recognition) return;
         try {
           this.recognition.stop();
@@ -2837,6 +2824,7 @@
         currentIndex: 0,
         questionStartMs: Date.now(),
         questionMicUsed: false,
+        liveInterimArabic: "",
         correctAyatCount: 0,
         wrongAyatCount: 0,
         roundPoints: 0
@@ -2955,7 +2943,7 @@
 
       if (validView !== "tes") {
         stopGameTimer();
-        if (QuranSpeechEngine.isListening) QuranSpeechEngine.stop();
+        QuranSpeechEngine.stop();
       }
 
       appState.currentView = validView;
@@ -2987,7 +2975,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Tombol kembali di dalam aplikasi & tombol back bawaan HP/browser
     async function goBackInApp() {
       if (appState.currentView !== "dashboard") {
         history.back();
@@ -3001,13 +2988,12 @@
       await switchView(targetView, { pushState: false, fromPopstate: true });
     });
 
-    // Hitung poin game mulai dari 2 + bonus kecepatan waktu (khusus game, bukan murojaah)
     function calculatePointsFromSpeed(isCorrect) {
       if (!isCorrect) return 0;
       const elapsedSec = Math.max(0, (Date.now() - appState.tes.questionStartMs) / 1000);
       const maxWindowSec = Math.max(8, Math.min(30, appState.tes.durationSec / 4));
       const speedFactor = Math.max(0, Math.min(1, 1 - elapsedSec / maxWindowSec));
-      return 2 + Math.round(speedFactor * 3); // Mulai 2 poin, maksimal 5 poin per jawaban benar
+      return 2 + Math.round(speedFactor * 3);
     }
 
     function recordGameResult(isCorrect) {
@@ -3358,7 +3344,7 @@
       document.getElementById("tesChainLengthRow").classList.toggle("hidden", !isChain);
 
       document.getElementById("tesWarmGuideText").innerHTML = isChain
-        ? "Tekan tombol mikrofon <strong>sekali saja</strong> untuk soal ini. Poin dimulai dari <strong>2 poin</strong> berdasarkan kecepatan dan kebenaran menjawab."
+        ? "Tekan tombol mikrofon <strong>sekali saja</strong> pada awal soal, lalu baca lanjutan ayat secara beruntun hingga seluruh kotak pada soal terisi. Poin dimulai dari <strong>2 poin</strong> berdasarkan kecepatan dan kebenaran."
         : "Pada setiap soal <strong>Sambung Ayat (Audio)</strong>, dengarkan audio potongan ayat lalu tekan mikrofon <strong>sekali saja</strong> untuk menjawab. Poin mulai dari <strong>2 poin</strong> + bonus kecepatan.";
     }
 
@@ -3445,10 +3431,6 @@
       }, 1000);
     }
 
-    // Susun 10 soal berdasarkan tingkat kesulitan:
-    // mudah = berurutan dari awal ayat terpilih sampai akhir
-    // sedang = kombinasi potongan berurutan dan acak
-    // sulit = acak penuh
     function orderPoolByDifficulty(pool, difficulty) {
       if (difficulty === "mudah") {
         return [...pool];
@@ -3456,7 +3438,6 @@
       if (difficulty === "sulit") {
         return [...pool].sort(() => Math.random() - 0.5);
       }
-      // Sedang: kelompok 2 ayat berurutan lalu diacak antar-kelompok
       const chunks = [];
       for (let i = 0; i < pool.length; i += 2) {
         chunks.push(pool.slice(i, i + 2));
@@ -3466,7 +3447,9 @@
     }
 
     function resetQuestionMicLockForNewQuestion() {
+      QuranSpeechEngine.stop();
       appState.tes.questionMicUsed = false;
+      appState.tes.liveInterimArabic = "";
       appState.tes.questionStartMs = Date.now();
       const micBtn = document.getElementById("tesMicBtn");
       micBtn.disabled = false;
@@ -3479,10 +3462,9 @@
       appState.tes.questionMicUsed = true;
       const micBtn = document.getElementById("tesMicBtn");
       micBtn.disabled = true;
-      micBtn.classList.remove("recording");
-      micBtn.classList.add("locked-done");
+      micBtn.classList.add("recording");
       document.getElementById("tesMicHintText").textContent =
-        "Tombol rekam sudah digunakan 1x pada soal ini";
+        "Mikrofon aktif merekam seluruh rangkaian ayat soal ini...";
     }
 
     async function startTenQuestionGame() {
@@ -3561,7 +3543,6 @@
       appState.tes.isPlaying = true;
 
       resetQuestionMicLockForNewQuestion();
-      document.getElementById("sttLiveBox").classList.add("hidden");
 
       showTesSetupOrGame();
       startCountdownTimer();
@@ -3589,12 +3570,16 @@
     }
 
     function advanceToNextQuestionOrFinish() {
+      QuranSpeechEngine.stop();
+      const micBtn = document.getElementById("tesMicBtn");
+      micBtn.classList.remove("recording");
+      micBtn.classList.add("locked-done");
+
       setTimeout(() => {
         if (!appState.tes.isPlaying) return;
         if (appState.tes.currentIndex < appState.tes.questions.length - 1) {
           appState.tes.currentIndex += 1;
           resetQuestionMicLockForNewQuestion();
-          document.getElementById("sttLiveBox").classList.add("hidden");
           renderCurrentQuestion();
 
           const nextQ = appState.tes.questions[appState.tes.currentIndex];
@@ -3613,6 +3598,8 @@
     function handleSpokenInput(spokenText) {
       const q = appState.tes.questions[appState.tes.currentIndex];
       if (!q) return;
+
+      appState.tes.liveInterimArabic = "";
 
       if (q.mode === "sambung_audio") {
         if (q.answered) return;
@@ -3643,6 +3630,9 @@
 
       if (q.activeContIndex < q.continuations.length - 1) {
         q.activeContIndex += 1;
+        appState.tes.questionStartMs = Date.now();
+        document.getElementById("tesMicHintText").textContent =
+          `Lanjutkan membaca Ayat ${q.continuations[q.activeContIndex].ayah} (rekaman tetap aktif)...`;
         renderCurrentQuestion();
         return;
       }
@@ -3707,7 +3697,14 @@
           slot.innerHTML = `<div class="chain-meta-tag" dir="ltr">Sambungan Ayat ${q.targetNextVerse.ayah}</div><div>${wordsHtml}</div>`;
         } else {
           slot.classList.add("active-turn");
-          slot.innerHTML = `<div class="chain-placeholder-label" dir="ltr">Sambungkan Ayat ${q.targetNextVerse.ayah} melalui Mikrofon</div>`;
+          if (appState.tes.liveInterimArabic) {
+            slot.innerHTML = `
+              <div class="chain-meta-tag" dir="ltr">Sambungan Ayat ${q.targetNextVerse.ayah} (Merekam...)</div>
+              <div class="live-slot-transcript">${appState.tes.liveInterimArabic}</div>
+            `;
+          } else {
+            slot.innerHTML = `<div class="chain-placeholder-label" dir="ltr">Sambungkan Ayat ${q.targetNextVerse.ayah} melalui Mikrofon</div>`;
+          }
         }
         body.appendChild(slot);
 
@@ -3750,13 +3747,22 @@
           if (isTurn) slot.classList.add("active-turn");
           if (cont.hintRevealed) slot.classList.add("hint-shown");
 
-          const topLabel = isTurn
-            ? `Ayat ${cont.ayah} • Giliran Diucapkan (Klik 2x untuk pancingan)`
-            : `Ayat ${cont.ayah}`;
-
-          slot.innerHTML = cont.hintRevealed
-            ? `<div class="chain-hint-text">${cont.hintPrefix}</div>`
-            : `<div class="chain-placeholder-label" dir="ltr">${topLabel}</div>`;
+          if (isTurn && appState.tes.liveInterimArabic) {
+            slot.innerHTML = `
+              <div class="chain-meta-tag" dir="ltr">Ayat ${cont.ayah} • Sedang Diucapkan...</div>
+              <div class="live-slot-transcript">${appState.tes.liveInterimArabic}</div>
+            `;
+          } else if (cont.hintRevealed) {
+            slot.innerHTML = `
+              <div class="chain-meta-tag" dir="ltr">Ayat ${cont.ayah} • Pancingan</div>
+              <div class="chain-hint-text">${cont.hintPrefix}</div>
+            `;
+          } else {
+            const topLabel = isTurn
+              ? `Ayat ${cont.ayah} • Giliran Diucapkan (Klik 2x untuk pancingan)`
+              : `Ayat ${cont.ayah}`;
+            slot.innerHTML = `<div class="chain-placeholder-label" dir="ltr">${topLabel}</div>`;
+          }
 
           slot.addEventListener("dblclick", () => {
             cont.hintRevealed = true;
@@ -3771,9 +3777,8 @@
     function initSpeechRecognition() {
       const ok = QuranSpeechEngine.init({
         onInterim: (interimText) => {
-          document.getElementById("sttLiveBox").classList.remove("hidden");
-          document.getElementById("sttLiveArabic").textContent = interimText;
-          document.getElementById("sttMatchScore").textContent = "Mendengarkan...";
+          appState.tes.liveInterimArabic = interimText;
+          renderCurrentQuestion();
         },
         onResult: (alternatives) => {
           const q = appState.tes.questions[appState.tes.currentIndex];
@@ -3792,9 +3797,6 @@
             }
           });
 
-          document.getElementById("sttLiveBox").classList.remove("hidden");
-          document.getElementById("sttLiveArabic").textContent = bestTranscript;
-          document.getElementById("sttMatchScore").textContent = `${bestScore}%`;
           handleSpokenInput(bestTranscript);
         },
         onError: (errCode) => {
@@ -3803,7 +3805,9 @@
             `Kendala mikrofon (${errCode}). Pastikan izin mikrofon aktif.`;
         },
         onEnd: () => {
-          document.getElementById("tesMicBtn").classList.remove("recording");
+          if (!QuranSpeechEngine.keepAlive) {
+            document.getElementById("tesMicBtn").classList.remove("recording");
+          }
         }
       });
 
@@ -3939,7 +3943,7 @@
         await syncTesSetupRange();
       });
 
-      // Rekam sekali saja per soal
+      // Rekam sekali di awal soal, aktif terus hingga seluruh ayat dalam soal tersebut terjawab
       document.getElementById("tesMicBtn").addEventListener("click", () => {
         if (appState.tes.questionMicUsed) return;
         if (!QuranSpeechEngine.isSupported) {
@@ -3948,12 +3952,10 @@
           return;
         }
 
-        lockQuestionMicAfterPress();
-        const started = QuranSpeechEngine.start();
+        const isChain = appState.tes.gameMode === "chain";
+        const started = QuranSpeechEngine.start(isChain);
         if (started) {
-          document.getElementById("tesMicBtn").classList.add("recording");
-          document.getElementById("tesMicHintText").textContent =
-            "Sedang merekam suara (1x rekam untuk soal ini)...";
+          lockQuestionMicAfterPress();
         }
       });
 
