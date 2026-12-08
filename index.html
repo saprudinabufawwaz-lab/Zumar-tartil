@@ -1,74 +1,69 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zumar Tartil — 3D Pixel Edition</title>
+  <title>Zumar Tartil — 3D Tactile Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     /* =========================================
-       1. VARIABEL TEMA (GELAP & TERANG)
+       1. VARIABEL TEMA (TERANG & GELAP)
        ========================================= */
     :root {
-      --font-pixel: 'Silkscreen', monospace;
-      --font-sans: 'Plus Jakarta Sans', sans-serif;
-      --font-arab: 'Amiri Quran', serif;
-      --radius-tile: 12px;
-      --radius-btn: 10px;
-    }
-
-    [data-theme="dark"] {
-      --bg-page: #0d1520;
-      --bg-pattern: radial-gradient(circle at 50% 0%, #1b2a40 0%, #0d1520 75%);
-      --surface-1: #182334;
-      --surface-2: #213047;
-      --surface-inset: #111926;
-      --border-light: #354b6b;
-      --border-dark: #090e16;
-      --shadow-block: #090e16;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-gold: #f5b942;
-      --accent-gold-shadow: #9a6715;
-      --accent-emerald: #2ea87e;
-      --accent-emerald-shadow: #175c44;
-      --accent-cyan: #2b8cbe;
-      --accent-cyan-shadow: #164e6b;
-      --accent-indigo: #5b6ee1;
-      --accent-indigo-shadow: #313d87;
-      --accent-purple: #8b5cf6;
-      --accent-purple-shadow: #4c2d96;
-      --nav-bg: rgba(15, 23, 36, 0.94);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-arab: 'Amiri Quran', 'Traditional Arabic', serif;
     }
 
     [data-theme="light"] {
-      --bg-page: #eaf1f8;
-      --bg-pattern: radial-gradient(circle at 50% 0%, #ffffff 0%, #e2ecf5 80%);
-      --surface-1: #ffffff;
-      --surface-2: #f4f8fc;
-      --surface-inset: #e6eef6;
-      --border-light: #ffffff;
-      --border-dark: #b8c7d9;
-      --shadow-block: #b0c2d6;
-      --text-main: #182334;
-      --text-muted: #5a6d85;
-      --accent-gold: #e59a16;
-      --accent-gold-shadow: #a86c08;
-      --accent-emerald: #1f9d74;
-      --accent-emerald-shadow: #116348;
-      --accent-cyan: #1d84b5;
-      --accent-cyan-shadow: #105170;
-      --accent-indigo: #4b5ed7;
-      --accent-indigo-shadow: #2c388c;
-      --accent-purple: #7c4ce0;
-      --accent-purple-shadow: #4a2891;
-      --nav-bg: rgba(255, 255, 255, 0.94);
+      --bg-page: #edf2f7;
+      --surface-card: #ffffff;
+      --surface-soft: #f1f5f9;
+      --surface-pill: #e2e8f0;
+      --border-card: #cbd5e1;
+      --highlight-top: #ffffff;
+      --shadow-3d-card: #cbd5e1;
+      --shadow-3d-soft: #94a3b8;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1d63dc;
+      --primary-top: #4b8bf5;
+      --primary-shadow: #103c8c;
+      --emerald: #0d9488;
+      --emerald-top: #2dd4bf;
+      --emerald-shadow: #065f56;
+      --amber: #d97706;
+      --amber-top: #fbbf24;
+      --amber-shadow: #92400e;
+      --nav-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --surface-card: #151f32;
+      --surface-soft: #1e293b;
+      --surface-pill: #263449;
+      --border-card: #090d16;
+      --highlight-top: #2d3d59;
+      --shadow-3d-card: #070b14;
+      --shadow-3d-soft: #090e1a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-top: #60a5fa;
+      --primary-shadow: #173b8f;
+      --emerald: #0d9488;
+      --emerald-top: #2dd4bf;
+      --emerald-shadow: #064e47;
+      --amber: #d97706;
+      --amber-top: #fcd34d;
+      --amber-shadow: #78350f;
+      --nav-bg: rgba(15, 23, 42, 0.96);
     }
 
     /* =========================================
-       2. BASE & BLOK 3D PIXEL ENGINE
+       2. BASE & EFEK KARTU/TOMBOL 3D TIMBUL
        ========================================= */
     * {
       box-sizing: border-box;
@@ -80,287 +75,250 @@
     body {
       font-family: var(--font-sans);
       background-color: var(--bg-page);
-      background-image: var(--bg-pattern);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 104px;
-      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 96px;
+      overflow-x: hidden;
+      transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
     }
 
-    .app-shell {
-      max-width: 520px;
+    .container {
+      max-width: 480px;
       margin: 0 auto;
       padding: 12px 14px;
     }
 
-    /* Kartu Blok 3D Bertingkat */
-    .pixel-card {
-      background: var(--surface-1);
-      border: 2px solid var(--border-dark);
-      border-radius: var(--radius-tile);
+    /* Kartu 3D Timbul */
+    .card-3d {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
       box-shadow:
-        inset 0 2px 0 var(--border-light),
-        0 5px 0 var(--shadow-block),
-        0 10px 18px rgba(0, 0, 0, 0.18);
-      padding: 16px;
-      margin-bottom: 16px;
-      transition: transform 0.15s ease, background 0.25s ease;
+        inset 0 2px 0 var(--highlight-top),
+        0 6px 0 var(--shadow-3d-card),
+        0 12px 22px rgba(15, 23, 42, 0.08);
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    /* Tombol 3D Pixel Interaktif */
-    .pixel-btn {
+    /* Tombol 3D Timbul dengan transisi tekan mulus */
+    .btn-3d {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 0.85rem;
-      padding: 10px 14px;
-      border-radius: var(--radius-btn);
-      border: 2px solid var(--border-dark);
-      background: var(--surface-2);
+      font-size: 0.83rem;
       color: var(--text-main);
-      box-shadow:
-        inset 0 2px 0 var(--border-light),
-        0 4px 0 var(--shadow-block);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      border-radius: 13px;
+      padding: 9px 14px;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      box-shadow:
+        inset 0 2px 0 var(--highlight-top),
+        0 4px 0 var(--shadow-3d-soft),
+        0 6px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
     }
 
-    .pixel-btn:active {
+    .btn-3d:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-3d:active {
       transform: translateY(3px);
       box-shadow:
-        inset 0 1px 0 var(--border-light),
-        0 1px 0 var(--shadow-block);
+        inset 0 1px 0 var(--highlight-top),
+        0 1px 0 var(--shadow-3d-soft);
     }
 
-    .pixel-btn.emerald {
-      background: var(--accent-emerald);
+    .btn-3d.primary {
+      background: var(--primary);
       color: #ffffff;
+      border-color: var(--primary-shadow);
       box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.35),
-        0 4px 0 var(--accent-emerald-shadow);
+        inset 0 2px 0 var(--primary-top),
+        0 4px 0 var(--primary-shadow),
+        0 6px 12px rgba(29, 99, 220, 0.25);
     }
-    .pixel-btn.emerald:active {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 var(--accent-emerald-shadow);
+    .btn-3d.primary:active {
+      box-shadow: inset 0 1px 0 var(--primary-top), 0 1px 0 var(--primary-shadow);
     }
 
-    .pixel-btn.cyan {
-      background: var(--accent-cyan);
+    .btn-3d.emerald {
+      background: var(--emerald);
       color: #ffffff;
+      border-color: var(--emerald-shadow);
       box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.35),
-        0 4px 0 var(--accent-cyan-shadow);
+        inset 0 2px 0 var(--emerald-top),
+        0 4px 0 var(--emerald-shadow),
+        0 6px 12px rgba(13, 148, 136, 0.25);
     }
-    .pixel-btn.cyan:active {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 var(--accent-cyan-shadow);
+    .btn-3d.emerald:active {
+      box-shadow: inset 0 1px 0 var(--emerald-top), 0 1px 0 var(--emerald-shadow);
     }
 
-    .pixel-btn.gold {
-      background: var(--accent-gold);
-      color: #181205;
+    .btn-3d.amber {
+      background: var(--amber);
+      color: #ffffff;
+      border-color: var(--amber-shadow);
       box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.45),
-        0 4px 0 var(--accent-gold-shadow);
+        inset 0 2px 0 var(--amber-top),
+        0 4px 0 var(--amber-shadow);
+    }
+    .btn-3d.amber:active {
+      box-shadow: inset 0 1px 0 var(--amber-top), 0 1px 0 var(--amber-shadow);
     }
 
-    .pixel-btn.sm {
-      padding: 7px 11px;
+    .btn-3d.sm {
+      padding: 6px 12px;
       font-size: 0.78rem;
-      border-radius: 8px;
-    }
-
-    .pixel-font {
-      font-family: var(--font-pixel);
-      letter-spacing: 0.3px;
+      border-radius: 11px;
     }
 
     /* =========================================
-       3. TOP BAR (HEADER)
+       3. TOP BAR
        ========================================= */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-card);
+      box-shadow: 0 3px 0 var(--shadow-3d-card);
+    }
+
+    .topbar-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--surface-1);
-      border: 2px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 16px;
-      box-shadow:
-        inset 0 2px 0 var(--border-light),
-        0 4px 0 var(--shadow-block);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
-      border: 2px solid var(--border-dark);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 3px 0 var(--accent-indigo-shadow);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-family: var(--font-arab);
-      font-size: 1.35rem;
-      font-weight: bold;
-    }
-
-    .brand-title {
-      font-family: var(--font-pixel);
-      font-size: 0.92rem;
-      color: var(--accent-gold);
-      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
-    }
-
-    .brand-sub {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .user-pill {
+    .topbar-left {
       display: flex;
       align-items: center;
-      gap: 6px;
-      background: var(--surface-inset);
-      border: 2px solid var(--border-dark);
-      padding: 5px 10px;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-circle-3d {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      box-shadow: inset 0 2px 0 var(--highlight-top), 0 3px 0 var(--shadow-3d-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+    }
+    .back-circle-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-3d-soft);
+    }
+
+    .app-badge-3d {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #2563eb, #1745a8);
+      border: 1.5px solid #10327d;
+      box-shadow: inset 0 2px 0 #60a5fa, 0 4px 0 #10327d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: var(--font-arab);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .app-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-pill-3d {
+      width: 42px;
+      height: 34px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      box-shadow: inset 0 2px 0 var(--highlight-top), 0 3px 0 var(--shadow-3d-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+    }
+    .theme-pill-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--shadow-3d-soft);
+    }
+
+    .user-chip-3d {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      box-shadow: inset 0 2px 0 var(--highlight-top), 0 3px 0 var(--shadow-3d-soft);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
     /* =========================================
-       4. HALAMAN & KONTROL YANG DIRAPIKAN
+       4. KONTEN, TRANSISI HALAMAN & DROPDOWN 3D
        ========================================= */
     .page {
       display: none;
-      animation: fadeUp 0.2s ease;
     }
     .page.active {
       display: block;
+      animation: pageFadeSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes pageFadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Stat Mini Strip */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-box {
-      background: var(--surface-1);
-      border: 2px solid var(--border-dark);
-      border-radius: 10px;
-      padding: 10px 8px;
-      text-align: center;
-      box-shadow: inset 0 2px 0 var(--border-light), 0 4px 0 var(--shadow-block);
-    }
-
-    .stat-label {
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-
-    .stat-val {
-      font-family: var(--font-pixel);
-      font-size: 0.85rem;
-      margin-top: 3px;
-      color: var(--accent-gold);
-    }
-
-    /* Grid Ubin Menu Isometrik 3D (Beranda) */
-    .tile-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .menu-tile {
-      position: relative;
-      border: 2px solid var(--border-dark);
-      border-radius: 14px;
-      padding: 14px 12px;
-      text-align: center;
-      color: #ffffff;
-      cursor: pointer;
-      transition: transform 0.1s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .menu-tile:active {
-      transform: translateY(4px);
-    }
-
-    .menu-tile.t-emerald {
-      background: linear-gradient(180deg, #32b387 0%, #228261 100%);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #134d39;
-    }
-    .menu-tile.t-cyan {
-      background: linear-gradient(180deg, #3399cc 0%, #216b91 100%);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #123e54;
-    }
-    .menu-tile.t-indigo {
-      background: linear-gradient(180deg, #687ae8 0%, #4655b5 100%);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #283273;
-    }
-    .menu-tile.t-gold {
-      background: linear-gradient(180deg, #f2b138 0%, #c98618 100%);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 6px 0 #7a4f09;
-    }
-    .menu-tile.t-forest {
-      background: linear-gradient(180deg, #4da65b 0%, #32753d 100%);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #1d4724;
-    }
-    .menu-tile.t-purple {
-      background: linear-gradient(180deg, #9466f5 0%, #683ec4 100%);
-      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #3f2280;
-    }
-
-    .tile-title {
-      font-family: var(--font-pixel);
-      font-size: 0.76rem;
-      line-height: 1.3;
-      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
-    }
-
-    .tile-sub {
-      font-size: 0.72rem;
-      opacity: 0.92;
-      font-weight: 600;
-    }
-
-    /* Form Filter Al-Qur'an yang Rapih */
-    .card-header-flex {
+    .header-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -368,81 +326,153 @@
       margin-bottom: 14px;
     }
 
-    .badge-chip {
-      background: var(--surface-inset);
-      border: 2px solid var(--border-dark);
-      color: var(--accent-cyan);
-      font-family: var(--font-pixel);
+    .kicker {
       font-size: 0.68rem;
-      padding: 6px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      line-height: 1.35;
     }
 
-    .form-group {
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .mode-pill-3d {
+      background: #e0edff;
+      color: #1d63dc;
+      border: 1.5px solid #bfdbfe;
+      box-shadow: inset 0 2px 0 #ffffff, 0 3px 0 #93c5fd;
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    [data-theme="dark"] .mode-pill-3d {
+      background: #172a4a;
+      color: #60a5fa;
+      border-color: #1e3a6e;
+      box-shadow: inset 0 2px 0 #264885, 0 3px 0 #0c182e;
+    }
+
+    .field-group {
       margin-bottom: 12px;
     }
 
-    .form-label {
+    .field-label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
-    .pixel-select {
+    /* Dropdown 3D Timbul */
+    .select-3d {
       width: 100%;
-      padding: 10px 12px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--surface-soft);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 4 3.5-4z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      color: var(--text-main);
       font-family: var(--font-sans);
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--text-main);
-      background: var(--surface-inset);
-      border: 2px solid var(--border-dark);
-      border-radius: 10px;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+      padding: 11px 36px 11px 14px;
+      border: 1.5px solid var(--border-card);
+      border-radius: 13px;
+      box-shadow:
+        inset 0 2px 0 var(--highlight-top),
+        0 4px 0 var(--shadow-3d-soft);
       outline: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s ease;
+    }
+    .select-3d:focus {
+      border-color: var(--primary);
     }
 
-    /* Baris Navigasi Halaman 2 Kolom Sejajar */
-    .page-nav-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* Navigasi Halaman Sejajar & Responsif */
+    .nav-page-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       margin-top: 14px;
-      padding-top: 12px;
-      border-top: 2px dashed var(--border-dark);
+      flex-wrap: wrap;
     }
 
-    .page-nav-grid .pixel-btn {
-      width: 100%;
+    .nav-page-buttons {
+      display: flex;
+      gap: 8px;
+      flex: 1 1 240px;
     }
 
-    /* Kartu Kepala Surah & Ayat */
-    .surah-banner {
+    .nav-page-buttons .btn-3d {
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 0.78rem;
       text-align: center;
-      background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
     }
 
-    .arab-title {
-      font-family: var(--font-arab);
-      font-size: 2rem;
-      line-height: 1.6;
-      color: var(--accent-gold);
-      margin: 4px 0;
+    .page-info-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      box-shadow: inset 0 1px 0 var(--highlight-top), 0 2px 0 var(--shadow-3d-soft);
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
     }
 
-    .basmalah {
+    /* Kartu Kepala Surah */
+    .surah-card {
+      text-align: center;
+    }
+
+    .surah-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .surah-arab {
       font-family: var(--font-arab);
-      font-size: 1.75rem;
+      font-size: clamp(1.7rem, 6vw, 2.1rem);
+      line-height: 1.65;
+      margin: 4px 0 2px;
+      word-wrap: break-word;
+    }
+
+    .surah-latin {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .basmalah-text {
+      font-family: var(--font-arab);
+      font-size: clamp(1.45rem, 5.2vw, 1.85rem);
       line-height: 1.8;
-      margin-top: 8px;
       padding-top: 8px;
-      border-top: 1px solid var(--border-dark);
+      border-top: 1.5px dashed var(--border-card);
+      word-wrap: break-word;
     }
 
-    .ayat-top {
+    /* Kartu Ayat (Fix Anti-Potong Tepi Kanan) */
+    .ayat-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -451,512 +481,569 @@
       flex-wrap: wrap;
     }
 
-    .ayat-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .ayat-pill-3d {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      box-shadow: inset 0 2px 0 var(--highlight-top), 0 3px 0 var(--shadow-3d-soft);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
     }
 
-    .arab-verse {
+    .ayat-btns {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tajwid-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: #38bdf8;
+      box-shadow: 0 2px 0 #0284c7;
+    }
+
+    .ayat-arab {
+      width: 100%;
+      max-width: 100%;
       font-family: var(--font-arab);
-      font-size: 1.95rem;
-      line-height: 2.1;
+      font-size: clamp(1.48rem, 5.4vw, 1.92rem);
+      line-height: 2.15;
       text-align: right;
       direction: rtl;
+      unicode-bidi: isolate;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      padding-inline: 2px;
       margin-bottom: 10px;
     }
 
-    .tajwid-highlight {
-      color: var(--accent-emerald);
+    .tajwid-mad {
+      color: #0284c7;
+      transition: color 0.2s ease;
+    }
+    [data-theme="dark"] .tajwid-mad {
+      color: #38bdf8;
     }
 
-    .verse-translation {
-      font-size: 0.85rem;
+    .ayat-trans {
+      font-size: 0.84rem;
       line-height: 1.55;
       color: var(--text-muted);
       padding-top: 10px;
-      border-top: 1px solid var(--border-dark);
+      border-top: 1.5px solid var(--surface-soft);
     }
 
-    /* Game & Murojaah Controls */
-    .action-row-3 {
+    /* Beranda Quick Cards */
+    .stats-grid-3d {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .prompt-box {
-      background: var(--surface-inset);
-      border: 2px solid var(--border-dark);
-      border-radius: 10px;
-      padding: 16px;
+    .stat-tile-3d {
+      background: var(--surface-card);
+      border: 1.5px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 8px;
       text-align: center;
-      margin: 12px 0;
+      box-shadow: inset 0 2px 0 var(--highlight-top), 0 5px 0 var(--shadow-3d-card);
+    }
+
+    .stat-tile-3d .num {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    .menu-row-3d {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-card);
+      border-radius: 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: inset 0 2px 0 var(--highlight-top), 0 4px 0 var(--shadow-3d-soft);
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease;
+    }
+    .menu-row-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--shadow-3d-soft);
+    }
+
+    .menu-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     /* =========================================
-       5. BOTTOM NAVIGATION PEDESTAL 3D
+       5. BOTTOM NAVIGATION (6 TAB SEJAJAR + IKON 3D)
        ========================================= */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
       background: var(--nav-bg);
-      backdrop-filter: blur(10px);
-      border-top: 2px solid var(--border-dark);
-      padding: 8px 6px 10px;
-      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border-card);
+      padding: 7px 6px 9px;
+      z-index: 60;
     }
 
     .bottom-nav-inner {
-      max-width: 520px;
+      max-width: 480px;
+      width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
     }
 
-    .nav-pedestal {
+    .nav-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      padding: 6px 2px;
-      border-radius: 10px;
-      border: 2px solid transparent;
+      gap: 3px;
+      min-width: 0;
+      padding: 5px 2px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
       background: transparent;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.12s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
     }
 
-    .nav-pedestal.active {
-      background: var(--surface-2);
-      border-color: var(--border-dark);
-      color: var(--text-main);
-      transform: translateY(-4px);
-      box-shadow:
-        inset 0 2px 0 var(--border-light),
-        0 4px 0 var(--accent-cyan-shadow);
+    .nav-item.active {
+      background: var(--surface-soft);
+      border-color: var(--border-card);
+      color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: inset 0 2px 0 var(--highlight-top), 0 4px 0 var(--shadow-3d-soft);
     }
 
-    .nav-pedestal span {
+    .nav-item span {
       font-size: 0.65rem;
       font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    /* SVG Pixel Icon Sizing */
-    .px-icon {
-      width: 24px;
-      height: 24px;
-      shape-rendering: crispEdges;
-    }
-    .px-icon-lg {
-      width: 44px;
-      height: 44px;
-      shape-rendering: crispEdges;
+    .icon-3d {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.22));
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- TOP BAR -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo">ز</div>
-        <div>
-          <div class="brand-title">ZUMAR TARTIL</div>
-          <div class="brand-sub">30 Juz Murojaah & Tilawah</div>
-        </div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="back-circle-3d" onclick="switchPage('beranda')" title="Kembali ke Beranda">←</button>
+        <div class="app-badge-3d">ز</div>
+        <div class="app-name">Zumar Tartil</div>
       </div>
-      <div class="topbar-actions">
-        <button class="pixel-btn sm" id="themeToggle" title="Ganti Tema Gelap/Terang">🌙</button>
-        <div class="user-pill">
-          <span>👳‍♂️</span>
-          <span>Saprudin</span>
-        </div>
+      <div class="topbar-right">
+        <button class="theme-pill-3d" id="themeBtn" onclick="toggleTheme()" title="Ganti Tema Gelap / Terang" aria-label="Ganti Tema">
+          <svg id="themeSvg" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="#334155" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="user-chip-3d">Saprudin</div>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <main class="container">
 
     <!-- =====================================
          HALAMAN 1: BERANDA
          ===================================== -->
-    <section id="page-beranda" class="page active">
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="stat-label">Poin Game</div>
-          <div class="stat-val">2,450 XP</div>
+    <section id="page-beranda" class="page">
+      <div class="stats-grid-3d">
+        <div class="stat-tile-3d">
+          <div class="kicker">Poin Game</div>
+          <div class="num">2.450</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Hafal</div>
-          <div class="stat-val" style="color: var(--accent-emerald);">42 BLOK</div>
+        <div class="stat-tile-3d">
+          <div class="kicker">Hafalan</div>
+          <div class="num" style="color: var(--emerald);">42 Blok</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">Streak</div>
-          <div class="stat-val" style="color: #fb7185;">7 HARI</div>
+        <div class="stat-tile-3d">
+          <div class="kicker">Streak</div>
+          <div class="num" style="color: var(--amber);">7 Hari</div>
         </div>
       </div>
 
-      <div class="tile-grid">
-        <div class="menu-tile t-emerald" onclick="switchPage('quran')">
-          <!-- Ikon Rehal Mushaf 3D Pixel -->
-          <svg class="px-icon-lg" viewBox="0 0 16 16">
-            <rect x="2" y="3" width="5" height="6" fill="#fef3c7"/>
-            <rect x="9" y="3" width="5" height="6" fill="#fde68a"/>
-            <rect x="7" y="4" width="2" height="5" fill="#92400e"/>
-            <rect x="3" y="9" width="10" height="2" fill="#b45309"/>
-            <rect x="4" y="11" width="3" height="3" fill="#78350f"/>
-            <rect x="9" y="11" width="3" height="3" fill="#78350f"/>
-          </svg>
-          <div class="tile-title">BACA QUR'AN</div>
-          <div class="tile-sub">QS. Al-Kafirun • Hal. 603</div>
+      <div class="card-3d">
+        <div class="header-row">
+          <div>
+            <div class="kicker">ASSALAMU'ALAIKUM, SAPRUDIN</div>
+            <h1 class="page-title">Menu Utama</h1>
+          </div>
+          <div class="mode-pill-3d">Juz 30<br>Aktif</div>
         </div>
 
-        <div class="menu-tile t-cyan" onclick="switchPage('murojaah')">
-          <!-- Ikon Otak & Bulan Sabit 3D Pixel -->
-          <svg class="px-icon-lg" viewBox="0 0 16 16">
-            <rect x="4" y="4" width="7" height="6" fill="#bae6fd"/>
-            <rect x="3" y="5" width="9" height="4" fill="#7dd3fc"/>
-            <rect x="7" y="4" width="1" height="6" fill="#0284c7"/>
-            <rect x="12" y="2" width="2" height="4" fill="#fef08a"/>
-            <rect x="5" y="11" width="5" height="2" fill="#38bdf8"/>
-          </svg>
-          <div class="tile-title">MUROJAAH</div>
-          <div class="tile-sub">Uji Blok Hafalan</div>
+        <div class="menu-row-3d" onclick="switchPage('quran')">
+          <div class="menu-row-left">
+            <svg class="icon-3d" viewBox="0 0 32 32">
+              <defs><linearGradient id="gBook" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs>
+              <rect x="4" y="6" width="24" height="20" rx="4" fill="#0369a1"/>
+              <rect x="4" y="4" width="24" height="20" rx="4" fill="url(#gBook)"/>
+              <path d="M8 8h7v12H8z" fill="#fffbeb"/>
+              <path d="M17 8h7v12h-7z" fill="#fef3c7"/>
+            </svg>
+            <div>
+              <div style="font-weight: 800; font-size: 0.92rem;">Baca Al-Qur'an</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Terakhir: QS. Al-Kafirun • Hal. 603</div>
+            </div>
+          </div>
+          <span style="font-weight: 800; color: var(--text-muted);">›</span>
         </div>
 
-        <div class="menu-tile t-indigo" onclick="switchPage('game')">
-          <!-- Ikon Mikrofon & Gelombang 3D Pixel -->
-          <svg class="px-icon-lg" viewBox="0 0 16 16">
-            <rect x="6" y="2" width="4" height="6" fill="#e2e8f0"/>
-            <rect x="7" y="3" width="2" height="4" fill="#94a3b8"/>
-            <rect x="5" y="7" width="6" height="2" fill="#cbd5e1"/>
-            <rect x="7" y="9" width="2" height="3" fill="#64748b"/>
-            <rect x="5" y="12" width="6" height="2" fill="#475569"/>
-            <rect x="2" y="4" width="1" height="4" fill="#38bdf8"/>
-            <rect x="13" y="4" width="1" height="4" fill="#38bdf8"/>
-          </svg>
-          <div class="tile-title">SAMBUNG AYAT</div>
-          <div class="tile-sub">+50 PTS / Sesi</div>
+        <div class="menu-row-3d" onclick="switchPage('murojaah')">
+          <div class="menu-row-left">
+            <svg class="icon-3d" viewBox="0 0 32 32">
+              <defs><linearGradient id="gBrain" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></linearGradient></defs>
+              <rect x="5" y="7" width="22" height="19" rx="8" fill="#9d174d"/>
+              <rect x="5" y="5" width="22" height="19" rx="8" fill="url(#gBrain)"/>
+              <path d="M16 7v15M10 12h4M18 15h4" stroke="#fbcfe8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div style="font-weight: 800; font-size: 0.92rem;">Murojaah Hafalan</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Setoran & Uji Kelancaran Ayat</div>
+            </div>
+          </div>
+          <span style="font-weight: 800; color: var(--text-muted);">›</span>
         </div>
 
-        <div class="menu-tile t-gold" onclick="switchPage('poin')">
-          <!-- Ikon Piala Emas 3D Pixel -->
-          <svg class="px-icon-lg" viewBox="0 0 16 16">
-            <rect x="4" y="2" width="8" height="5" fill="#fef08a"/>
-            <rect x="5" y="3" width="6" height="4" fill="#facc15"/>
-            <rect x="2" y="3" width="2" height="3" fill="#eab308"/>
-            <rect x="12" y="3" width="2" height="3" fill="#eab308"/>
-            <rect x="7" y="7" width="2" height="4" fill="#ca8a04"/>
-            <rect x="4" y="11" width="8" height="3" fill="#854d0e"/>
-          </svg>
-          <div class="tile-title">RIWAYAT & SKOR</div>
-          <div class="tile-sub">Peringkat & Lencana</div>
-        </div>
-
-        <div class="menu-tile t-forest" onclick="switchPage('game')">
-          <!-- Ikon Target Panahan 3D Pixel -->
-          <svg class="px-icon-lg" viewBox="0 0 16 16">
-            <rect x="4" y="2" width="8" height="10" fill="#f8fafc"/>
-            <rect x="5" y="3" width="6" height="8" fill="#3b82f6"/>
-            <rect x="6" y="4" width="4" height="6" fill="#ef4444"/>
-            <rect x="7" y="6" width="2" height="2" fill="#facc15"/>
-            <rect x="5" y="12" width="1" height="3" fill="#78350f"/>
-            <rect x="10" y="12" width="1" height="3" fill="#78350f"/>
-          </svg>
-          <div class="tile-title">TANTANGAN</div>
-          <div class="tile-sub">Target Harian Juz 30</div>
-        </div>
-
-        <div class="menu-tile t-purple" onclick="switchPage('atur')">
-          <!-- Ikon Kaset / Equalizer Qari 3D Pixel -->
-          <svg class="px-icon-lg" viewBox="0 0 16 16">
-            <rect x="2" y="4" width="12" height="8" fill="#cbd5e1"/>
-            <rect x="3" y="5" width="10" height="6" fill="#334155"/>
-            <rect x="4" y="6" width="3" height="3" fill="#f8fafc"/>
-            <rect x="9" y="6" width="3" height="3" fill="#f8fafc"/>
-            <rect x="6" y="10" width="4" height="2" fill="#94a3b8"/>
-          </svg>
-          <div class="tile-title">PENGATURAN QARI</div>
-          <div class="tile-sub">Audio & Tampilan</div>
+        <div class="menu-row-3d" style="margin-bottom: 0;" onclick="switchPage('game')">
+          <div class="menu-row-left">
+            <svg class="icon-3d" viewBox="0 0 32 32">
+              <defs><linearGradient id="gMic" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs>
+              <rect x="11" y="4" width="10" height="15" rx="5" fill="#065f46"/>
+              <rect x="11" y="3" width="10" height="14" rx="5" fill="url(#gMic)"/>
+              <path d="M8 14a8 8 0 0 0 16 0M16 22v5M11 27h10" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div>
+              <div style="font-weight: 800; font-size: 0.92rem;">Game Sambung Ayat</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Tantangan Suara Interaktif</div>
+            </div>
+          </div>
+          <span style="font-weight: 800; color: var(--text-muted);">›</span>
         </div>
       </div>
     </section>
 
     <!-- =====================================
-         HALAMAN 2: AL-QUR'AN (TOMBOL SUDAH RAPI)
+         HALAMAN 2: AL-QUR'AN
          ===================================== -->
-    <section id="page-quran" class="page">
-      <div class="pixel-card">
-        <div class="card-header-flex">
+    <section id="page-quran" class="page active">
+      <div class="card-3d">
+        <div class="header-row">
           <div>
-            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-cyan);">MUSHAF PER AYAT & TAJWID</div>
-            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Baca Qur'an</h2>
+            <div class="kicker">ZUMAR TARTIL • MUSHAF PER AYAT & TAJWID BERWARNA</div>
+            <h1 class="page-title">Baca Qur'an</h1>
           </div>
-          <span class="badge-chip">Hal. 603 • Juz 30</span>
+          <div class="mode-pill-3d">Per<br>Ayat</div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Juz (1–30)</label>
-          <select class="pixel-select">
+        <div class="field-group">
+          <label class="field-label">Juz (1–30)</label>
+          <select class="select-3d">
             <option selected>Juz 30</option>
             <option>Juz 29</option>
             <option>Juz 1</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Surah (1–114)</label>
-          <select class="pixel-select">
+        <div class="field-group">
+          <label class="field-label">Surah (1–114)</label>
+          <select class="select-3d">
             <option selected>109. QS. Al-Kafirun (Orang-Orang Kafir)</option>
             <option>110. QS. An-Nasr (Pertolongan)</option>
             <option>112. QS. Al-Ikhlas (Ikhlas)</option>
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom: 0;">
-          <label class="form-label">Halaman (1–604)</label>
-          <select class="pixel-select">
+        <div class="field-group" style="margin-bottom: 0;">
+          <label class="field-label">Halaman (1–604)</label>
+          <select class="select-3d">
             <option selected>Hal. 603</option>
             <option>Hal. 604</option>
             <option>Hal. 602</option>
           </select>
         </div>
 
-        <!-- Grid 2 Kolom Sejajar & Rapi -->
-        <div class="page-nav-grid">
-          <button class="pixel-btn">◀ Hal. Berikutnya</button>
-          <button class="pixel-btn">Hal. Sebelumnya ▶</button>
+        <div class="nav-page-bar">
+          <div class="nav-page-buttons">
+            <button class="btn-3d">◀ Hal. Berikutnya (Kiri)</button>
+            <button class="btn-3d">Hal. Sebelumnya (Kanan) ▶</button>
+          </div>
+          <div class="page-info-badge">Hal. 603 • Juz 30</div>
         </div>
       </div>
 
-      <!-- Banner Surah -->
-      <div class="pixel-card surah-banner">
-        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">Surah #109 • Juz 30</div>
-        <div class="arab-title">سُورَةُ الْكَافِرُونَ</div>
-        <div style="font-size: 0.82rem; font-weight: 700;">QS. Al-Kafirun (Orang-Orang Kafir)</div>
-        <div class="basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="card-3d surah-card">
+        <div class="surah-meta">Surah #109 • Juz 30</div>
+        <div class="surah-arab">سُورَةُ الْكَافِرُونَ</div>
+        <div class="surah-latin">QS. Al-Kafirun (Orang-Orang Kafir)</div>
+        <div class="basmalah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       </div>
 
-      <!-- Kartu Ayat 1 -->
-      <div class="pixel-card">
-        <div class="ayat-top">
-          <span class="badge-chip">109:1 • QS. Al-Kafirun</span>
-          <div class="ayat-actions">
-            <button class="pixel-btn sm emerald" onclick="togglePlay(this)">▶ Dengar</button>
-            <button class="pixel-btn sm cyan" onclick="toggleTajwid()">Tajwid</button>
+      <div class="card-3d">
+        <div class="ayat-header">
+          <span class="ayat-pill-3d">109:1 • QS. Al-Kafirun</span>
+          <div class="ayat-btns">
+            <button class="btn-3d sm" onclick="toggleAudio(this)">▶ Dengar</button>
+            <button class="btn-3d sm" onclick="toggleTajwid()">
+              <span class="tajwid-dot"></span> Tajwid
+            </button>
           </div>
         </div>
-        <div class="arab-verse">
-          قُلْ <span class="tajwid-highlight">يَا أَيُّهَا</span> الْكَافِرُونَ ﴿١﴾
+        <div class="ayat-arab">
+          قُلْ <span class="tajwid-mad">يَا أَيُّهَا</span> الْكَافِرُونَ ﴿١﴾
         </div>
-        <div class="verse-translation">
+        <div class="ayat-trans">
           Katakanlah (Muhammad), "Wahai orang-orang kafir!"
         </div>
       </div>
 
-      <!-- Kartu Ayat 2 -->
-      <div class="pixel-card">
-        <div class="ayat-top">
-          <span class="badge-chip">109:2 • QS. Al-Kafirun</span>
-          <div class="ayat-actions">
-            <button class="pixel-btn sm emerald" onclick="togglePlay(this)">▶ Dengar</button>
-            <button class="pixel-btn sm cyan" onclick="toggleTajwid()">Tajwid</button>
+      <div class="card-3d">
+        <div class="ayat-header">
+          <span class="ayat-pill-3d">109:2 • QS. Al-Kafirun</span>
+          <div class="ayat-btns">
+            <button class="btn-3d sm" onclick="toggleAudio(this)">▶ Dengar</button>
+            <button class="btn-3d sm" onclick="toggleTajwid()">
+              <span class="tajwid-dot"></span> Tajwid
+            </button>
           </div>
         </div>
-        <div class="arab-verse">
+        <div class="ayat-arab">
           لَا أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾
         </div>
-        <div class="verse-translation">
+        <div class="ayat-trans">
           "Aku tidak akan menyembah apa yang kamu sembah."
         </div>
       </div>
     </section>
 
     <!-- =====================================
-         HALAMAN 3: MUROJAAH HAFALAN
+         HALAMAN 3: MUROJAAH
          ===================================== -->
     <section id="page-murojaah" class="page">
-      <div class="pixel-card">
-        <div class="card-header-flex">
+      <div class="card-3d">
+        <div class="header-row">
           <div>
-            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-cyan);">UJI KEKUATAN HAFALAN</div>
-            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Murojaah Blok</h2>
+            <div class="kicker">ZUMAR TARTIL • UJI HAFALAN MANDIRI</div>
+            <h1 class="page-title">Murojaah</h1>
           </div>
-          <span class="badge-chip">Blok 12 • Juz 30</span>
+          <div class="mode-pill-3d">Juz 30<br>Blok 12</div>
         </div>
 
-        <div class="prompt-box">
-          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">Bacakan lanjutan setelah ayat berikut:</div>
-          <div class="arab-verse" style="text-align: center; margin-bottom: 0;">
+        <div style="background: var(--surface-soft); border: 1.5px solid var(--border-card); border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 14px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);">
+          <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px;">Lanjutkan bacaan setelah ayat ini:</div>
+          <div class="ayat-arab" style="text-align: center; margin-bottom: 0;">
             وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ﴿٣﴾
           </div>
         </div>
 
-        <div class="action-row-3">
-          <button class="pixel-btn emerald">✔ Lancar</button>
-          <button class="pixel-btn gold">~ Ragu</button>
-          <button class="pixel-btn">↺ Ulangi</button>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+          <button class="btn-3d emerald">✔ Lancar</button>
+          <button class="btn-3d amber">~ Ragu</button>
+          <button class="btn-3d">↺ Ulang</button>
         </div>
       </div>
     </section>
 
     <!-- =====================================
-         HALAMAN 4: GAME SAMBUNG AYAT
+         HALAMAN 4: GAME
          ===================================== -->
     <section id="page-game" class="page">
-      <div class="pixel-card">
-        <div class="card-header-flex">
+      <div class="card-3d">
+        <div class="header-row">
           <div>
-            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-gold);">ARENA TANTANGAN SUARA</div>
-            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Sambung Ayat</h2>
+            <div class="kicker">ZUMAR TARTIL • SAMBUNG AYAT</div>
+            <h1 class="page-title">Game Suara</h1>
           </div>
-          <span class="badge-chip" style="color: var(--accent-gold);">+50 PTS</span>
+          <div class="mode-pill-3d">+50<br>Poin</div>
         </div>
 
-        <div class="prompt-box">
-          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px;">Dengarkan potongan audio, lalu sambung ayatnya:</div>
-          <div class="arab-verse" style="text-align: center; margin-bottom: 4px;">
+        <div style="background: var(--surface-soft); border: 1.5px solid var(--border-card); border-radius: 16px; padding: 16px; text-align: center; margin-bottom: 14px;">
+          <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px;">Dengarkan soal lalu bacakan ayat berikutnya:</div>
+          <div class="ayat-arab" style="text-align: center; margin-bottom: 4px;">
             إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾
           </div>
-          <div style="font-family: var(--font-pixel); font-size: 0.72rem; color: var(--accent-cyan);">
-            [ ? ? ? AYAT BERIKUTNYA ? ? ? ]
-          </div>
+          <div style="font-size: 0.78rem; font-weight: 800; color: var(--primary);">• • • Giliran Anda Membaca • • •</div>
         </div>
 
-        <div class="action-row-3">
-          <button class="pixel-btn cyan">🔊 Soal</button>
-          <button class="pixel-btn emerald">🎙️ Rekam</button>
-          <button class="pixel-btn gold">✔ Cek</button>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+          <button class="btn-3d">▶ Soal</button>
+          <button class="btn-3d primary">🎙️ Rekam</button>
+          <button class="btn-3d emerald">✔ Cek</button>
         </div>
       </div>
     </section>
 
     <!-- =====================================
-         HALAMAN 5: POIN & SKOR
+         HALAMAN 5: POIN
          ===================================== -->
     <section id="page-poin" class="page">
-      <div class="pixel-card">
-        <div class="card-header-flex">
+      <div class="card-3d">
+        <div class="header-row">
           <div>
-            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-gold);">PENCAPAIAN SANTRI & GURU</div>
-            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Riwayat & Skor</h2>
+            <div class="kicker">ZUMAR TARTIL • REKAP CAPAIAN</div>
+            <h1 class="page-title">Poin & Skor</h1>
           </div>
-          <span class="badge-chip" style="color: var(--accent-gold);">Level 28</span>
+          <div class="mode-pill-3d">Level<br>28</div>
         </div>
 
-        <div class="stats-row" style="margin-bottom: 0;">
-          <div class="stat-box">
-            <div class="stat-label">Total XP</div>
-            <div class="stat-val">2,450</div>
+        <div class="stats-grid-3d" style="margin-bottom: 0;">
+          <div class="stat-tile-3d">
+            <div class="kicker">Total Poin</div>
+            <div class="num">2.450</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Akurasi</div>
-            <div class="stat-val" style="color: var(--accent-emerald);">94%</div>
+          <div class="stat-tile-3d">
+            <div class="kicker">Akurasi</div>
+            <div class="num" style="color: var(--emerald);">94%</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Lencana</div>
-            <div class="stat-val" style="color: var(--accent-cyan);">12</div>
+          <div class="stat-tile-3d">
+            <div class="kicker">Lencana</div>
+            <div class="num" style="color: var(--amber);">12</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================
-         HALAMAN 6: PENGATURAN
+         HALAMAN 6: ATUR
          ===================================== -->
     <section id="page-atur" class="page">
-      <div class="pixel-card">
-        <div class="card-header-flex">
+      <div class="card-3d">
+        <div class="header-row">
           <div>
-            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-purple);">PREFERENSI APLIKASI</div>
-            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Pengaturan</h2>
+            <div class="kicker">ZUMAR TARTIL • PREFERENSI</div>
+            <h1 class="page-title">Pengaturan</h1>
           </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label">Pilih Qari Murottal</label>
-          <select class="pixel-select">
+        <div class="field-group">
+          <label class="field-label">Qari Audio Murottal</label>
+          <select class="select-3d">
             <option selected>Syaikh Mishary Rashid Alafasy</option>
             <option>Syaikh Mahmoud Khalil Al-Husary</option>
             <option>Syaikh Saad Al-Ghamdi</option>
           </select>
         </div>
 
-        <div class="page-nav-grid" style="border-top: none; padding-top: 4px;">
-          <button class="pixel-btn cyan" onclick="setTheme('dark')">🌙 Mode Gelap</button>
-          <button class="pixel-btn gold" onclick="setTheme('light')">☀️ Mode Terang</button>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px;">
+          <button class="btn-3d" onclick="setTheme('light')">☀️ Tema Terang</button>
+          <button class="btn-3d primary" onclick="setTheme('dark')">🌙 Tema Gelap</button>
         </div>
       </div>
     </section>
-  </div>
+
+  </main>
 
   <!-- =====================================
-       BOTTOM NAVIGATION (6 PEDESTAL 3D)
+       BOTTOM NAVIGATION (6 TAB + IKON 3D)
        ===================================== -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-pedestal active" data-target="beranda" onclick="switchPage('beranda')">
-        <svg class="px-icon" viewBox="0 0 16 16">
-          <rect x="7" y="2" width="2" height="2" fill="#f97316"/>
-          <rect x="5" y="4" width="6" height="2" fill="#ea580c"/>
-          <rect x="3" y="6" width="10" height="2" fill="#c2410c"/>
-          <rect x="4" y="8" width="8" height="6" fill="#fef3c7"/>
-          <rect x="7" y="10" width="2" height="4" fill="#78350f"/>
+      <button class="nav-item" data-page="beranda" onclick="switchPage('beranda')">
+        <svg class="icon-3d" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="roof3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+            <linearGradient id="wall3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+          </defs>
+          <rect x="7" y="14" width="18" height="14" rx="3" fill="#d97706"/>
+          <rect x="7" y="13" width="18" height="13" rx="3" fill="url(#wall3d)"/>
+          <path d="M4 15L16 5l12 10H4z" fill="#9a3412"/>
+          <path d="M4 14L16 4l12 10H4z" fill="url(#roof3d)"/>
+          <rect x="13" y="18" width="6" height="8" rx="2" fill="#92400e"/>
         </svg>
         <span>Beranda</span>
       </button>
 
-      <button class="nav-pedestal" data-target="quran" onclick="switchPage('quran')">
-        <svg class="px-icon" viewBox="0 0 16 16">
-          <rect x="2" y="3" width="5" height="8" fill="#fef3c7"/>
-          <rect x="9" y="3" width="5" height="8" fill="#fde68a"/>
-          <rect x="7" y="3" width="2" height="9" fill="#b45309"/>
-          <rect x="3" y="12" width="10" height="2" fill="#78350f"/>
+      <button class="nav-item active" data-page="quran" onclick="switchPage('quran')">
+        <svg class="icon-3d" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="cover3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          </defs>
+          <rect x="4" y="8" width="24" height="18" rx="3" fill="#075985"/>
+          <rect x="4" y="6" width="24" height="18" rx="3" fill="url(#cover3d)"/>
+          <rect x="7" y="8" width="8" height="13" rx="1" fill="#ffffff"/>
+          <rect x="17" y="8" width="8" height="13" rx="1" fill="#f1f5f9"/>
+          <path d="M9 11h4M9 14h4M19 11h4M19 14h4" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
         <span>Al-Qur'an</span>
       </button>
 
-      <button class="nav-pedestal" data-target="murojaah" onclick="switchPage('murojaah')">
-        <svg class="px-icon" viewBox="0 0 16 16">
-          <rect x="4" y="4" width="8" height="7" fill="#7dd3fc"/>
-          <rect x="3" y="5" width="10" height="5" fill="#38bdf8"/>
-          <rect x="7" y="4" width="2" height="7" fill="#0284c7"/>
-          <rect x="5" y="11" width="6" height="2" fill="#0369a1"/>
+      <button class="nav-item" data-page="murojaah" onclick="switchPage('murojaah')">
+        <svg class="icon-3d" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="brain3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+          </defs>
+          <rect x="5" y="8" width="22" height="18" rx="8" fill="#9d174d"/>
+          <rect x="5" y="6" width="22" height="18" rx="8" fill="url(#brain3d)"/>
+          <path d="M16 7v16M10 12c1.5 0 2.5 1 2.5 2s-1 2-2.5 2M22 12c-1.5 0-2.5 1-2.5 2s1 2 2.5 2" stroke="#fdf2f8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
         </svg>
         <span>Murojaah</span>
       </button>
 
-      <button class="nav-pedestal" data-target="game" onclick="switchPage('game')">
-        <svg class="px-icon" viewBox="0 0 16 16">
-          <rect x="6" y="2" width="4" height="7" fill="#e2e8f0"/>
-          <rect x="5" y="7" width="6" height="2" fill="#94a3b8"/>
-          <rect x="7" y="9" width="2" height="3" fill="#64748b"/>
-          <rect x="5" y="12" width="6" height="2" fill="#475569"/>
+      <button class="nav-item" data-page="game" onclick="switchPage('game')">
+        <svg class="icon-3d" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="mic3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+          </defs>
+          <rect x="11" y="5" width="10" height="14" rx="5" fill="#0369a1"/>
+          <rect x="11" y="4" width="10" height="13" rx="5" fill="url(#mic3d)"/>
+          <path d="M8 14a8 8 0 0 0 16 0M16 22v5M11 27h10" stroke="#475569" stroke-width="2.5" stroke-linecap="round" fill="none"/>
         </svg>
         <span>Game</span>
       </button>
 
-      <button class="nav-pedestal" data-target="poin" onclick="switchPage('poin')">
-        <svg class="px-icon" viewBox="0 0 16 16">
-          <rect x="4" y="2" width="8" height="6" fill="#facc15"/>
-          <rect x="2" y="3" width="2" height="3" fill="#eab308"/>
-          <rect x="12" y="3" width="2" height="3" fill="#eab308"/>
-          <rect x="7" y="8" width="2" height="3" fill="#ca8a04"/>
-          <rect x="4" y="11" width="8" height="3" fill="#854d0e"/>
+      <button class="nav-item" data-page="poin" onclick="switchPage('poin')">
+        <svg class="icon-3d" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="cup3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#eab308"/></linearGradient>
+          </defs>
+          <rect x="10" y="24" width="12" height="4" rx="1.5" fill="#854d0e"/>
+          <rect x="14" y="18" width="4" height="6" fill="#ca8a04"/>
+          <path d="M8 6h16v7a8 8 0 0 1-16 0V6z" fill="#b45309"/>
+          <path d="M8 5h16v7a8 8 0 0 1-16 0V5z" fill="url(#cup3d)"/>
         </svg>
         <span>Poin</span>
       </button>
 
-      <button class="nav-pedestal" data-target="atur" onclick="switchPage('atur')">
-        <svg class="px-icon" viewBox="0 0 16 16">
-          <rect x="7" y="2" width="2" height="12" fill="#94a3b8"/>
-          <rect x="2" y="7" width="12" height="2" fill="#94a3b8"/>
-          <rect x="4" y="4" width="8" height="8" fill="#cbd5e1"/>
-          <rect x="6" y="6" width="4" height="4" fill="#334155"/>
+      <button class="nav-item" data-page="atur" onclick="switchPage('atur')">
+        <svg class="icon-3d" viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="gear3d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/></linearGradient>
+          </defs>
+          <circle cx="16" cy="17" r="10" fill="#334155"/>
+          <circle cx="16" cy="15.5" r="10" fill="url(#gear3d)"/>
+          <circle cx="16" cy="15.5" r="4" fill="#1e293b"/>
         </svg>
         <span>Atur</span>
       </button>
@@ -964,37 +1051,40 @@
   </nav>
 
   <script>
-    const htmlEl = document.documentElement;
-    const themeToggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const themeSvg = document.getElementById('themeSvg');
 
-    function setTheme(theme) {
-      htmlEl.setAttribute('data-theme', theme);
-      themeToggleBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
+    const moonIcon = '<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" fill="#334155" stroke="#1e293b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+    const sunIcon = '<circle cx="12" cy="12" r="5" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>';
+
+    function setTheme(mode) {
+      root.setAttribute('data-theme', mode);
+      themeSvg.innerHTML = mode === 'dark' ? sunIcon : moonIcon;
     }
 
-    themeToggleBtn.addEventListener('click', () => {
-      const current = htmlEl.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
+    function toggleTheme() {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      setTheme(next);
+    }
 
-    function switchPage(pageId) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.getElementById('page-' + pageId).classList.add('active');
+    function switchPage(page) {
+      document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('page-' + page);
+      if (target) target.classList.add('active');
 
-      document.querySelectorAll('.nav-pedestal').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === pageId);
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === page);
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function togglePlay(btn) {
-      const isPlaying = btn.textContent.includes('Jeda');
-      btn.textContent = isPlaying ? '▶ Dengar' : '⏸ Jeda';
+    function toggleAudio(btn) {
+      btn.textContent = btn.textContent.includes('Jeda') ? '▶ Dengar' : '⏸ Jeda';
     }
 
     function toggleTajwid() {
-      document.querySelectorAll('.tajwid-highlight').forEach(el => {
-        el.style.color = el.style.color ? '' : 'inherit';
+      document.querySelectorAll('.tajwid-mad').forEach(el => {
+        el.style.color = el.style.color === 'inherit' ? '' : 'inherit';
       });
     }
   </script>
