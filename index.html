@@ -1,2444 +1,1002 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zumar Tartil — Mushaf Per Ayat & Game Murojaah</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Zumar Tartil — 3D Pixel Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg-app:#f4f7fb; --bg-card:#ffffff; --bg-soft:#eef3fa; --text-main:#0f172a; --text-muted:#64748b; --border-light:#e2e8f0; --brand-blue:#154ea8; --brand-blue-soft:rgba(21,78,168,0.1); --brand-green:#15803d; --brand-green-soft:rgba(21,128,61,0.12); --tajwid-hitam:#0f172a; --tajwid-merah:#dc2626; --tajwid-pink:#db2777; --tajwid-hijau:#15803d; --tajwid-biru:#1d4ed8; --tajwid-ungu:#7e22ce; }
-    [data-theme="dark"] { --bg-app:#0b1120; --bg-card:#111827; --bg-soft:#1e293b; --text-main:#f8fafc; --text-muted:#94a3b8; --border-light:#273549; --brand-blue:#60a5fa; --brand-blue-soft:rgba(96,165,250,0.16); --brand-green:#4ade80; --brand-green-soft:rgba(74,222,128,0.14); --tajwid-hitam:#f8fafc; --tajwid-merah:#f87171; --tajwid-pink:#f472b6; --tajwid-hijau:#4ade80; --tajwid-biru:#60a5fa; --tajwid-ungu:#c084fc; }
-    * { box-sizing:border-box; } body { margin:0; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; background:var(--bg-app); color:var(--text-main); padding-bottom:84px; }
-    .hidden { display:none !important; } .app-responsive-wrapper { max-width:580px; margin:0 auto; min-height:100vh; }
-    @media (min-width:640px) { .app-responsive-wrapper { max-width:820px; } } @media (min-width:1024px) { .app-responsive-wrapper { max-width:1080px; } }
-    .app-topbar { position:sticky; top:0; z-index:30; background:var(--bg-card); border-bottom:1px solid var(--border-light); padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .topbar-left-group, .topbar-right-actions { display:flex; align-items:center; gap:8px; }
-    .back-arrow-btn, .pill-action-btn, .pill-account-btn { border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); border-radius:999px; padding:6px 12px; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer; }
-    .topbar-brand-icon { width:32px; height:32px; border-radius:10px; background:var(--brand-blue); color:#fff; display:grid; place-items:center; font-family:'Amiri',serif; font-size:1.25rem; font-weight:700; }
-    .topbar-title { margin:0; font-size:1rem; font-weight:800; } .app-main { padding:14px; } .view-section { display:flex; flex-direction:column; gap:12px; }
-    .info-card, .section-top-card, .murojaah-history-box { background:var(--bg-card); border:1px solid var(--border-light); border-radius:16px; padding:14px; }
-    .home-greeting-row { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; }
-    .hijri-date-label { font-size:0.72rem; color:var(--text-muted); font-weight:600; } .greeting-heading { margin:2px 0; font-size:1.2rem; font-weight:800; } .greeting-sub-accent { font-size:0.8rem; color:var(--text-muted); }
-    .status-chip-white { background:var(--bg-card); border:1px solid var(--border-light); border-radius:999px; padding:5px 10px; font-size:0.72rem; font-weight:700; display:inline-flex; align-items:center; gap:6px; }
-    .db-dot { width:8px; height:8px; border-radius:50%; background:#16a34a; } .quick-circle-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
-    .quick-circle-item { border:1px solid var(--border-light); background:var(--bg-card); color:var(--text-main); border-radius:14px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer; }
-    .circle-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:1.15rem; background:var(--bg-soft); }
-    .two-col-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; } .clickable-card { cursor:pointer; } .card-top-row, .card-header-flex { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .card-caption { font-size:0.74rem; color:var(--text-muted); margin-top:8px; } .card-big-title { font-size:1.05rem; font-weight:800; margin-top:2px; } .card-foot-green { font-size:0.74rem; color:var(--brand-green); font-weight:700; margin-top:4px; }
-    .card-points-pill, .pill-soft-blue { background:var(--brand-blue-soft); color:var(--brand-blue); padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
-    .pill-soft-green { background:var(--brand-green-soft); color:var(--brand-green); padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
-    .streak-bars { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-top:10px; } .s-bar { height:5px; border-radius:99px; background:var(--bg-soft); } .s-bar.active { background:var(--brand-blue); }
-    .stats-strip-5 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0; } .stat-col { background:var(--bg-soft); border-radius:12px; padding:8px; text-align:center; }
-    .stat-col small { display:block; font-size:0.68rem; color:var(--text-muted); } .stat-col strong { font-size:0.92rem; }
-    .inline-reminder-note { background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:12px; padding:8px 12px; font-size:0.76rem; font-weight:600; margin-bottom:10px; }
-    .btn-primary-wide { width:100%; border:none; background:var(--brand-blue); color:#fff; padding:11px 14px; border-radius:12px; font-family:inherit; font-size:0.82rem; font-weight:800; cursor:pointer; }
-    .quran-text { font-family:'Amiri',serif; line-height:2; } .basmalah-proportional, .qurancom-basmalah, .warm-bismillah { text-align:center; font-size:1.45rem; margin:8px 0; }
-    .tip-title { font-size:0.92rem; font-weight:800; margin-bottom:4px; } .tip-desc { margin:4px 0 10px; font-size:0.8rem; color:var(--text-muted); line-height:1.5; } .tip-caption-center { font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:6px; }
-    .link-blue { font-size:0.76rem; color:var(--brand-blue); font-weight:700; cursor:pointer; } .mini-kicker { font-size:0.68rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; } .section-heading { margin:2px 0 0; font-size:1.1rem; font-weight:800; }
-    .filter-row-3, .filter-row-2 { display:grid; gap:8px; margin-top:10px; } .filter-row-3 { grid-template-columns:repeat(3,1fr); } .filter-row-2 { grid-template-columns:repeat(2,1fr); }
-    @media (max-width:560px) { .filter-row-3 { grid-template-columns:1fr; } .filter-row-2 { grid-template-columns:1fr; } }
-    label { display:block; font-size:0.72rem; font-weight:700; color:var(--text-muted); margin-bottom:4px; }
-    .select-clean { width:100%; border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); border-radius:10px; padding:8px 10px; font-family:inherit; font-size:0.78rem; font-weight:600; }
-    .compact-select { width:auto; min-width:150px; } .page-stepper-row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
-    .stepper-label { font-size:0.75rem; font-weight:700; color:var(--text-muted); } .qurancom-feed-wrap { display:flex; flex-direction:column; gap:10px; }
-    .qurancom-surah-header { background:var(--bg-card); border:1px solid var(--border-light); border-radius:16px; padding:14px; text-align:center; }
-    .qurancom-surah-arabic { font-size:1.5rem; font-weight:700; } .qurancom-surah-sub { font-size:0.78rem; color:var(--text-muted); font-weight:700; }
-    .qurancom-ayah-card { background:var(--bg-card); border:1px solid var(--border-light); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:8px; }
-    .murojaah-selectable { cursor:pointer; } .memorized-ayah-card { border-color:var(--brand-green); background:rgba(21,128,61,0.05); }
-    .qurancom-ayah-topbar, .qurancom-ayah-tools { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
-    .qurancom-verse-key-pill { background:var(--bg-soft); padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
-    .hafal-status-badge { font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--bg-soft); color:var(--text-muted); }
-    .hafal-status-badge.is-hafal { background:var(--brand-green-soft); color:var(--brand-green); }
-    .qcom-icon-btn { border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); border-radius:8px; padding:5px 9px; font-family:inherit; font-size:0.72rem; font-weight:700; cursor:pointer; }
-    .qcom-icon-btn.playing-btn { background:#dc2626; color:#fff; border-color:#dc2626; } .qurancom-arabic-line { font-size:1.55rem; text-align:right; }
-    .ayah-end-ornament { color:var(--brand-blue); font-size:1.25rem; margin-right:4px; } .qurancom-translation-line { font-size:0.82rem; color:var(--text-muted); line-height:1.5; }
-    .qurancom-tajwid-panel { background:var(--bg-soft); border-radius:12px; padding:10px; font-size:0.76rem; }
-    .tajwid-hitam { color:var(--tajwid-hitam); } .tajwid-merah { color:var(--tajwid-merah); } .tajwid-pink { color:var(--tajwid-pink); } .tajwid-hijau { color:var(--tajwid-hijau); } .tajwid-biru { color:var(--tajwid-biru); } .tajwid-ungu { color:var(--tajwid-ungu); }
-    .murojaah-history-list { margin:6px 0 0; padding-left:18px; font-size:0.78rem; color:var(--text-muted); display:flex; flex-direction:column; gap:4px; }
-    .mode-switcher-tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; }
-    .mode-tab-btn { border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); border-radius:12px; padding:9px; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer; }
-    .mode-tab-btn.active { background:var(--brand-blue); color:#fff; border-color:var(--brand-blue); }
-    .warm-guide-box { background:var(--bg-soft); border-radius:12px; padding:10px 12px; margin-top:10px; } .warm-guide-text { margin:4px 0 0; font-size:0.78rem; color:var(--text-muted); line-height:1.5; }
-    .game-top-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
-    .game-round-counter, .countdown-timer-pill { font-size:0.76rem; font-weight:800; background:var(--bg-card); border:1px solid var(--border-light); padding:5px 10px; border-radius:999px; }
-    .ten-question-progress { display:grid; grid-template-columns:repeat(10,1fr); gap:4px; margin-bottom:10px; }
-    .q-seg-bar { height:6px; border-radius:99px; background:var(--border-light); } .q-seg-bar.current { background:var(--brand-blue); } .q-seg-bar.is-correct { background:#16a34a; } .q-seg-bar.is-wrong { background:#dc2626; } .q-seg-bar.is-mixed { background:#f59e0b; }
-    .tarteel-card { background:var(--bg-card); border:1px solid var(--border-light); border-radius:18px; padding:16px; } .mushaf-blur-sheet { font-size:1.45rem; }
-    .mushaf-blurred-inline { filter:blur(7px); transition:filter 0.25s ease; cursor:pointer; }
-    .mushaf-blurred-inline.revealed-inline, .mushaf-blurred-inline.evaluated-inline, .mushaf-blurred-inline.live-speaking-inline { filter:none; }
-    .word-ok { color:#15803d; font-weight:700; } .word-wrong { color:#dc2626; text-decoration:underline; }
-    .tarteel-card-footer-ltr { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border-light); flex-wrap:wrap; }
-    .card-footer-left-meta { display:flex; align-items:center; gap:8px; font-size:0.8rem; } .card-footer-right-actions { display:flex; align-items:center; gap:6px; }
-    .card-icon-action-btn { border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); border-radius:9px; padding:5px 9px; cursor:pointer; }
-    .mic-center-stage { display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; margin-top:10px; }
-    .timer-running-label { font-size:0.76rem; color:var(--text-muted); font-weight:700; } .word-match-meter { width:100%; max-width:320px; height:7px; border-radius:99px; background:var(--bg-soft); overflow:hidden; }
-    .word-match-meter-fill { height:100%; width:0%; background:#16a34a; transition:width 0.2s ease; }
-    .mic-fab-btn { width:60px; height:60px; border-radius:50%; border:none; background:var(--brand-blue); color:#fff; font-size:1.5rem; cursor:pointer; }
-    .mic-fab-btn.recording { background:#dc2626; } .mic-fab-btn.muted-gate { background:#64748b; } .mic-sub-hint { font-size:0.76rem; color:var(--text-muted); font-weight:600; }
-    .mic-manual-controls, .tes-btn-group { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
-    .btn-outline-sm { border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); padding:6px 10px; border-radius:9px; font-family:inherit; font-size:0.73rem; font-weight:700; cursor:pointer; }
-    .btn-primary-xs, .btn-soft-xs, .btn-red-xs, .btn-green-xs { border:none; padding:7px 12px; border-radius:9px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer; }
-    .btn-primary-xs { background:var(--brand-blue); color:#ffffff; } .btn-green-xs { background:#16a34a; color:#ffffff; } .btn-soft-xs { background:var(--brand-blue-soft); color:var(--brand-blue); } .btn-red-xs { background:#dc2626; color:#ffffff; }
-    .form-row, .toggle-row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; } .form-row { flex-direction:column; align-items:stretch; } .small-feedback { font-size:0.74rem; color:var(--brand-green); font-weight:700; margin:6px 0 0; }
-    .table-wrap { overflow-x:auto; } .score-table { width:100%; border-collapse:collapse; font-size:0.78rem; } .score-table th, .score-table td { padding:8px; border-bottom:1px solid var(--border-light); text-align:left; }
-    .result-modal-backdrop { position:fixed; inset:0; z-index:60; background:rgba(15,23,42,0.55); display:grid; place-items:center; padding:16px; }
-    .result-modal-card { width:100%; max-width:380px; background:var(--bg-card); border:1px solid var(--border-light); border-radius:20px; padding:18px; text-align:center; }
-    .result-score-big { font-size:2.2rem; font-weight:800; color:var(--brand-blue); margin:6px 0; } .result-sub-stat { font-size:0.8rem; color:var(--text-muted); margin-bottom:12px; }
-    .result-stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; } .r-stat-box { background:var(--bg-soft); border-radius:12px; padding:8px; } .r-stat-box small { display:block; font-size:0.68rem; color:var(--text-muted); } .result-modal-actions { display:flex; flex-direction:column; gap:8px; }
-    .flying-point-bubble { position:fixed; z-index:80; background:#16a34a; color:#fff; font-weight:800; font-size:0.85rem; padding:4px 10px; border-radius:999px; pointer-events:none; transition:transform 0.75s ease, opacity 0.75s ease; }
-    .bottom-nav-bar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:580px; z-index:40; background:var(--bg-card); border-top:1px solid var(--border-light); padding:7px 6px 9px; display:grid; grid-template-columns:repeat(6,1fr); gap:2px; box-shadow:0 -4px 16px rgba(0,0,0,0.05); }
-    @media (min-width:640px) { .bottom-nav-bar { max-width:820px; } } @media (min-width:1024px) { .bottom-nav-bar { max-width:1080px; } }
-    .bottom-nav-item { border:none; background:transparent; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 2px; font-family:inherit; cursor:pointer; }
-    .bnav-icon { font-size:1.15rem; line-height:1.1; } .bnav-label { font-size:0.68rem; font-weight:700; } .bottom-nav-item.active { color:var(--brand-blue); }
+    /* =========================================
+       1. VARIABEL TEMA (GELAP & TERANG)
+       ========================================= */
+    :root {
+      --font-pixel: 'Silkscreen', monospace;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-arab: 'Amiri Quran', serif;
+      --radius-tile: 12px;
+      --radius-btn: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0d1520;
+      --bg-pattern: radial-gradient(circle at 50% 0%, #1b2a40 0%, #0d1520 75%);
+      --surface-1: #182334;
+      --surface-2: #213047;
+      --surface-inset: #111926;
+      --border-light: #354b6b;
+      --border-dark: #090e16;
+      --shadow-block: #090e16;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-gold: #f5b942;
+      --accent-gold-shadow: #9a6715;
+      --accent-emerald: #2ea87e;
+      --accent-emerald-shadow: #175c44;
+      --accent-cyan: #2b8cbe;
+      --accent-cyan-shadow: #164e6b;
+      --accent-indigo: #5b6ee1;
+      --accent-indigo-shadow: #313d87;
+      --accent-purple: #8b5cf6;
+      --accent-purple-shadow: #4c2d96;
+      --nav-bg: rgba(15, 23, 36, 0.94);
+    }
+
+    [data-theme="light"] {
+      --bg-page: #eaf1f8;
+      --bg-pattern: radial-gradient(circle at 50% 0%, #ffffff 0%, #e2ecf5 80%);
+      --surface-1: #ffffff;
+      --surface-2: #f4f8fc;
+      --surface-inset: #e6eef6;
+      --border-light: #ffffff;
+      --border-dark: #b8c7d9;
+      --shadow-block: #b0c2d6;
+      --text-main: #182334;
+      --text-muted: #5a6d85;
+      --accent-gold: #e59a16;
+      --accent-gold-shadow: #a86c08;
+      --accent-emerald: #1f9d74;
+      --accent-emerald-shadow: #116348;
+      --accent-cyan: #1d84b5;
+      --accent-cyan-shadow: #105170;
+      --accent-indigo: #4b5ed7;
+      --accent-indigo-shadow: #2c388c;
+      --accent-purple: #7c4ce0;
+      --accent-purple-shadow: #4a2891;
+      --nav-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    /* =========================================
+       2. BASE & BLOK 3D PIXEL ENGINE
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image: var(--bg-pattern);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 104px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    /* Kartu Blok 3D Bertingkat */
+    .pixel-card {
+      background: var(--surface-1);
+      border: 2px solid var(--border-dark);
+      border-radius: var(--radius-tile);
+      box-shadow:
+        inset 0 2px 0 var(--border-light),
+        0 5px 0 var(--shadow-block),
+        0 10px 18px rgba(0, 0, 0, 0.18);
+      padding: 16px;
+      margin-bottom: 16px;
+      transition: transform 0.15s ease, background 0.25s ease;
+    }
+
+    /* Tombol 3D Pixel Interaktif */
+    .pixel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-btn);
+      border: 2px solid var(--border-dark);
+      background: var(--surface-2);
+      color: var(--text-main);
+      box-shadow:
+        inset 0 2px 0 var(--border-light),
+        0 4px 0 var(--shadow-block);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .pixel-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 0 1px 0 var(--border-light),
+        0 1px 0 var(--shadow-block);
+    }
+
+    .pixel-btn.emerald {
+      background: var(--accent-emerald);
+      color: #ffffff;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.35),
+        0 4px 0 var(--accent-emerald-shadow);
+    }
+    .pixel-btn.emerald:active {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 var(--accent-emerald-shadow);
+    }
+
+    .pixel-btn.cyan {
+      background: var(--accent-cyan);
+      color: #ffffff;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.35),
+        0 4px 0 var(--accent-cyan-shadow);
+    }
+    .pixel-btn.cyan:active {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 0 var(--accent-cyan-shadow);
+    }
+
+    .pixel-btn.gold {
+      background: var(--accent-gold);
+      color: #181205;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.45),
+        0 4px 0 var(--accent-gold-shadow);
+    }
+
+    .pixel-btn.sm {
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .pixel-font {
+      font-family: var(--font-pixel);
+      letter-spacing: 0.3px;
+    }
+
+    /* =========================================
+       3. TOP BAR (HEADER)
+       ========================================= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-1);
+      border: 2px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      box-shadow:
+        inset 0 2px 0 var(--border-light),
+        0 4px 0 var(--shadow-block);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      border: 2px solid var(--border-dark);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 3px 0 var(--accent-indigo-shadow);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: var(--font-arab);
+      font-size: 1.35rem;
+      font-weight: bold;
+    }
+
+    .brand-title {
+      font-family: var(--font-pixel);
+      font-size: 0.92rem;
+      color: var(--accent-gold);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-inset);
+      border: 2px solid var(--border-dark);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* =========================================
+       4. HALAMAN & KONTROL YANG DIRAPIKAN
+       ========================================= */
+    .page {
+      display: none;
+      animation: fadeUp 0.2s ease;
+    }
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stat Mini Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-1);
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: inset 0 2px 0 var(--border-light), 0 4px 0 var(--shadow-block);
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-family: var(--font-pixel);
+      font-size: 0.85rem;
+      margin-top: 3px;
+      color: var(--accent-gold);
+    }
+
+    /* Grid Ubin Menu Isometrik 3D (Beranda) */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .menu-tile {
+      position: relative;
+      border: 2px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .menu-tile:active {
+      transform: translateY(4px);
+    }
+
+    .menu-tile.t-emerald {
+      background: linear-gradient(180deg, #32b387 0%, #228261 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #134d39;
+    }
+    .menu-tile.t-cyan {
+      background: linear-gradient(180deg, #3399cc 0%, #216b91 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #123e54;
+    }
+    .menu-tile.t-indigo {
+      background: linear-gradient(180deg, #687ae8 0%, #4655b5 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #283273;
+    }
+    .menu-tile.t-gold {
+      background: linear-gradient(180deg, #f2b138 0%, #c98618 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45), 0 6px 0 #7a4f09;
+    }
+    .menu-tile.t-forest {
+      background: linear-gradient(180deg, #4da65b 0%, #32753d 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #1d4724;
+    }
+    .menu-tile.t-purple {
+      background: linear-gradient(180deg, #9466f5 0%, #683ec4 100%);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 6px 0 #3f2280;
+    }
+
+    .tile-title {
+      font-family: var(--font-pixel);
+      font-size: 0.76rem;
+      line-height: 1.3;
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .tile-sub {
+      font-size: 0.72rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    /* Form Filter Al-Qur'an yang Rapih */
+    .card-header-flex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge-chip {
+      background: var(--surface-inset);
+      border: 2px solid var(--border-dark);
+      color: var(--accent-cyan);
+      font-family: var(--font-pixel);
+      font-size: 0.68rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .pixel-select {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--surface-inset);
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+      outline: none;
+    }
+
+    /* Baris Navigasi Halaman 2 Kolom Sejajar */
+    .page-nav-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--border-dark);
+    }
+
+    .page-nav-grid .pixel-btn {
+      width: 100%;
+    }
+
+    /* Kartu Kepala Surah & Ayat */
+    .surah-banner {
+      text-align: center;
+      background: linear-gradient(180deg, var(--surface-2), var(--surface-1));
+    }
+
+    .arab-title {
+      font-family: var(--font-arab);
+      font-size: 2rem;
+      line-height: 1.6;
+      color: var(--accent-gold);
+      margin: 4px 0;
+    }
+
+    .basmalah {
+      font-family: var(--font-arab);
+      font-size: 1.75rem;
+      line-height: 1.8;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .ayat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ayat-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .arab-verse {
+      font-family: var(--font-arab);
+      font-size: 1.95rem;
+      line-height: 2.1;
+      text-align: right;
+      direction: rtl;
+      margin-bottom: 10px;
+    }
+
+    .tajwid-highlight {
+      color: var(--accent-emerald);
+    }
+
+    .verse-translation {
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    /* Game & Murojaah Controls */
+    .action-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .prompt-box {
+      background: var(--surface-inset);
+      border: 2px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    /* =========================================
+       5. BOTTOM NAVIGATION PEDESTAL 3D
+       ========================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-top: 2px solid var(--border-dark);
+      padding: 8px 6px 10px;
+      z-index: 100;
+    }
+
+    .bottom-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+
+    .nav-pedestal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .nav-pedestal.active {
+      background: var(--surface-2);
+      border-color: var(--border-dark);
+      color: var(--text-main);
+      transform: translateY(-4px);
+      box-shadow:
+        inset 0 2px 0 var(--border-light),
+        0 4px 0 var(--accent-cyan-shadow);
+    }
+
+    .nav-pedestal span {
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+
+    /* SVG Pixel Icon Sizing */
+    .px-icon {
+      width: 24px;
+      height: 24px;
+      shape-rendering: crispEdges;
+    }
+    .px-icon-lg {
+      width: 44px;
+      height: 44px;
+      shape-rendering: crispEdges;
+    }
   </style>
 </head>
 <body>
-  <div class="app-responsive-wrapper">
-    <header class="app-topbar">
-      <div class="topbar-left-group">
-        <button id="backHistoryBtn" type="button" class="back-arrow-btn hidden" title="Kembali" aria-label="Kembali">←</button>
-        <div class="topbar-brand-icon" aria-label="Huruf Zai">ز</div>
-        <h1 class="topbar-title">Zumar Tartil</h1>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">ز</div>
+        <div>
+          <div class="brand-title">ZUMAR TARTIL</div>
+          <div class="brand-sub">30 Juz Murojaah & Tilawah</div>
+        </div>
       </div>
-      <div class="topbar-right-actions">
-        <button id="quickThemeBtn" type="button" class="pill-action-btn" title="Ganti Tema">🌙</button>
-        <button id="topAccountBtn" type="button" class="pill-account-btn" data-jump-view="pengaturan">
-          <span id="topAccountName">Saprudin</span>
-        </button>
+      <div class="topbar-actions">
+        <button class="pixel-btn sm" id="themeToggle" title="Ganti Tema Gelap/Terang">🌙</button>
+        <div class="user-pill">
+          <span>👳‍♂️</span>
+          <span>Saprudin</span>
+        </div>
       </div>
     </header>
 
-    <main class="app-main">
-      <!-- 0. BERANDA -->
-      <section id="view-dashboard" class="view-section active">
-        <div class="home-greeting-row">
-          <div>
-            <div class="hijri-date-label">28 Jumadil Akhir 1448 H • Sel, 8 Des</div>
-            <h2 class="greeting-heading" id="greetingTitle">Assalamu'alaikum, Saprudin</h2>
-            <div class="greeting-sub-accent">
-              Siap menjaga hafalan 30 Juz • Poin Game: <strong id="heroPointsInline">0</strong> Poin
-            </div>
-          </div>
-          <div class="status-chip-white" id="dbStatusBadge">
-            <span class="db-dot" id="dbDot"></span>
-            <span id="dbStatusText">Smart Tartil Voice</span>
-          </div>
+    <!-- =====================================
+         HALAMAN 1: BERANDA
+         ===================================== -->
+    <section id="page-beranda" class="page active">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Poin Game</div>
+          <div class="stat-val">2,450 XP</div>
         </div>
-
-        <div class="quick-circle-grid">
-          <button type="button" class="quick-circle-item" data-jump-view="baca">
-            <div class="circle-icon active-blue">📖</div>
-            <span>Baca Qur'an</span>
-          </button>
-          <button type="button" class="quick-circle-item" data-jump-view="menghafal">
-            <div class="circle-icon teal-soft">🧠</div>
-            <span>Murojaah</span>
-          </button>
-          <button type="button" class="quick-circle-item" data-jump-view="tes">
-            <div class="circle-icon blue-soft">🎙️</div>
-            <span>Game Suara</span>
-          </button>
-          <button type="button" class="quick-circle-item" data-jump-view="skor">
-            <div class="circle-icon slate-soft">🏆</div>
-            <span>Poin Game</span>
-          </button>
+        <div class="stat-box">
+          <div class="stat-label">Hafal</div>
+          <div class="stat-val" style="color: var(--accent-emerald);">42 BLOK</div>
         </div>
-
-        <div class="two-col-cards">
-          <div class="info-card clickable-card" data-jump-view="baca">
-            <div class="card-top-row">
-              <span class="card-badge-icon green">📖</span>
-              <span class="card-arrow">→</span>
-            </div>
-            <div class="card-caption">Terakhir Dibaca</div>
-            <div class="card-big-title" id="dashLastReadSurah">QS. Al-Baqarah</div>
-            <div class="card-foot-green" id="dashLastReadMeta">Ayat 35 • Hal 6</div>
-          </div>
-
-          <div class="info-card clickable-card" data-jump-view="skor">
-            <div class="card-top-row">
-              <span class="card-badge-icon blue">🏆</span>
-              <span class="card-points-pill"><strong id="headerTotalPoints">0</strong> poin</span>
-            </div>
-            <div class="card-caption">Poin Game &amp; Ayat Hafal</div>
-            <div class="card-big-title"><span id="dashMemorizedBlocks">0</span> Hafal</div>
-            <div class="streak-bars">
-              <span class="s-bar"></span><span class="s-bar"></span><span class="s-bar"></span>
-              <span class="s-bar"></span><span class="s-bar"></span><span class="s-bar"></span>
-              <span class="s-bar active"></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="info-card full-card">
-          <div class="card-header-flex">
-            <h3>Progres Hafalan &amp; Poin Game</h3>
-            <span class="link-blue" data-jump-view="skor">Lihat Poin →</span>
-          </div>
-
-          <div class="stats-strip-5">
-            <div class="stat-col active-col">
-              <small>Poin Hari Ini</small>
-              <strong id="dashTodayPoints">0</strong>
-            </div>
-            <div class="stat-col">
-              <small>Ayat/Blok Hafal</small>
-              <strong id="dashBlocksCount2">0</strong>
-            </div>
-            <div class="stat-col">
-              <small>Mushaf</small>
-              <strong>30 Juz</strong>
-            </div>
-            <div class="stat-col">
-              <small>Halaman</small>
-              <strong>604 Hal</strong>
-            </div>
-          </div>
-
-          <div id="dashMurojaahAlert" class="inline-reminder-note hidden">
-            🔔 Hari ini belum ada sesi Game / Murojaah. Yuk mulai murojaah singkat sekarang!
-          </div>
-
-          <button type="button" class="btn-primary-wide" data-jump-view="menghafal">
-            Murojaah (Tampilan Per Ayat • Klik Kotak Tandai Hafal)
-          </button>
-        </div>
-
-        <div class="info-card full-card">
-          <div class="tip-title">Adab &amp; Keutamaan Murojaah</div>
-          <p class="tip-desc">
-            Awali setiap sesi murojaah dengan niat yang tulus dan membaca <strong>Basmalah</strong> agar hafalan semakin kokoh.
-          </p>
-          <div class="tip-compare-box">
-            <div class="tip-tag-row">
-              <span class="tip-num">ز</span>
-              <span>Buka Sesi Dengan Basmalah</span>
-              <span class="tip-ok-pill">Zumar Tartil</span>
-            </div>
-            <div class="basmalah-proportional quran-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            <div class="tip-caption-center">
-              "Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya."
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 1. BACA QUR'AN -->
-      <section id="view-baca" class="view-section hidden">
-        <div class="section-top-card">
-          <div class="card-header-flex">
-            <div>
-              <span class="mini-kicker">Zumar Tartil • Mushaf Per Ayat &amp; Tajwid Berwarna</span>
-              <h2 class="section-heading">Baca Qur'an</h2>
-            </div>
-            <span class="pill-soft-blue" id="bacaCacheBadge">Per Ayat</span>
-          </div>
-
-          <div class="filter-row-3">
-            <div>
-              <label for="bacaJuzFilter">Juz (1–30)</label>
-              <select id="bacaJuzFilter" class="select-clean"></select>
-            </div>
-            <div>
-              <label for="bacaSurahSelect">Surah (1–114)</label>
-              <select id="bacaSurahSelect" class="select-clean"></select>
-            </div>
-            <div>
-              <label for="bacaPageSelect">Halaman (1–604)</label>
-              <select id="bacaPageSelect" class="select-clean"></select>
-            </div>
-          </div>
-
-          <div class="page-stepper-row">
-            <button type="button" id="bacaNextPageBtn" class="btn-outline-sm">◀ Hal. Berikutnya (Kiri)</button>
-            <span id="bacaStatusInfo" class="stepper-label">Hal. 6</span>
-            <button type="button" id="bacaPrevPageBtn" class="btn-outline-sm">Hal. Sebelumnya (Kanan) ▶</button>
-          </div>
-        </div>
-
-        <div id="bacaAyahFeed" class="qurancom-feed-wrap"></div>
-      </section>
-
-      <!-- 2. MUROJAAH -->
-      <section id="view-menghafal" class="view-section hidden">
-        <div class="section-top-card">
-          <div class="card-header-flex">
-            <div>
-              <span class="mini-kicker">Murojaah • Klik Kotak Ayat untuk Tandai Hafal</span>
-              <h2 class="section-heading">Murojaah Hafalan</h2>
-            </div>
-            <span class="pill-soft-green" id="hafalProgressBadge">0 Hafal</span>
-          </div>
-
-          <div class="filter-row-3">
-            <div>
-              <label for="hafalJuzFilter">Juz (1–30)</label>
-              <select id="hafalJuzFilter" class="select-clean"></select>
-            </div>
-            <div>
-              <label for="hafalSurahSelect">Surah (1–114)</label>
-              <select id="hafalSurahSelect" class="select-clean"></select>
-            </div>
-            <div>
-              <label for="hafalPageSelect">Halaman (1–604)</label>
-              <select id="hafalPageSelect" class="select-clean"></select>
-            </div>
-          </div>
-
-          <div class="page-stepper-row">
-            <button type="button" id="hafalNextPageBtn" class="btn-outline-sm">◀ Hal. Berikutnya (Kiri)</button>
-            <span id="hafalStatusInfo" class="stepper-label">Klik kotak ayat untuk menandai hafal</span>
-            <button type="button" id="hafalPrevPageBtn" class="btn-outline-sm">Hal. Sebelumnya (Kanan) ▶</button>
-          </div>
-        </div>
-
-        <div id="murojaahAyahFeed" class="qurancom-feed-wrap"></div>
-
-        <div class="murojaah-history-box">
-          <div class="card-header-flex" style="margin-bottom:4px;">
-            <h3>Riwayat Murojaah</h3>
-            <span class="pill-soft-green">Tanpa Poin</span>
-          </div>
-          <ul class="murojaah-history-list" id="murojaahHistoryList">
-            <li>Belum ada riwayat murojaah tercatat.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 3. GAME TES HAFALAN -->
-      <section id="view-tes" class="view-section hidden">
-        <div id="tesSetupPanel" class="info-card full-card">
-          <div class="card-header-flex">
-            <div>
-              <span class="mini-kicker">Game Murojaah • Smart Tartil Voice &amp; Fuzzy Arabic</span>
-              <h2 class="section-heading">Game Sambung &amp; Rangkaian Ayat</h2>
-            </div>
-            <span class="pill-soft-blue" id="tesEngineBadge">🎙️ Smart Arabic Voice</span>
-          </div>
-
-          <div class="mode-switcher-tabs" role="tablist">
-            <button type="button" id="tabGameChain" class="mode-tab-btn active" data-game-mode="chain">
-              📖 Lanjut Rangkaian Ayat
-            </button>
-            <button type="button" id="tabGameSambungAudio" class="mode-tab-btn" data-game-mode="sambung_audio">
-              🔊 Sambung Ayat (Audio)
-            </button>
-          </div>
-
-          <div class="warm-guide-box">
-            <div class="warm-bismillah quran-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            <p id="tesWarmGuideText" class="warm-guide-text">
-              Mikrofon <strong>otomatis terkunci saat audio qari berbunyi</strong> sehingga tidak bocor mengisi jawaban sendiri. Bacaan dicocokkan per kata secara fonetik Arab dan mendukung <strong>Waqaf &amp; Ibtida'</strong>.
-            </p>
-          </div>
-
-          <div class="filter-row-2">
-            <div>
-              <label for="tesJuzSelect">1. Pilih Juz (1–30)</label>
-              <select id="tesJuzSelect" class="select-clean"></select>
-            </div>
-            <div>
-              <label for="tesSurahSelect">2. Pilih Surah</label>
-              <select id="tesSurahSelect" class="select-clean"></select>
-            </div>
-          </div>
-
-          <div class="filter-row-3">
-            <div>
-              <label for="tesStartAyahInput">3. Dari Ayat</label>
-              <input type="number" id="tesStartAyahInput" class="select-clean" min="1" value="1" />
-            </div>
-            <div>
-              <label for="tesEndAyahInput">4. Sampai Ayat</label>
-              <input type="number" id="tesEndAyahInput" class="select-clean" min="1" value="10" />
-            </div>
-            <div>
-              <label for="tesDifficultySelect">5. Kesulitan</label>
-              <select id="tesDifficultySelect" class="select-clean">
-                <option value="mudah">Mudah (Berurutan)</option>
-                <option value="sedang">Sedang (Acak Sebagian)</option>
-                <option value="sulit">Sulit (Acak Penuh)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="filter-row-2">
-            <div>
-              <label for="tesDurationSelect">6. Waktu Game</label>
-              <select id="tesDurationSelect" class="select-clean">
-                <option value="60">60 Detik (1 Menit)</option>
-                <option value="120" selected>120 Detik (2 Menit)</option>
-                <option value="180">180 Detik (3 Menit)</option>
-                <option value="300">300 Detik (5 Menit)</option>
-              </select>
-            </div>
-            <div id="tesChainLengthRow">
-              <label for="tesChainLengthSelect">7. Rangkaian Ayat Per Soal</label>
-              <select id="tesChainLengthSelect" class="select-clean">
-                <option value="5" selected>5 Ayat (1 Tampil + 4 Blur)</option>
-                <option value="4">4 Ayat (1 Tampil + 3 Blur)</option>
-                <option value="3">3 Ayat (1 Tampil + 2 Blur)</option>
-                <option value="2">2 Ayat (1 Tampil + 1 Blur)</option>
-              </select>
-            </div>
-          </div>
-
-          <button type="button" id="tesPlayBtn" class="btn-primary-wide">
-            🤲 Bismillah &amp; Mainkan (10 Soal)
-          </button>
-        </div>
-
-        <div id="tesGamePanel" class="hidden">
-          <div class="game-top-bar">
-            <button type="button" id="tesBackSetupBtn" class="btn-outline-sm">← Ganti Pengaturan</button>
-            <span class="game-round-counter" id="tesRoundCounter">Soal: 1 dari 10</span>
-            <span class="countdown-timer-pill" id="tesTimerBadge">⏱ 02:00</span>
-          </div>
-
-          <div class="ten-question-progress" id="tesTenProgressBar"></div>
-
-          <div class="mushaf-stack-wrap">
-            <div class="stack-layer-back-1"></div>
-            <div class="stack-layer-back-2"></div>
-
-            <div class="tarteel-card" dir="rtl">
-              <div class="mushaf-blur-sheet quran-text" id="tesCardBody"></div>
-
-              <div class="tarteel-card-footer-ltr" dir="ltr">
-                <div class="card-footer-left-meta">
-                  <strong id="tesCardSurahTitle">12 Yusuf</strong>
-                  <span class="card-footer-sub-ayah" id="tesCardAyahLabel">✦ Ayat 33</span>
-                </div>
-
-                <div class="card-footer-right-actions">
-                  <span id="tesLiveScoreBadge" style="font-size:0.75rem;padding:3px 8px;border-radius:999px;background:rgba(21,78,168,0.1);">
-                    Poin: <strong id="tesScoreTargetNum">0</strong> • Benar: 0
-                  </span>
-                  <button type="button" id="tesPeekAllBtn" class="card-icon-action-btn" title="Buka Blur Pancingan">👁</button>
-                  <button type="button" id="tesListenAyahBtn" class="card-icon-action-btn" title="Dengar / Stop Ayat">🔊</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="info-card full-card mic-only-card">
-            <div class="mic-center-stage">
-              <div class="timer-running-label" id="tesRunningTimerText">Waktu berjalan: 02:00</div>
-              <div class="word-match-meter" title="Progres kecocokan kata ayat">
-                <div class="word-match-meter-fill" id="tesWordMatchFill"></div>
-              </div>
-              <button type="button" id="tesMicBtn" class="mic-fab-btn" title="Mikrofon">🎙️</button>
-              <span class="mic-sub-hint" id="tesMicHintText">Klik 2x bagian blur untuk intip • Silakan baca ayat lanjutan</span>
-
-              <div class="mic-manual-controls">
-                <button type="button" id="tesResetUtteranceBtn" class="btn-outline-sm">↺ Ulangi Bacaan</button>
-                <button type="button" id="tesConfirmVerseBtn" class="btn-green-xs">✓ Selesai Baca Ayat Ini</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. POIN GAME -->
-      <section id="view-skor" class="view-section hidden">
-        <div class="section-top-card">
-          <div class="card-header-flex">
-            <div>
-              <span class="mini-kicker">Khusus Poin Game (Mulai 2 Poin + Kecepatan)</span>
-              <h2 class="section-heading">Poin Game Saya</h2>
-            </div>
-            <span class="pill-soft-blue">Total: <strong id="skorTotalHighlight">0</strong> Poin</span>
-          </div>
-        </div>
-
-        <div id="skorReminderBanner" class="inline-reminder-note hidden">
-          ⏰ Hari ini belum tercatat poin Game. Yuk mainkan Game Sambung / Rangkaian Ayat!
-        </div>
-
-        <div class="info-card full-card">
-          <div class="tip-title">🌱 Motivasi Menghafal</div>
-          <p id="motivationQuoteText" class="tip-desc">
-            "Sedikit demi sedikit yang rutin dijaga jauh lebih kuat daripada banyak namun terputus."
-          </p>
-          <button type="button" id="nextMotivationBtn" class="btn-soft-xs">✨ Motivasi Lainnya</button>
-        </div>
-
-        <div class="info-card full-card">
-          <div class="tip-title">Riwayat Poin Game Per Hari</div>
-          <div class="table-wrap">
-            <table class="score-table">
-              <thead>
-                <tr>
-                  <th>Tanggal</th>
-                  <th>Poin</th>
-                  <th>Jawaban Tepat</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="dailyScoresTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. PENGATURAN -->
-      <section id="view-pengaturan" class="view-section hidden">
-        <div class="section-top-card">
-          <div class="card-header-flex">
-            <div>
-              <span class="mini-kicker">Akun, Tema &amp; Qari Murottal</span>
-              <h2 class="section-heading">Pengaturan</h2>
-            </div>
-            <span class="pill-soft-blue" id="accountPlanBadge">Zumar Tartil</span>
-          </div>
-        </div>
-
-        <div class="info-card full-card">
-          <div class="tip-title">👤 Profil Akun</div>
-          <div class="form-row">
-            <label for="settingNameInput">Nama Pengguna</label>
-            <input type="text" id="settingNameInput" class="select-clean" />
-          </div>
-          <div class="form-row">
-            <label for="settingEmailInput">Email</label>
-            <input type="email" id="settingEmailInput" class="select-clean" />
-          </div>
-          <button type="button" id="saveAccountBtn" class="btn-primary-xs">Simpan Profil</button>
-          <p class="small-feedback" id="accountSaveMsg"></p>
-        </div>
-
-        <div class="info-card full-card">
-          <div class="tip-title">🎨 Tampilan, Qari Murottal &amp; Audio</div>
-          <div class="toggle-row">
-            <span>Tema Aplikasi</span>
-            <select id="settingThemeSelect" class="select-clean compact-select">
-              <option value="light">☀️ Terang</option>
-              <option value="dark">🌙 Gelap</option>
-            </select>
-          </div>
-          <div class="toggle-row">
-            <span>Qari Murottal</span>
-            <select id="settingQariSelect" class="select-clean compact-select">
-              <option value="Alafasy_128kbps|Mishary Rashid Alafasy">Mishary Rashid Alafasy</option>
-              <option value="Husary_128kbps|Mahmoud Khalil Al-Husary">Mahmoud Khalil Al-Husary</option>
-              <option value="Abdul_Basit_Murattal_192kbps|Abdul Basit (Murattal)">Abdul Basit (Murattal)</option>
-              <option value="Maher_AlMuaiqly_128kbps|Maher Al-Muaiqly">Maher Al-Muaiqly</option>
-            </select>
-          </div>
-          <div class="toggle-row">
-            <span>Pengingat Murojaah Harian</span>
-            <input type="checkbox" id="settingNotifCheck" checked />
-          </div>
-          <div class="toggle-row">
-            <span id="audioTrackLabel">Murottal: Mishary Rashid Alafasy</span>
-            <button type="button" id="stopAudioBtn" class="btn-outline-sm">⏹ Stop Audio</button>
-          </div>
-        </div>
-
-        <div class="info-card full-card">
-          <div class="tip-title">👑 Premium &amp; Informasi Aplikasi</div>
-          <p class="tip-desc">
-            <strong>Zumar Tartil</strong> — Mushaf per ayat ala Qur'an.com dengan pewarnaan hukum tajwid, mode murojaah interaktif, serta game suara Smart Arabic Voice dengan pengunci anti-bocor audio qari.
-          </p>
-          <div class="tes-btn-group">
-            <button type="button" id="upgradePremiumBtn" class="btn-primary-xs">Aktifkan Premium</button>
-            <button type="button" id="logoutBtn" class="btn-red-xs">🚪 Log Out</button>
-          </div>
-          <p class="small-feedback" id="premiumStatusMsg"></p>
-          <p class="small-feedback" id="logoutMsg"></p>
-        </div>
-      </section>
-    </main>
-
-    <!-- Popup Hasil Game -->
-    <div id="tesResultModal" class="result-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
-      <div class="result-modal-card">
-        <div class="result-modal-badge" id="resultModalBadge">🏆 Hasil Game</div>
-        <h3 id="resultModalTitle" class="result-modal-title">Perolehan Poin Game</h3>
-        <div class="result-score-big" id="resultFinalScoreText">0</div>
-        <div class="result-sub-stat" id="resultAccuracyText">Akurasi: 0%</div>
-
-        <div class="result-stats-grid">
-          <div class="r-stat-box ok"><small>Jawaban Benar</small><strong id="resultCorrectCount">0</strong></div>
-          <div class="r-stat-box err"><small>Jawaban Salah</small><strong id="resultWrongCount">0</strong></div>
-          <div class="r-stat-box pts"><small>Poin Didapat</small><strong id="resultPointsEarned">+0</strong></div>
-        </div>
-
-        <div class="result-modal-actions">
-          <button type="button" id="resultPlayAgainBtn" class="btn-primary-wide">🔁 Main Lagi (10 Soal)</button>
-          <button type="button" id="resultCloseBtn" class="btn-outline-sm" style="width:100%;padding:10px;">Tutup Popup</button>
+        <div class="stat-box">
+          <div class="stat-label">Streak</div>
+          <div class="stat-val" style="color: #fb7185;">7 HARI</div>
         </div>
       </div>
-    </div>
 
-    <nav class="bottom-nav-bar" id="mainMenu" aria-label="Navigasi Utama">
-      <button type="button" class="bottom-nav-item active" data-view="dashboard"><span class="bnav-icon">🏠</span><span class="bnav-label">Beranda</span></button>
-      <button type="button" class="bottom-nav-item" data-view="baca"><span class="bnav-icon">📖</span><span class="bnav-label">Al-Qur'an</span></button>
-      <button type="button" class="bottom-nav-item" data-view="menghafal"><span class="bnav-icon">🧠</span><span class="bnav-label">Murojaah</span></button>
-      <button type="button" class="bottom-nav-item" data-view="tes"><span class="bnav-icon">🎙️</span><span class="bnav-label">Game</span></button>
-      <button type="button" class="bottom-nav-item" data-view="skor"><span class="bnav-icon">🏆</span><span class="bnav-label">Poin</span></button>
-      <button type="button" class="bottom-nav-item" data-view="pengaturan"><span class="bnav-icon">⚙️</span><span class="bnav-label">Atur</span></button>
-    </nav>
+      <div class="tile-grid">
+        <div class="menu-tile t-emerald" onclick="switchPage('quran')">
+          <!-- Ikon Rehal Mushaf 3D Pixel -->
+          <svg class="px-icon-lg" viewBox="0 0 16 16">
+            <rect x="2" y="3" width="5" height="6" fill="#fef3c7"/>
+            <rect x="9" y="3" width="5" height="6" fill="#fde68a"/>
+            <rect x="7" y="4" width="2" height="5" fill="#92400e"/>
+            <rect x="3" y="9" width="10" height="2" fill="#b45309"/>
+            <rect x="4" y="11" width="3" height="3" fill="#78350f"/>
+            <rect x="9" y="11" width="3" height="3" fill="#78350f"/>
+          </svg>
+          <div class="tile-title">BACA QUR'AN</div>
+          <div class="tile-sub">QS. Al-Kafirun • Hal. 603</div>
+        </div>
+
+        <div class="menu-tile t-cyan" onclick="switchPage('murojaah')">
+          <!-- Ikon Otak & Bulan Sabit 3D Pixel -->
+          <svg class="px-icon-lg" viewBox="0 0 16 16">
+            <rect x="4" y="4" width="7" height="6" fill="#bae6fd"/>
+            <rect x="3" y="5" width="9" height="4" fill="#7dd3fc"/>
+            <rect x="7" y="4" width="1" height="6" fill="#0284c7"/>
+            <rect x="12" y="2" width="2" height="4" fill="#fef08a"/>
+            <rect x="5" y="11" width="5" height="2" fill="#38bdf8"/>
+          </svg>
+          <div class="tile-title">MUROJAAH</div>
+          <div class="tile-sub">Uji Blok Hafalan</div>
+        </div>
+
+        <div class="menu-tile t-indigo" onclick="switchPage('game')">
+          <!-- Ikon Mikrofon & Gelombang 3D Pixel -->
+          <svg class="px-icon-lg" viewBox="0 0 16 16">
+            <rect x="6" y="2" width="4" height="6" fill="#e2e8f0"/>
+            <rect x="7" y="3" width="2" height="4" fill="#94a3b8"/>
+            <rect x="5" y="7" width="6" height="2" fill="#cbd5e1"/>
+            <rect x="7" y="9" width="2" height="3" fill="#64748b"/>
+            <rect x="5" y="12" width="6" height="2" fill="#475569"/>
+            <rect x="2" y="4" width="1" height="4" fill="#38bdf8"/>
+            <rect x="13" y="4" width="1" height="4" fill="#38bdf8"/>
+          </svg>
+          <div class="tile-title">SAMBUNG AYAT</div>
+          <div class="tile-sub">+50 PTS / Sesi</div>
+        </div>
+
+        <div class="menu-tile t-gold" onclick="switchPage('poin')">
+          <!-- Ikon Piala Emas 3D Pixel -->
+          <svg class="px-icon-lg" viewBox="0 0 16 16">
+            <rect x="4" y="2" width="8" height="5" fill="#fef08a"/>
+            <rect x="5" y="3" width="6" height="4" fill="#facc15"/>
+            <rect x="2" y="3" width="2" height="3" fill="#eab308"/>
+            <rect x="12" y="3" width="2" height="3" fill="#eab308"/>
+            <rect x="7" y="7" width="2" height="4" fill="#ca8a04"/>
+            <rect x="4" y="11" width="8" height="3" fill="#854d0e"/>
+          </svg>
+          <div class="tile-title">RIWAYAT & SKOR</div>
+          <div class="tile-sub">Peringkat & Lencana</div>
+        </div>
+
+        <div class="menu-tile t-forest" onclick="switchPage('game')">
+          <!-- Ikon Target Panahan 3D Pixel -->
+          <svg class="px-icon-lg" viewBox="0 0 16 16">
+            <rect x="4" y="2" width="8" height="10" fill="#f8fafc"/>
+            <rect x="5" y="3" width="6" height="8" fill="#3b82f6"/>
+            <rect x="6" y="4" width="4" height="6" fill="#ef4444"/>
+            <rect x="7" y="6" width="2" height="2" fill="#facc15"/>
+            <rect x="5" y="12" width="1" height="3" fill="#78350f"/>
+            <rect x="10" y="12" width="1" height="3" fill="#78350f"/>
+          </svg>
+          <div class="tile-title">TANTANGAN</div>
+          <div class="tile-sub">Target Harian Juz 30</div>
+        </div>
+
+        <div class="menu-tile t-purple" onclick="switchPage('atur')">
+          <!-- Ikon Kaset / Equalizer Qari 3D Pixel -->
+          <svg class="px-icon-lg" viewBox="0 0 16 16">
+            <rect x="2" y="4" width="12" height="8" fill="#cbd5e1"/>
+            <rect x="3" y="5" width="10" height="6" fill="#334155"/>
+            <rect x="4" y="6" width="3" height="3" fill="#f8fafc"/>
+            <rect x="9" y="6" width="3" height="3" fill="#f8fafc"/>
+            <rect x="6" y="10" width="4" height="2" fill="#94a3b8"/>
+          </svg>
+          <div class="tile-title">PENGATURAN QARI</div>
+          <div class="tile-sub">Audio & Tampilan</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 2: AL-QUR'AN (TOMBOL SUDAH RAPI)
+         ===================================== -->
+    <section id="page-quran" class="page">
+      <div class="pixel-card">
+        <div class="card-header-flex">
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-cyan);">MUSHAF PER AYAT & TAJWID</div>
+            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Baca Qur'an</h2>
+          </div>
+          <span class="badge-chip">Hal. 603 • Juz 30</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Juz (1–30)</label>
+          <select class="pixel-select">
+            <option selected>Juz 30</option>
+            <option>Juz 29</option>
+            <option>Juz 1</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Surah (1–114)</label>
+          <select class="pixel-select">
+            <option selected>109. QS. Al-Kafirun (Orang-Orang Kafir)</option>
+            <option>110. QS. An-Nasr (Pertolongan)</option>
+            <option>112. QS. Al-Ikhlas (Ikhlas)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Halaman (1–604)</label>
+          <select class="pixel-select">
+            <option selected>Hal. 603</option>
+            <option>Hal. 604</option>
+            <option>Hal. 602</option>
+          </select>
+        </div>
+
+        <!-- Grid 2 Kolom Sejajar & Rapi -->
+        <div class="page-nav-grid">
+          <button class="pixel-btn">◀ Hal. Berikutnya</button>
+          <button class="pixel-btn">Hal. Sebelumnya ▶</button>
+        </div>
+      </div>
+
+      <!-- Banner Surah -->
+      <div class="pixel-card surah-banner">
+        <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">Surah #109 • Juz 30</div>
+        <div class="arab-title">سُورَةُ الْكَافِرُونَ</div>
+        <div style="font-size: 0.82rem; font-weight: 700;">QS. Al-Kafirun (Orang-Orang Kafir)</div>
+        <div class="basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      </div>
+
+      <!-- Kartu Ayat 1 -->
+      <div class="pixel-card">
+        <div class="ayat-top">
+          <span class="badge-chip">109:1 • QS. Al-Kafirun</span>
+          <div class="ayat-actions">
+            <button class="pixel-btn sm emerald" onclick="togglePlay(this)">▶ Dengar</button>
+            <button class="pixel-btn sm cyan" onclick="toggleTajwid()">Tajwid</button>
+          </div>
+        </div>
+        <div class="arab-verse">
+          قُلْ <span class="tajwid-highlight">يَا أَيُّهَا</span> الْكَافِرُونَ ﴿١﴾
+        </div>
+        <div class="verse-translation">
+          Katakanlah (Muhammad), "Wahai orang-orang kafir!"
+        </div>
+      </div>
+
+      <!-- Kartu Ayat 2 -->
+      <div class="pixel-card">
+        <div class="ayat-top">
+          <span class="badge-chip">109:2 • QS. Al-Kafirun</span>
+          <div class="ayat-actions">
+            <button class="pixel-btn sm emerald" onclick="togglePlay(this)">▶ Dengar</button>
+            <button class="pixel-btn sm cyan" onclick="toggleTajwid()">Tajwid</button>
+          </div>
+        </div>
+        <div class="arab-verse">
+          لَا أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾
+        </div>
+        <div class="verse-translation">
+          "Aku tidak akan menyembah apa yang kamu sembah."
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 3: MUROJAAH HAFALAN
+         ===================================== -->
+    <section id="page-murojaah" class="page">
+      <div class="pixel-card">
+        <div class="card-header-flex">
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-cyan);">UJI KEKUATAN HAFALAN</div>
+            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Murojaah Blok</h2>
+          </div>
+          <span class="badge-chip">Blok 12 • Juz 30</span>
+        </div>
+
+        <div class="prompt-box">
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">Bacakan lanjutan setelah ayat berikut:</div>
+          <div class="arab-verse" style="text-align: center; margin-bottom: 0;">
+            وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ﴿٣﴾
+          </div>
+        </div>
+
+        <div class="action-row-3">
+          <button class="pixel-btn emerald">✔ Lancar</button>
+          <button class="pixel-btn gold">~ Ragu</button>
+          <button class="pixel-btn">↺ Ulangi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 4: GAME SAMBUNG AYAT
+         ===================================== -->
+    <section id="page-game" class="page">
+      <div class="pixel-card">
+        <div class="card-header-flex">
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-gold);">ARENA TANTANGAN SUARA</div>
+            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Sambung Ayat</h2>
+          </div>
+          <span class="badge-chip" style="color: var(--accent-gold);">+50 PTS</span>
+        </div>
+
+        <div class="prompt-box">
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px;">Dengarkan potongan audio, lalu sambung ayatnya:</div>
+          <div class="arab-verse" style="text-align: center; margin-bottom: 4px;">
+            إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾
+          </div>
+          <div style="font-family: var(--font-pixel); font-size: 0.72rem; color: var(--accent-cyan);">
+            [ ? ? ? AYAT BERIKUTNYA ? ? ? ]
+          </div>
+        </div>
+
+        <div class="action-row-3">
+          <button class="pixel-btn cyan">🔊 Soal</button>
+          <button class="pixel-btn emerald">🎙️ Rekam</button>
+          <button class="pixel-btn gold">✔ Cek</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 5: POIN & SKOR
+         ===================================== -->
+    <section id="page-poin" class="page">
+      <div class="pixel-card">
+        <div class="card-header-flex">
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-gold);">PENCAPAIAN SANTRI & GURU</div>
+            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Riwayat & Skor</h2>
+          </div>
+          <span class="badge-chip" style="color: var(--accent-gold);">Level 28</span>
+        </div>
+
+        <div class="stats-row" style="margin-bottom: 0;">
+          <div class="stat-box">
+            <div class="stat-label">Total XP</div>
+            <div class="stat-val">2,450</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Akurasi</div>
+            <div class="stat-val" style="color: var(--accent-emerald);">94%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Lencana</div>
+            <div class="stat-val" style="color: var(--accent-cyan);">12</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         HALAMAN 6: PENGATURAN
+         ===================================== -->
+    <section id="page-atur" class="page">
+      <div class="pixel-card">
+        <div class="card-header-flex">
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; color: var(--accent-purple);">PREFERENSI APLIKASI</div>
+            <h2 class="pixel-font" style="font-size: 1.05rem; margin-top: 2px;">Pengaturan</h2>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Pilih Qari Murottal</label>
+          <select class="pixel-select">
+            <option selected>Syaikh Mishary Rashid Alafasy</option>
+            <option>Syaikh Mahmoud Khalil Al-Husary</option>
+            <option>Syaikh Saad Al-Ghamdi</option>
+          </select>
+        </div>
+
+        <div class="page-nav-grid" style="border-top: none; padding-top: 4px;">
+          <button class="pixel-btn cyan" onclick="setTheme('dark')">🌙 Mode Gelap</button>
+          <button class="pixel-btn gold" onclick="setTheme('light')">☀️ Mode Terang</button>
+        </div>
+      </div>
+    </section>
   </div>
 
+  <!-- =====================================
+       BOTTOM NAVIGATION (6 PEDESTAL 3D)
+       ===================================== -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-pedestal active" data-target="beranda" onclick="switchPage('beranda')">
+        <svg class="px-icon" viewBox="0 0 16 16">
+          <rect x="7" y="2" width="2" height="2" fill="#f97316"/>
+          <rect x="5" y="4" width="6" height="2" fill="#ea580c"/>
+          <rect x="3" y="6" width="10" height="2" fill="#c2410c"/>
+          <rect x="4" y="8" width="8" height="6" fill="#fef3c7"/>
+          <rect x="7" y="10" width="2" height="4" fill="#78350f"/>
+        </svg>
+        <span>Beranda</span>
+      </button>
+
+      <button class="nav-pedestal" data-target="quran" onclick="switchPage('quran')">
+        <svg class="px-icon" viewBox="0 0 16 16">
+          <rect x="2" y="3" width="5" height="8" fill="#fef3c7"/>
+          <rect x="9" y="3" width="5" height="8" fill="#fde68a"/>
+          <rect x="7" y="3" width="2" height="9" fill="#b45309"/>
+          <rect x="3" y="12" width="10" height="2" fill="#78350f"/>
+        </svg>
+        <span>Al-Qur'an</span>
+      </button>
+
+      <button class="nav-pedestal" data-target="murojaah" onclick="switchPage('murojaah')">
+        <svg class="px-icon" viewBox="0 0 16 16">
+          <rect x="4" y="4" width="8" height="7" fill="#7dd3fc"/>
+          <rect x="3" y="5" width="10" height="5" fill="#38bdf8"/>
+          <rect x="7" y="4" width="2" height="7" fill="#0284c7"/>
+          <rect x="5" y="11" width="6" height="2" fill="#0369a1"/>
+        </svg>
+        <span>Murojaah</span>
+      </button>
+
+      <button class="nav-pedestal" data-target="game" onclick="switchPage('game')">
+        <svg class="px-icon" viewBox="0 0 16 16">
+          <rect x="6" y="2" width="4" height="7" fill="#e2e8f0"/>
+          <rect x="5" y="7" width="6" height="2" fill="#94a3b8"/>
+          <rect x="7" y="9" width="2" height="3" fill="#64748b"/>
+          <rect x="5" y="12" width="6" height="2" fill="#475569"/>
+        </svg>
+        <span>Game</span>
+      </button>
+
+      <button class="nav-pedestal" data-target="poin" onclick="switchPage('poin')">
+        <svg class="px-icon" viewBox="0 0 16 16">
+          <rect x="4" y="2" width="8" height="6" fill="#facc15"/>
+          <rect x="2" y="3" width="2" height="3" fill="#eab308"/>
+          <rect x="12" y="3" width="2" height="3" fill="#eab308"/>
+          <rect x="7" y="8" width="2" height="3" fill="#ca8a04"/>
+          <rect x="4" y="11" width="8" height="3" fill="#854d0e"/>
+        </svg>
+        <span>Poin</span>
+      </button>
+
+      <button class="nav-pedestal" data-target="atur" onclick="switchPage('atur')">
+        <svg class="px-icon" viewBox="0 0 16 16">
+          <rect x="7" y="2" width="2" height="12" fill="#94a3b8"/>
+          <rect x="2" y="7" width="12" height="2" fill="#94a3b8"/>
+          <rect x="4" y="4" width="8" height="8" fill="#cbd5e1"/>
+          <rect x="6" y="6" width="4" height="4" fill="#334155"/>
+        </svg>
+        <span>Atur</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
-    const STORAGE_KEY = "zumar_tartil_state_v4";
-    const BASMALAH_TEXT = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
 
-    const SURAH_INDEX_114 = [
-      { number: 1, name: "QS. Al-Fatihah", meaning: "Pembukaan", shortLabel: "1 Al-Fatihah", arabicName: "سُورَةُ الْفَاتِحَةِ", juz: 1, startPage: 1, ayahCount: 7 },
-      { number: 2, name: "QS. Al-Baqarah", meaning: "Sapi Betina", shortLabel: "2 Al-Baqarah", arabicName: "سُورَةُ الْبَقَرَةِ", juz: 1, startPage: 2, ayahCount: 286 },
-      { number: 3, name: "QS. Ali 'Imran", meaning: "Keluarga 'Imran", shortLabel: "3 Ali 'Imran", arabicName: "سُورَةُ آلِ عِمْرَانَ", juz: 3, startPage: 50, ayahCount: 200 },
-      { number: 4, name: "QS. An-Nisa'", meaning: "Wanita", shortLabel: "4 An-Nisa'", arabicName: "سُورَةُ النِّسَاءِ", juz: 4, startPage: 77, ayahCount: 176 },
-      { number: 5, name: "QS. Al-Ma'idah", meaning: "Hidangan", shortLabel: "5 Al-Ma'idah", arabicName: "سُورَةُ الْمَائِدَةِ", juz: 6, startPage: 106, ayahCount: 120 },
-      { number: 6, name: "QS. Al-An'am", meaning: "Binatang Ternak", shortLabel: "6 Al-An'am", arabicName: "سُورَةُ الْأَنْعَامِ", juz: 7, startPage: 128, ayahCount: 165 },
-      { number: 7, name: "QS. Al-A'raf", meaning: "Tempat Tertinggi", shortLabel: "7 Al-A'raf", arabicName: "سُورَةُ الْأَعْرَافِ", juz: 8, startPage: 151, ayahCount: 206 },
-      { number: 8, name: "QS. Al-Anfal", meaning: "Rampasan Perang", shortLabel: "8 Al-Anfal", arabicName: "سُورَةُ الْأَنْفَالِ", juz: 9, startPage: 177, ayahCount: 75 },
-      { number: 9, name: "QS. At-Taubah", meaning: "Pengampunan", shortLabel: "9 At-Taubah", arabicName: "سُورَةُ التَّوْبَةِ", juz: 10, startPage: 187, ayahCount: 129 },
-      { number: 10, name: "QS. Yunus", meaning: "Nabi Yunus", shortLabel: "10 Yunus", arabicName: "سُورَةُ يُونُسَ", juz: 11, startPage: 208, ayahCount: 109 },
-      { number: 11, name: "QS. Hud", meaning: "Nabi Hud", shortLabel: "11 Hud", arabicName: "سُورَةُ هُودٍ", juz: 11, startPage: 221, ayahCount: 123 },
-      { number: 12, name: "QS. Yusuf", meaning: "Nabi Yusuf", shortLabel: "12 Yusuf", arabicName: "سُورَةُ يُوسُفَ", juz: 12, startPage: 235, ayahCount: 111 },
-      { number: 13, name: "QS. Ar-Ra'd", meaning: "Guruh", shortLabel: "13 Ar-Ra'd", arabicName: "سُورَةُ الرَّعْدِ", juz: 13, startPage: 249, ayahCount: 43 },
-      { number: 14, name: "QS. Ibrahim", meaning: "Nabi Ibrahim", shortLabel: "14 Ibrahim", arabicName: "سُورَةُ إِبْرَاهِيمَ", juz: 13, startPage: 255, ayahCount: 52 },
-      { number: 15, name: "QS. Al-Hijr", meaning: "Hijr", shortLabel: "15 Al-Hijr", arabicName: "سُورَةُ الْحِجْرِ", juz: 14, startPage: 262, ayahCount: 99 },
-      { number: 16, name: "QS. An-Nahl", meaning: "Lebah", shortLabel: "16 An-Nahl", arabicName: "سُورَةُ النَّحْلِ", juz: 14, startPage: 267, ayahCount: 128 },
-      { number: 17, name: "QS. Al-Isra'", meaning: "Memperjalankan Malam Hari", shortLabel: "17 Al-Isra'", arabicName: "سُورَةُ الْإِسْرَاءِ", juz: 15, startPage: 282, ayahCount: 111 },
-      { number: 18, name: "QS. Al-Kahf", meaning: "Gua", shortLabel: "18 Al-Kahf", arabicName: "سُورَةُ الْكَهْفِ", juz: 15, startPage: 293, ayahCount: 110 },
-      { number: 19, name: "QS. Maryam", meaning: "Maryam", shortLabel: "19 Maryam", arabicName: "سُورَةُ مَرْيَمَ", juz: 16, startPage: 305, ayahCount: 98 },
-      { number: 20, name: "QS. Taha", meaning: "Taha", shortLabel: "20 Taha", arabicName: "سُورَةُ طه", juz: 16, startPage: 312, ayahCount: 135 },
-      { number: 21, name: "QS. Al-Anbiya'", meaning: "Para Nabi", shortLabel: "21 Al-Anbiya'", arabicName: "سُورَةُ الْأَنْبِيَاءِ", juz: 17, startPage: 322, ayahCount: 112 },
-      { number: 22, name: "QS. Al-Hajj", meaning: "Haji", shortLabel: "22 Al-Hajj", arabicName: "سُورَةُ الْحَجِّ", juz: 17, startPage: 332, ayahCount: 78 },
-      { number: 23, name: "QS. Al-Mu'minun", meaning: "Orang-Orang Mukmin", shortLabel: "23 Al-Mu'minun", arabicName: "سُورَةُ الْمُؤْمِنُونَ", juz: 18, startPage: 342, ayahCount: 118 },
-      { number: 24, name: "QS. An-Nur", meaning: "Cahaya", shortLabel: "24 An-Nur", arabicName: "سُورَةُ النُّورِ", juz: 18, startPage: 350, ayahCount: 64 },
-      { number: 25, name: "QS. Al-Furqan", meaning: "Pembeda", shortLabel: "25 Al-Furqan", arabicName: "سُورَةُ الْفُرْقَانِ", juz: 18, startPage: 359, ayahCount: 77 },
-      { number: 26, name: "QS. Asy-Syu'ara'", meaning: "Para Penyair", shortLabel: "26 Asy-Syu'ara'", arabicName: "سُورَةُ الشُّعَرَاءِ", juz: 19, startPage: 367, ayahCount: 227 },
-      { number: 27, name: "QS. An-Naml", meaning: "Semut", shortLabel: "27 An-Naml", arabicName: "سُورَةُ النَّمْلِ", juz: 19, startPage: 377, ayahCount: 93 },
-      { number: 28, name: "QS. Al-Qasas", meaning: "Kisah-Kisah", shortLabel: "28 Al-Qasas", arabicName: "سُورَةُ الْقَصَصِ", juz: 20, startPage: 385, ayahCount: 88 },
-      { number: 29, name: "QS. Al-'Ankabut", meaning: "Laba-Laba", shortLabel: "29 Al-'Ankabut", arabicName: "سُورَةُ الْعَنْكَبُوتِ", juz: 20, startPage: 396, ayahCount: 69 },
-      { number: 30, name: "QS. Ar-Rum", meaning: "Bangsa Romawi", shortLabel: "30 Ar-Rum", arabicName: "سُورَةُ الرُّومِ", juz: 21, startPage: 404, ayahCount: 60 },
-      { number: 31, name: "QS. Luqman", meaning: "Luqman", shortLabel: "31 Luqman", arabicName: "سُورَةُ لُقْمَانَ", juz: 21, startPage: 411, ayahCount: 34 },
-      { number: 32, name: "QS. As-Sajdah", meaning: "Sujud", shortLabel: "32 As-Sajdah", arabicName: "سُورَةُ السَّجْدَةِ", juz: 21, startPage: 415, ayahCount: 30 },
-      { number: 33, name: "QS. Al-Ahzab", meaning: "Golongan yang Bersekutu", shortLabel: "33 Al-Ahzab", arabicName: "سُورَةُ الْأَحْزَابِ", juz: 21, startPage: 418, ayahCount: 73 },
-      { number: 34, name: "QS. Saba'", meaning: "Saba'", shortLabel: "34 Saba'", arabicName: "سُورَةُ سَبَإٍ", juz: 22, startPage: 428, ayahCount: 54 },
-      { number: 35, name: "QS. Fatir", meaning: "Pencipta", shortLabel: "35 Fatir", arabicName: "سُورَةُ فَاطِرٍ", juz: 22, startPage: 434, ayahCount: 45 },
-      { number: 36, name: "QS. Yasin", meaning: "Yasin", shortLabel: "36 Yasin", arabicName: "سُورَةُ يس", juz: 22, startPage: 440, ayahCount: 83 },
-      { number: 37, name: "QS. As-Saffat", meaning: "Barisan-Barisan", shortLabel: "37 As-Saffat", arabicName: "سُورَةُ الصَّافَّاتِ", juz: 23, startPage: 446, ayahCount: 182 },
-      { number: 38, name: "QS. Sad", meaning: "Sad", shortLabel: "38 Sad", arabicName: "سُورَةُ ص", juz: 23, startPage: 453, ayahCount: 88 },
-      { number: 39, name: "QS. Az-Zumar", meaning: "Rombongan-Rombongan", shortLabel: "39 Az-Zumar", arabicName: "سُورَةُ الزُّمَرِ", juz: 23, startPage: 458, ayahCount: 75 },
-      { number: 40, name: "QS. Ghafir", meaning: "Yang Maha Mengampuni", shortLabel: "40 Ghafir", arabicName: "سُورَةُ غَافِرٍ", juz: 24, startPage: 467, ayahCount: 85 },
-      { number: 41, name: "QS. Fussilat", meaning: "Yang Dijelaskan", shortLabel: "41 Fussilat", arabicName: "سُورَةُ فُصِّلَتْ", juz: 24, startPage: 477, ayahCount: 54 },
-      { number: 42, name: "QS. Asy-Syura", meaning: "Musyawarah", shortLabel: "42 Asy-Syura", arabicName: "سُورَةُ الشُّورَى", juz: 25, startPage: 483, ayahCount: 53 },
-      { number: 43, name: "QS. Az-Zukhruf", meaning: "Perhiasan", shortLabel: "43 Az-Zukhruf", arabicName: "سُورَةُ الزُّخْرُفِ", juz: 25, startPage: 489, ayahCount: 89 },
-      { number: 44, name: "QS. Ad-Dukhan", meaning: "Kabut", shortLabel: "44 Ad-Dukhan", arabicName: "سُورَةُ الدُّخَانِ", juz: 25, startPage: 496, ayahCount: 59 },
-      { number: 45, name: "QS. Al-Jasiyah", meaning: "Yang Berlutut", shortLabel: "45 Al-Jasiyah", arabicName: "سُورَةُ الْجَاثِيَةِ", juz: 25, startPage: 499, ayahCount: 37 },
-      { number: 46, name: "QS. Al-Ahqaf", meaning: "Bukit-Bukit Pasir", shortLabel: "46 Al-Ahqaf", arabicName: "سُورَةُ الْأَحْقَافِ", juz: 26, startPage: 502, ayahCount: 35 },
-      { number: 47, name: "QS. Muhammad", meaning: "Nabi Muhammad", shortLabel: "47 Muhammad", arabicName: "سُورَةُ مُحَمَّدٍ", juz: 26, startPage: 507, ayahCount: 38 },
-      { number: 48, name: "QS. Al-Fath", meaning: "Kemenangan", shortLabel: "48 Al-Fath", arabicName: "سُورَةُ الْفَتْحِ", juz: 26, startPage: 511, ayahCount: 29 },
-      { number: 49, name: "QS. Al-Hujurat", meaning: "Kamar-Kamar", shortLabel: "49 Al-Hujurat", arabicName: "سُورَةُ الْحُجُرَاتِ", juz: 26, startPage: 515, ayahCount: 18 },
-      { number: 50, name: "QS. Qaf", meaning: "Qaf", shortLabel: "50 Qaf", arabicName: "سُورَةُ ق", juz: 26, startPage: 518, ayahCount: 45 },
-      { number: 51, name: "QS. Az-Zariyat", meaning: "Angin yang Menerbangkan", shortLabel: "51 Az-Zariyat", arabicName: "سُورَةُ الذَّارِيَاتِ", juz: 26, startPage: 520, ayahCount: 60 },
-      { number: 52, name: "QS. At-Tur", meaning: "Bukit Tur", shortLabel: "52 At-Tur", arabicName: "سُورَةُ الطُّورِ", juz: 27, startPage: 523, ayahCount: 49 },
-      { number: 53, name: "QS. An-Najm", meaning: "Bintang", shortLabel: "53 An-Najm", arabicName: "سُورَةُ النَّجْمِ", juz: 27, startPage: 526, ayahCount: 62 },
-      { number: 54, name: "QS. Al-Qamar", meaning: "Bulan", shortLabel: "54 Al-Qamar", arabicName: "سُورَةُ الْقَمَرِ", juz: 27, startPage: 528, ayahCount: 55 },
-      { number: 55, name: "QS. Ar-Rahman", meaning: "Yang Maha Pemurah", shortLabel: "55 Ar-Rahman", arabicName: "سُورَةُ الرَّحْمَٰنِ", juz: 27, startPage: 531, ayahCount: 78 },
-      { number: 56, name: "QS. Al-Waqi'ah", meaning: "Hari Kiamat", shortLabel: "56 Al-Waqi'ah", arabicName: "سُورَةُ الْوَاقِعَةِ", juz: 27, startPage: 534, ayahCount: 96 },
-      { number: 57, name: "QS. Al-Hadid", meaning: "Besi", shortLabel: "57 Al-Hadid", arabicName: "سُورَةُ الْحَدِيدِ", juz: 27, startPage: 537, ayahCount: 29 },
-      { number: 58, name: "QS. Al-Mujadilah", meaning: "Wanita yang Menggugat", shortLabel: "58 Al-Mujadilah", arabicName: "سُورَةُ الْمُجَادَلَةِ", juz: 28, startPage: 542, ayahCount: 22 },
-      { number: 59, name: "QS. Al-Hasyr", meaning: "Pengusiran", shortLabel: "59 Al-Hasyr", arabicName: "سُورَةُ الْحَشْرِ", juz: 28, startPage: 545, ayahCount: 24 },
-      { number: 60, name: "QS. Al-Mumtahanah", meaning: "Wanita yang Diuji", shortLabel: "60 Al-Mumtahanah", arabicName: "سُورَةُ الْمُمْتَحَنَةِ", juz: 28, startPage: 549, ayahCount: 13 },
-      { number: 61, name: "QS. As-Saff", meaning: "Barisan", shortLabel: "61 As-Saff", arabicName: "سُورَةُ الصَّفِّ", juz: 28, startPage: 551, ayahCount: 14 },
-      { number: 62, name: "QS. Al-Jumu'ah", meaning: "Hari Jum'at", shortLabel: "62 Al-Jumu'ah", arabicName: "سُورَةُ الْجُمُعَةِ", juz: 28, startPage: 553, ayahCount: 11 },
-      { number: 63, name: "QS. Al-Munafiqun", meaning: "Orang-Orang Munafik", shortLabel: "63 Al-Munafiqun", arabicName: "سُورَةُ الْمُنَافِقُونَ", juz: 28, startPage: 554, ayahCount: 11 },
-      { number: 64, name: "QS. At-Tagabun", meaning: "Hari Dinampakkan Kesalahan", shortLabel: "64 At-Tagabun", arabicName: "سُورَةُ التَّغَابُنِ", juz: 28, startPage: 556, ayahCount: 18 },
-      { number: 65, name: "QS. At-Talaq", meaning: "Talak", shortLabel: "65 At-Talaq", arabicName: "سُورَةُ الطَّلَاقِ", juz: 28, startPage: 558, ayahCount: 12 },
-      { number: 66, name: "QS. At-Tahrim", meaning: "Mengharamkan", shortLabel: "66 At-Tahrim", arabicName: "سُورَةُ التَّحْرِيمِ", juz: 28, startPage: 560, ayahCount: 12 },
-      { number: 67, name: "QS. Al-Mulk", meaning: "Kerajaan", shortLabel: "67 Al-Mulk", arabicName: "سُورَةُ الْمُلْكِ", juz: 29, startPage: 562, ayahCount: 30 },
-      { number: 68, name: "QS. Al-Qalam", meaning: "Pena", shortLabel: "68 Al-Qalam", arabicName: "سُورَةُ الْقَلَمِ", juz: 29, startPage: 564, ayahCount: 52 },
-      { number: 69, name: "QS. Al-Haqqah", meaning: "Hari Kiamat", shortLabel: "69 Al-Haqqah", arabicName: "سُورَةُ الْحَاقَّةِ", juz: 29, startPage: 566, ayahCount: 52 },
-      { number: 70, name: "QS. Al-Ma'arij", meaning: "Tempat Naik", shortLabel: "70 Al-Ma'arij", arabicName: "سُورَةُ الْمَعَارِجِ", juz: 29, startPage: 568, ayahCount: 44 },
-      { number: 71, name: "QS. Nuh", meaning: "Nabi Nuh", shortLabel: "71 Nuh", arabicName: "سُورَةُ نُوحٍ", juz: 29, startPage: 570, ayahCount: 28 },
-      { number: 72, name: "QS. Al-Jinn", meaning: "Jin", shortLabel: "72 Al-Jinn", arabicName: "سُورَةُ الْجِنِّ", juz: 29, startPage: 572, ayahCount: 28 },
-      { number: 73, name: "QS. Al-Muzzammil", meaning: "Orang yang Berselimut", shortLabel: "73 Al-Muzzammil", arabicName: "سُورَةُ الْمُزَّمِّلِ", juz: 29, startPage: 574, ayahCount: 20 },
-      { number: 74, name: "QS. Al-Muddassir", meaning: "Orang yang Berkemul", shortLabel: "74 Al-Muddassir", arabicName: "سُورَةُ الْمُدَّثِّرِ", juz: 29, startPage: 575, ayahCount: 56 },
-      { number: 75, name: "QS. Al-Qiyamah", meaning: "Hari Kiamat", shortLabel: "75 Al-Qiyamah", arabicName: "سُورَةُ الْقِيَامَةِ", juz: 29, startPage: 577, ayahCount: 40 },
-      { number: 76, name: "QS. Al-Insan", meaning: "Manusia", shortLabel: "76 Al-Insan", arabicName: "سُورَةُ الْإِنْسَانِ", juz: 29, startPage: 578, ayahCount: 31 },
-      { number: 77, name: "QS. Al-Mursalat", meaning: "Malaikat-Malaikat yang Diutus", shortLabel: "77 Al-Mursalat", arabicName: "سُورَةُ الْمُرْسَلَاتِ", juz: 29, startPage: 580, ayahCount: 50 },
-      { number: 78, name: "QS. An-Naba'", meaning: "Berita Besar", shortLabel: "78 An-Naba'", arabicName: "سُورَةُ النَّبَإِ", juz: 30, startPage: 582, ayahCount: 40 },
-      { number: 79, name: "QS. An-Nazi'at", meaning: "Malaikat yang Mencabut", shortLabel: "79 An-Nazi'at", arabicName: "سُورَةُ النَّازِعَاتِ", juz: 30, startPage: 583, ayahCount: 46 },
-      { number: 80, name: "QS. 'Abasa", meaning: "Ia Bermuka Masam", shortLabel: "80 'Abasa", arabicName: "سُورَةُ عَبَسَ", juz: 30, startPage: 585, ayahCount: 42 },
-      { number: 81, name: "QS. At-Takwir", meaning: "Menggulung", shortLabel: "81 At-Takwir", arabicName: "سُورَةُ التَّكْوِيرِ", juz: 30, startPage: 586, ayahCount: 29 },
-      { number: 82, name: "QS. Al-Infitar", meaning: "Terbelah", shortLabel: "82 Al-Infitar", arabicName: "سُورَةُ الْانْفِطَارِ", juz: 30, startPage: 587, ayahCount: 19 },
-      { number: 83, name: "QS. Al-Mutaffifin", meaning: "Orang-Orang yang Curang", shortLabel: "83 Al-Mutaffifin", arabicName: "سُورَةُ الْمُطَفِّفِينَ", juz: 30, startPage: 587, ayahCount: 36 },
-      { number: 84, name: "QS. Al-Insyiqaq", meaning: "Terbelah", shortLabel: "84 Al-Insyiqaq", arabicName: "سُورَةُ الْانْشِقَاقِ", juz: 30, startPage: 589, ayahCount: 25 },
-      { number: 85, name: "QS. Al-Buruj", meaning: "Gugusan Bintang", shortLabel: "85 Al-Buruj", arabicName: "سُورَةُ الْبُرُوجِ", juz: 30, startPage: 590, ayahCount: 22 },
-      { number: 86, name: "QS. At-Tariq", meaning: "Yang Datang di Malam Hari", shortLabel: "86 At-Tariq", arabicName: "سُورَةُ الطَّارِقِ", juz: 30, startPage: 591, ayahCount: 17 },
-      { number: 87, name: "QS. Al-A'la", meaning: "Yang Paling Tinggi", shortLabel: "87 Al-A'la", arabicName: "سُورَةُ الْأَعْلَى", juz: 30, startPage: 591, ayahCount: 19 },
-      { number: 88, name: "QS. Al-Gasyiyah", meaning: "Hari Pembalasan", shortLabel: "88 Al-Gasyiyah", arabicName: "سُورَةُ الْغَاشِيَةِ", juz: 30, startPage: 592, ayahCount: 26 },
-      { number: 89, name: "QS. Al-Fajr", meaning: "Fajar", shortLabel: "89 Al-Fajr", arabicName: "سُورَةُ الْفَجْرِ", juz: 30, startPage: 593, ayahCount: 30 },
-      { number: 90, name: "QS. Al-Balad", meaning: "Negeri", shortLabel: "90 Al-Balad", arabicName: "سُورَةُ الْبَلَدِ", juz: 30, startPage: 594, ayahCount: 20 },
-      { number: 91, name: "QS. Asy-Syams", meaning: "Matahari", shortLabel: "91 Asy-Syams", arabicName: "سُورَةُ الشَّمْسِ", juz: 30, startPage: 595, ayahCount: 15 },
-      { number: 92, name: "QS. Al-Lail", meaning: "Malam", shortLabel: "92 Al-Lail", arabicName: "سُورَةُ اللَّيْلِ", juz: 30, startPage: 595, ayahCount: 21 },
-      { number: 93, name: "QS. Ad-Dhuha", meaning: "Waktu Dhuha", shortLabel: "93 Ad-Dhuha", arabicName: "سُورَةُ الضُّحَى", juz: 30, startPage: 596, ayahCount: 11 },
-      { number: 94, name: "QS. Al-Insyirah", meaning: "Melapangkan", shortLabel: "94 Al-Insyirah", arabicName: "سُورَةُ الشَّرْحِ", juz: 30, startPage: 596, ayahCount: 8 },
-      { number: 95, name: "QS. At-Tin", meaning: "Buah Tin", shortLabel: "95 At-Tin", arabicName: "سُورَةُ التِّينِ", juz: 30, startPage: 597, ayahCount: 8 },
-      { number: 96, name: "QS. Al-'Alaq", meaning: "Segumpal Darah", shortLabel: "96 Al-'Alaq", arabicName: "سُورَةُ الْعَلَقِ", juz: 30, startPage: 597, ayahCount: 19 },
-      { number: 97, name: "QS. Al-Qadr", meaning: "Kemuliaan", shortLabel: "97 Al-Qadr", arabicName: "سُورَةُ الْقَدْرِ", juz: 30, startPage: 598, ayahCount: 5 },
-      { number: 98, name: "QS. Al-Bayyinah", meaning: "Bukti yang Nyata", shortLabel: "98 Al-Bayyinah", arabicName: "سُورَةُ الْبَيِّنَةِ", juz: 30, startPage: 598, ayahCount: 8 },
-      { number: 99, name: "QS. Az-Zalzalah", meaning: "Goncangan", shortLabel: "99 Az-Zalzalah", arabicName: "سُورَةُ الزَّلْزَلَةِ", juz: 30, startPage: 599, ayahCount: 8 },
-      { number: 100, name: "QS. Al-'Adiyat", meaning: "Kuda Perang yang Berlari Kencang", shortLabel: "100 Al-'Adiyat", arabicName: "سُورَةُ الْعَادِيَاتِ", juz: 30, startPage: 599, ayahCount: 11 },
-      { number: 101, name: "QS. Al-Qari'ah", meaning: "Hari Kiamat", shortLabel: "101 Al-Qari'ah", arabicName: "سُورَةُ الْقَارِعَةِ", juz: 30, startPage: 600, ayahCount: 11 },
-      { number: 102, name: "QS. At-Takatsur", meaning: "Bermegah-Megahan", shortLabel: "102 At-Takatsur", arabicName: "سُورَةُ التَّكَاثُرِ", juz: 30, startPage: 600, ayahCount: 8 },
-      { number: 103, name: "QS. Al-'Asr", meaning: "Masa", shortLabel: "103 Al-'Asr", arabicName: "سُورَةُ الْعَصْرِ", juz: 30, startPage: 601, ayahCount: 3 },
-      { number: 104, name: "QS. Al-Humazah", meaning: "Pengumpat", shortLabel: "104 Al-Humazah", arabicName: "سُورَةُ الْهُمَزَةِ", juz: 30, startPage: 601, ayahCount: 9 },
-      { number: 105, name: "QS. Al-Fil", meaning: "Gajah", shortLabel: "105 Al-Fil", arabicName: "سُورَةُ الْفِيلِ", juz: 30, startPage: 601, ayahCount: 5 },
-      { number: 106, name: "QS. Quraisy", meaning: "Suku Quraisy", shortLabel: "106 Quraisy", arabicName: "سُورَةُ قُرَيْشٍ", juz: 30, startPage: 602, ayahCount: 4 },
-      { number: 107, name: "QS. Al-Ma'un", meaning: "Barang-Barang yang Berguna", shortLabel: "107 Al-Ma'un", arabicName: "سُورَةُ الْمَاعُونِ", juz: 30, startPage: 602, ayahCount: 7 },
-      { number: 108, name: "QS. Al-Kautsar", meaning: "Nikmat yang Banyak", shortLabel: "108 Al-Kautsar", arabicName: "سُورَةُ الْكَوْثَرِ", juz: 30, startPage: 602, ayahCount: 3 },
-      { number: 109, name: "QS. Al-Kafirun", meaning: "Orang-Orang Kafir", shortLabel: "109 Al-Kafirun", arabicName: "سُورَةُ الْكَافِرُونَ", juz: 30, startPage: 603, ayahCount: 6 },
-      { number: 110, name: "QS. An-Nasr", meaning: "Pertolongan", shortLabel: "110 An-Nasr", arabicName: "سُورَةُ النَّصْرِ", juz: 30, startPage: 603, ayahCount: 3 },
-      { number: 111, name: "QS. Al-Lahab", meaning: "Api yang Bergejolak", shortLabel: "111 Al-Lahab", arabicName: "سُورَةُ الْمَسَدِ", juz: 30, startPage: 603, ayahCount: 5 },
-      { number: 112, name: "QS. Al-Ikhlas", meaning: "Memurnikan Keesaan Allah", shortLabel: "112 Al-Ikhlas", arabicName: "سُورَةُ الْإِخْلَاصِ", juz: 30, startPage: 604, ayahCount: 4 },
-      { number: 113, name: "QS. Al-Falaq", meaning: "Waktu Subuh", shortLabel: "113 Al-Falaq", arabicName: "سُورَةُ الْفَلَقِ", juz: 30, startPage: 604, ayahCount: 5 },
-      { number: 114, name: "QS. An-Nas", meaning: "Manusia", shortLabel: "114 An-Nas", arabicName: "سُورَةُ النَّاسِ", juz: 30, startPage: 604, ayahCount: 6 }
-    ];
-
-    const JUZ_ARABIC_NAMES = [
-      "",
-      "الْجُزْءُ الْأَوَّلُ", "الْجُزْءُ الثَّانِي", "الْجُزْءُ الثَّالِثُ", "الْجُزْءُ الرَّابِعُ", "الْجُزْءُ الْخَامِسُ",
-      "الْجُزْءُ السَّادِسُ", "الْجُزْءُ السَّابِعُ", "الْجُزْءُ الثَّامِنُ", "الْجُزْءُ التَّاسِعُ", "الْجُزْءُ الْعَاشِرُ",
-      "الْجُزْءُ الْحَادِي عَشَرَ", "الْجُزْءُ الثَّانِي عَشَرَ", "الْجُزْءُ الثَّالِثَ عَشَرَ", "الْجُزْءُ الرَّابِعَ عَشَرَ", "الْجُزْءُ الْخَامِسَ عَشَرَ",
-      "الْجُزْءُ السَّادِسَ عَشَرَ", "الْجُزْءُ السَّابِعَ عَشَرَ", "الْجُزْءُ الثَّامِنَ عَشَرَ", "الْجُزْءُ التَّاسِعَ عَشَرَ", "الْجُزْءُ الْعِشْرُونَ",
-      "الْجُزْءُ الْحَادِي وَالْعِشْرُونَ", "الْجُزْءُ الثَّانِي وَالْعِشْرُونَ", "الْجُزْءُ الثَّالِثُ وَالْعِشْرُونَ", "الْجُزْءُ الرَّابِعُ وَالْعِشْرُونَ", "الْجُزْءُ الْخَامِسُ وَالْعِشْرُونَ",
-      "الْجُزْءُ السَّادِسُ وَالْعِشْرُونَ", "الْجُزْءُ السَّابِعُ وَالْعِشْرُونَ", "الْجُزْءُ الثَّامِنُ وَالْعِشْرُونَ", "الْجُزْءُ التَّاسِعُ وَالْعِشْرُونَ", "الْجُزْءُ الثَّلَاثُونَ"
-    ];
-
-    const QuranMushafService = {
-      qariFolder: "Alafasy_128kbps",
-      qariLabel: "Mishary Rashid Alafasy",
-      pageCache: new Map(),
-      surahCache: new Map(),
-
-      setQari(folder, label) {
-        this.qariFolder = folder || "Alafasy_128kbps";
-        this.qariLabel = label || "Mishary Rashid Alafasy";
-      },
-
-      toArabicDigits(num) {
-        const map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-        return String(num).replace(/\d/g, (d) => map[Number(d)]);
-      },
-
-      getSurahMeta(surahNum) {
-        return SURAH_INDEX_114.find((s) => s.number === Number(surahNum)) || SURAH_INDEX_114[0];
-      },
-
-      getSurahsInJuz(juzNum) {
-        const j = Number(juzNum);
-        if (!j || j === "all") return SURAH_INDEX_114;
-        const filtered = SURAH_INDEX_114.filter((s) => s.juz === j);
-        if (filtered.length) return filtered;
-        const nearest = SURAH_INDEX_114.slice().reverse().find((s) => s.juz <= j);
-        return nearest ? [nearest] : SURAH_INDEX_114;
-      },
-
-      buildAudioUrl(surahNum, ayahNum) {
-        const sPad = String(surahNum).padStart(3, "0");
-        const aPad = String(ayahNum).padStart(3, "0");
-        return `https://everyayah.com/data/${this.qariFolder}/${sPad}${aPad}.mp3`;
-      },
-
-      async fetchMushafPage(pageNum) {
-        const safePage = Math.min(604, Math.max(1, Number(pageNum) || 1));
-        if (this.pageCache.has(safePage)) {
-          return { data: this.pageCache.get(safePage), source: "Per Ayat" };
-        }
-
-        try {
-          const [versesRes, transRes] = await Promise.all([
-            fetch(`https://api.quran.com/api/v4/verses/by_page/${safePage}?words=true&word_fields=text_uthmani,line_number&per_page=50`),
-            fetch(`https://api.quran.com/api/v4/quran/translations/33?page_number=${safePage}`)
-          ]);
-
-          if (!versesRes.ok) throw new Error("Gagal memuat halaman");
-          const versesJson = await versesRes.json();
-          const transJson = transRes.ok ? await transRes.json() : { translations: [] };
-
-          const transList = transJson.translations || [];
-          const versesList = [];
-          const versesMap = {};
-          let firstJuz = 1;
-          let firstSurahNum = 1;
-
-          (versesJson.verses || []).forEach((v, idx) => {
-            const [sStr, aStr] = (v.verse_key || "1:1").split(":");
-            const surahNumber = Number(sStr);
-            const ayah = Number(aStr);
-            const sMeta = this.getSurahMeta(surahNumber);
-            if (idx === 0) {
-              firstJuz = v.juz_number || sMeta.juz || 1;
-              firstSurahNum = surahNumber;
-            }
-
-            const rawTrans = (transList[idx]?.text || "").replace(/<[^>]*>/g, "");
-            const words = v.words || [];
-            const arabicWords = [];
-
-            words.forEach((w) => {
-              const isEnd = w.char_type_name === "end";
-              if (!isEnd && w.text_uthmani) arabicWords.push(w.text_uthmani);
-            });
-
-            const verseObj = {
-              verseKey: v.verse_key,
-              surahNumber,
-              surahName: sMeta.name,
-              surahArabic: sMeta.arabicName,
-              surahMeaning: sMeta.meaning,
-              ayah,
-              arabic: arabicWords.join(" "),
-              translation: rawTrans,
-              audioUrl: this.buildAudioUrl(surahNumber, ayah)
-            };
-            versesList.push(verseObj);
-            versesMap[v.verse_key] = verseObj;
-          });
-
-          const sMetaMain = this.getSurahMeta(firstSurahNum);
-          const pageData = {
-            page: safePage,
-            juz: firstJuz,
-            juzArabic: JUZ_ARABIC_NAMES[firstJuz] || JUZ_ARABIC_NAMES[1],
-            surahNumber: firstSurahNum,
-            surahName: sMetaMain.name,
-            surahArabic: sMetaMain.arabicName,
-            versesList,
-            versesMap
-          };
-
-          this.pageCache.set(safePage, pageData);
-          return { data: pageData, source: "Per Ayat" };
-        } catch (_) {
-          const fallbackMeta = SURAH_INDEX_114.slice().reverse().find((s) => s.startPage <= safePage) || SURAH_INDEX_114[0];
-          const vKey = `${fallbackMeta.number}:1`;
-          const vObj = {
-            verseKey: vKey,
-            surahNumber: fallbackMeta.number,
-            surahName: fallbackMeta.name,
-            surahArabic: fallbackMeta.arabicName,
-            surahMeaning: fallbackMeta.meaning,
-            ayah: 1,
-            arabic: BASMALAH_TEXT,
-            translation: "Mode offline — hubungkan internet untuk memuat teks lengkap.",
-            audioUrl: this.buildAudioUrl(fallbackMeta.number, 1)
-          };
-          const fallbackData = {
-            page: safePage,
-            juz: fallbackMeta.juz,
-            juzArabic: JUZ_ARABIC_NAMES[fallbackMeta.juz] || JUZ_ARABIC_NAMES[1],
-            surahNumber: fallbackMeta.number,
-            surahName: fallbackMeta.name,
-            surahArabic: fallbackMeta.arabicName,
-            versesList: [vObj],
-            versesMap: { [vKey]: vObj }
-          };
-          return { data: fallbackData, source: "Offline" };
-        }
-      },
-
-      async fetchSurahVerses(surahNum) {
-        const num = Number(surahNum) || 1;
-        if (this.surahCache.has(num)) return this.surahCache.get(num);
-        try {
-          const res = await fetch(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${num}`);
-          if (!res.ok) throw new Error("Gagal memuat surah");
-          const json = await res.json();
-          const list = (json.verses || []).map((v) => {
-            const ayah = Number((v.verse_key || "1:1").split(":")[1]);
-            return {
-              ayah,
-              arabic: v.text_uthmani || "",
-              audioUrl: this.buildAudioUrl(num, ayah)
-            };
-          });
-          this.surahCache.set(num, list);
-          return list;
-        } catch (_) {
-          return [{ ayah: 1, arabic: BASMALAH_TEXT, audioUrl: this.buildAudioUrl(num, 1) }];
-        }
-      }
-    };
-
-    const GameFeedbackFX = {
-      audioCtx: null,
-      playKling() {
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!this.audioCtx) this.audioCtx = new AC();
-          if (this.audioCtx.state === "suspended") this.audioCtx.resume();
-
-          const now = this.audioCtx.currentTime;
-          const osc1 = this.audioCtx.createOscillator();
-          const osc2 = this.audioCtx.createOscillator();
-          const gain = this.audioCtx.createGain();
-
-          osc1.type = "sine";
-          osc2.type = "triangle";
-          osc1.frequency.setValueAtTime(1046.5, now);
-          osc1.frequency.exponentialRampToValueAtTime(1567.98, now + 0.14);
-          osc2.frequency.setValueAtTime(2093.0, now);
-
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
-
-          osc1.connect(gain);
-          osc2.connect(gain);
-          gain.connect(this.audioCtx.destination);
-
-          osc1.start(now);
-          osc2.start(now);
-          osc1.stop(now + 0.66);
-          osc2.stop(now + 0.66);
-        } catch (_) {}
-      },
-      vibrateWrong() {
-        try {
-          if (navigator.vibrate) navigator.vibrate([130, 60, 130]);
-        } catch (_) {}
-      },
-      flyPointsToScore(sourceEl, targetEl, pointsEarned, onArrived) {
-        if (!sourceEl || !targetEl || pointsEarned <= 0) {
-          onArrived?.();
-          return;
-        }
-        const sRect = sourceEl.getBoundingClientRect();
-        const tRect = targetEl.getBoundingClientRect();
-        const startX = sRect.left + sRect.width / 2;
-        const startY = sRect.top + sRect.height / 2;
-        const endX = tRect.left + tRect.width / 2;
-        const endY = tRect.top + tRect.height / 2;
-
-        const bubble = document.createElement("div");
-        bubble.className = "flying-point-bubble";
-        bubble.textContent = `+${pointsEarned}`;
-        bubble.style.left = `${startX}px`;
-        bubble.style.top = `${startY}px`;
-        document.body.appendChild(bubble);
-
-        requestAnimationFrame(() => {
-          bubble.style.opacity = "1";
-          bubble.style.transform = "translate(-50%, -50%) scale(1.15)";
-          setTimeout(() => {
-            const dx = endX - startX;
-            const dy = endY - startY;
-            bubble.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.65)`;
-            bubble.style.opacity = "0.15";
-          }, 140);
-        });
-
-        setTimeout(() => {
-          bubble.remove();
-          onArrived?.();
-        }, 920);
-      }
-    };
-
-    const QuranSpeechEngine = {
-      recognition: null,
-      isSupported: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
-      isListening: false,
-      keepAlive: false,
-      gateMutedUntilMs: 0,
-      callbacks: {},
-
-      setAcousticGateMute(isAudioPlaying, cooldownMs = 650) {
-        if (isAudioPlaying) {
-          this.gateMutedUntilMs = Number.MAX_SAFE_INTEGER;
-        } else {
-          this.gateMutedUntilMs = Date.now() + cooldownMs;
-        }
-      },
-
-      isGateMuted() {
-        return Date.now() < this.gateMutedUntilMs;
-      },
-
-      normalizeArabic(str) {
-        return (str || "")
-          .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-          .replace(/[أإآٱ]/g, "ا")
-          .replace(/ى/g, "ي")
-          .replace(/ة/g, "ه")
-          .replace(/ؤ/g, "ء")
-          .replace(/ئ/g, "ء")
-          .replace(/[^\u0621-\u064A\s]/g, "")
-          .replace(/\s+/g, " ")
-          .trim();
-      },
-
-      phoneticSkeleton(word) {
-        return this.normalizeArabic(word)
-          .replace(/[صض]/g, "س")
-          .replace(/[ذظ]/g, "ز")
-          .replace(/[ط]/g, "ت")
-          .replace(/[ق]/g, "ك")
-          .replace(/[ح]/g, "ه")
-          .replace(/[ع]/g, "ا");
-      },
-
-      levenshtein(a, b) {
-        if (a === b) return 0;
-        const m = a.length;
-        const n = b.length;
-        if (!m) return n;
-        if (!n) return m;
-        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-        for (let i = 0; i <= m; i++) dp[i][0] = i;
-        for (let j = 0; j <= n; j++) dp[0][j] = j;
-        for (let i = 1; i <= m; i++) {
-          for (let j = 1; j <= n; j++) {
-            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
-          }
-        }
-        return dp[m][n];
-      },
-
-      isWordPhoneticMatch(spokenWord, targetWord) {
-        const sNorm = this.normalizeArabic(spokenWord);
-        const tNorm = this.normalizeArabic(targetWord);
-        if (!sNorm || !tNorm) return false;
-        if (sNorm === tNorm) return true;
-
-        const sSkel = this.phoneticSkeleton(sNorm);
-        const tSkel = this.phoneticSkeleton(tNorm);
-        if (sSkel === tSkel) return true;
-
-        const maxLen = Math.max(sSkel.length, tSkel.length);
-        if (maxLen <= 2) return sSkel === tSkel;
-        const dist = this.levenshtein(sSkel, tSkel);
-        const ratio = 1 - dist / maxLen;
-        return ratio >= 0.72;
-      },
-
-      mergeWaqafIbtidaSegments(segments) {
-        const mergedNorm = [];
-        const mergedRaw = [];
-
-        segments.forEach((seg) => {
-          const rawTokens = (seg || "").trim().split(/\s+/).filter(Boolean);
-          if (!rawTokens.length) return;
-          const normTokens = rawTokens.map((t) => this.normalizeArabic(t));
-
-          let overlapLen = 0;
-          const maxCheck = Math.min(mergedNorm.length, normTokens.length, 6);
-          for (let len = maxCheck; len >= 1; len--) {
-            let match = true;
-            for (let k = 0; k < len; k++) {
-              if (!this.isWordPhoneticMatch(mergedNorm[mergedNorm.length - len + k], normTokens[k])) {
-                match = false;
-                break;
-              }
-            }
-            if (match) {
-              overlapLen = len;
-              break;
-            }
-          }
-
-          for (let i = overlapLen; i < rawTokens.length; i++) {
-            if (normTokens[i]) {
-              mergedNorm.push(normTokens[i]);
-              mergedRaw.push(rawTokens[i]);
-            }
-          }
-        });
-
-        return mergedRaw.join(" ");
-      },
-
-      init(callbacks = {}) {
-        this.callbacks = callbacks;
-        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) return false;
-
-        this.recognition = new SR();
-        this.recognition.lang = "ar-SA";
-        this.recognition.continuous = true;
-        this.recognition.interimResults = true;
-        this.recognition.maxAlternatives = 4;
-
-        this.recognition.onresult = (event) => {
-          if (this.isGateMuted()) return;
-
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const res = event.results[i];
-            if (!res) continue;
-            if (!res.isFinal) {
-              this.callbacks.onInterim?.(res[0]?.transcript || "");
-            } else {
-              const alts = Array.from(res).map((r) => r.transcript);
-              this.callbacks.onResult?.(alts);
-            }
-          }
-        };
-
-        this.recognition.onerror = (e) => {
-          if (e.error === "no-speech" || e.error === "aborted") return;
-          this.isListening = false;
-          this.callbacks.onError?.(e.error || "error");
-        };
-
-        this.recognition.onend = () => {
-          this.isListening = false;
-          if (this.keepAlive) {
-            setTimeout(() => {
-              if (!this.keepAlive) return;
-              try {
-                this.recognition.start();
-                this.isListening = true;
-              } catch (_) {}
-            }, 160);
-          } else {
-            this.callbacks.onEnd?.();
-          }
-        };
-
-        return true;
-      },
-
-      start(keepAlive = true) {
-        this.keepAlive = keepAlive;
-        if (!this.recognition) return false;
-        if (this.isListening) return true;
-        try {
-          this.recognition.start();
-          this.isListening = true;
-          return true;
-        } catch (_) {
-          return true;
-        }
-      },
-
-      stop() {
-        this.keepAlive = false;
-        if (this.recognition && this.isListening) {
-          try { this.recognition.stop(); } catch (_) {}
-        }
-        this.isListening = false;
-      },
-
-      similarityScore(spoken, target) {
-        const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
-        const tWords = this.normalizeArabic(target).split(" ").filter(Boolean);
-        if (!tWords.length) return 0;
-        let hit = 0;
-        tWords.forEach((tw) => {
-          if (sWords.some((sw) => this.isWordPhoneticMatch(sw, tw))) hit += 1;
-        });
-        return hit / tWords.length;
-      },
-
-      evaluateWords(spoken, target) {
-        const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
-        const rawTargetWords = (target || "").split(/\s+/).filter(Boolean);
-        const usedIndices = new Set();
-
-        return rawTargetWords.map((w) => {
-          const normW = this.normalizeArabic(w);
-          if (!normW) return { word: w, isWrong: false };
-
-          let matchedIdx = -1;
-          for (let i = 0; i < sWords.length; i++) {
-            if (!usedIndices.has(i) && this.isWordPhoneticMatch(sWords[i], normW)) {
-              matchedIdx = i;
-              break;
-            }
-          }
-
-          if (matchedIdx !== -1) {
-            usedIndices.add(matchedIdx);
-            return { word: w, isWrong: false };
-          }
-          return { word: w, isWrong: true };
-        });
-      }
-    };
-
-    const TAJWID_RULE_DEFINITIONS = [
-      {
-        key: "merah",
-        cls: "tajwid-merah",
-        colorVar: "var(--tajwid-merah)",
-        label: "Merah",
-        rule: "Idgham Bilaghunnah / Mutamasilain / Mutajanisain / Mutaqaribain",
-        patterns: [
-          /(?:ن[ْ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[لر][ّ]?[\u064B-\u065F\u0670]*/gu,
-          /د\s*تَّ[\u064B-\u065F\u0670]*/gu,
-          /ذ\s*ذَّ[\u064B-\u065F\u0670]*/gu,
-          /ل\s*رَّ[\u064B-\u065F\u0670]*/gu,
-          /ت\s*دَّ[\u064B-\u065F\u0670]*/gu,
-          /ث\s*ذَّ[\u064B-\u065F\u0670]*/gu,
-          /ب\s*مَّ[\u064B-\u065F\u0670]*/gu
-        ]
-      },
-      {
-        key: "pink",
-        cls: "tajwid-pink",
-        colorVar: "var(--tajwid-pink)",
-        label: "Pink",
-        rule: "Ghunnah / Idgham Bighunnah / Idgham Mimi / Mad Lazim / Mad Farq",
-        patterns: [
-          /[نم]ّ[\u064B-\u065F\u0670]*/gu,
-          /(?:ن[ْ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[ينمو][ّ]?[\u064B-\u065F\u0670]*/gu,
-          /م[ْ]?\s+م[ّ]?[\u064B-\u065F\u0670]*/gu,
-          /[\u0621-\u064A][\u064E-\u0650]?[اويىٰ]ٓ[\u064B-\u065F\u0670]*[\u0621-\u064A]ّ[\u064B-\u065F\u0670]*/gu
-        ]
-      },
-      {
-        key: "hijau",
-        cls: "tajwid-hijau",
-        colorVar: "var(--tajwid-hijau)",
-        label: "Hijau",
-        rule: "Ikhfa Haqiqi / Ikhfa Syafawi / Mad Jaiz Munfashil / Mad Silah Thawilah",
-        patterns: [
-          /(?:ن[ْ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[تثجدذزسشصضطظفقك][\u064B-\u065F\u0670]*/gu,
-          /م[ْ]?\s+ب[\u064B-\u065F\u0670]*/gu,
-          /[\u0621-\u064A][\u064E-\u0650]?[اويىٰۦۥ]ٓ\s+[أإآٱء][\u064B-\u065F\u0670]*/gu
-        ]
-      },
-      {
-        key: "biru",
-        cls: "tajwid-biru",
-        colorVar: "var(--tajwid-biru)",
-        label: "Biru",
-        rule: "Iqlab / Mad Wajib Muttashil",
-        patterns: [
-          /(?:ن[ْۭۢ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲۭۢ]?\s*ب[\u064B-\u065F\u0670]*/gu,
-          /[\u0621-\u064A][\u064E-\u0650]?[اويىٰ]ٓ[ءأإؤئ][\u064B-\u065F\u0670]*/gu
-        ]
-      },
-      {
-        key: "ungu",
-        cls: "tajwid-ungu",
-        colorVar: "var(--tajwid-ungu)",
-        label: "Ungu",
-        rule: "Qalqalah (Sughra & Kubra)",
-        patterns: [
-          /[قطبجد]ْ/gu
-        ]
-      }
-    ];
-
-    function findTajwidMatches(arabicText) {
-      const matches = [];
-      if (!arabicText) return matches;
-
-      TAJWID_RULE_DEFINITIONS.forEach((def) => {
-        def.patterns.forEach((rx) => {
-          const re = new RegExp(rx.source, rx.flags);
-          let m;
-          while ((m = re.exec(arabicText)) !== null) {
-            const rawHit = m[0];
-            if (!rawHit || !rawHit.trim()) continue;
-            const start = m.index;
-            const end = start + rawHit.length;
-            const overlaps = matches.some((item) => start < item.end && end > item.start);
-            if (!overlaps) {
-              matches.push({
-                start,
-                end,
-                key: def.key,
-                cls: def.cls,
-                colorVar: def.colorVar,
-                label: def.label,
-                rule: def.rule,
-                text: rawHit.trim()
-              });
-            }
-          }
-        });
-      });
-
-      matches.sort((a, b) => a.start - b.start);
-      return matches;
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      themeToggleBtn.textContent = theme === 'dark' ? '🌙' : '☀️';
     }
 
-    function colorizeTajwidSegments(arabicText) {
-      if (!arabicText) return "";
-      const matches = findTajwidMatches(arabicText);
-      let cursor = 0;
-      const parts = [];
-
-      matches.forEach((item) => {
-        if (item.start > cursor) {
-          parts.push(`<span class="tajwid-hitam quran-text">${arabicText.slice(cursor, item.start)}</span>`);
-        }
-        parts.push(`<span class="${item.cls} quran-text">${arabicText.slice(item.start, item.end)}</span>`);
-        cursor = item.end;
-      });
-
-      if (cursor < arabicText.length) {
-        parts.push(`<span class="tajwid-hitam quran-text">${arabicText.slice(cursor)}</span>`);
-      }
-      return parts.join("");
-    }
-
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    }
-
-    function formatClock(sec) {
-      const safe = Math.max(0, Number(sec) || 0);
-      return `${String(Math.floor(safe / 60)).padStart(2, "0")}:${String(safe % 60).padStart(2, "0")}`;
-    }
-
-    const MOTIVATION_QUOTES = [
-      "Sedikit demi sedikit yang rutin dijaga jauh lebih kuat daripada banyak namun terputus. Satu ayat yang dimurojaah hari ini adalah bekal kokoh di masa depan.",
-      "Al-Qur'an adalah sahabat terbaik: semakin sering disapa dengan bacaan dan murojaah, semakin lembut dan bercahaya hati yang membacanya.",
-      "Tidak apa-apa mengulang kata yang belum lancar—setiap ulangan yang diperbaiki adalah langkah nyata menuju hafalan mutqin."
-    ];
-
-    const appState = {
-      account: { name: "Saprudin", email: "saprudin@zumartartil.id", premium: false },
-      theme: "light",
-      qariFolder: "Alafasy_128kbps",
-      qariLabel: "Mishary Rashid Alafasy",
-      notificationsEnabled: true,
-      totalPoints: 0,
-      dailyScores: {},
-      memorizedVerses: [],
-      murojaahHistory: [],
-      lastRead: { surahName: "QS. Al-Baqarah", ayah: 35, page: 6 },
-      currentView: "dashboard",
-      activeAudioUrl: "",
-      baca: { page: 6, pageData: null, openTajwidKeys: {} },
-      menghafal: { page: 6, pageData: null, openTajwidKeys: {} },
-      tes: {
-        gameMode: "chain", difficulty: "mudah", juzNumber: 12, surahNumber: 12, startAyah: 1, endAyah: 35,
-        chainLength: 5, durationSec: 120, remainingSec: 120, timerId: null, isPlaying: false,
-        sessionMicEnabled: true, questions: [], currentIndex: 0, questionStartMs: Date.now(),
-        liveInterimArabic: "", correctAyatCount: 0, wrongAyatCount: 0, roundPoints: 0
-      },
-      motivationIndex: 0
-    };
-
-    const audioPlayer = new Audio();
-    audioPlayer.addEventListener("play", () => {
-      QuranSpeechEngine.setAcousticGateMute(true);
-      if (appState.tes.isPlaying) {
-        resetWaqafBuffer();
-        updateMicUiState(false, true);
-      }
-    });
-    audioPlayer.addEventListener("ended", () => {
-      appState.activeAudioUrl = "";
-      QuranSpeechEngine.setAcousticGateMute(false, 650);
-      const lbl = document.getElementById("audioTrackLabel");
-      if (lbl) lbl.textContent = `Murottal: ${appState.qariLabel}`;
-      refreshAudioButtonStates();
-      if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
-        setTimeout(() => {
-          if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
-            appState.tes.questionStartMs = Date.now();
-            updateMicUiState(true, false);
-          }
-        }, 680);
-      }
-    });
-    audioPlayer.addEventListener("error", () => {
-      appState.activeAudioUrl = "";
-      QuranSpeechEngine.setAcousticGateMute(false, 200);
-      refreshAudioButtonStates();
-      if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
-        updateMicUiState(true, false);
-      }
+    themeToggleBtn.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
     });
 
-    function refreshAudioButtonStates() {
-      document.querySelectorAll(".play-ayah-btn").forEach((btn) => {
-        const isPlayingThis = Boolean(appState.activeAudioUrl && btn.dataset.audioUrl === appState.activeAudioUrl && !audioPlayer.paused);
-        btn.classList.toggle("playing-btn", isPlayingThis);
-        btn.textContent = isPlayingThis ? "⏹ Stop" : "▶ Dengar";
+    function switchPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-pedestal').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function togglePlay(btn) {
+      const isPlaying = btn.textContent.includes('Jeda');
+      btn.textContent = isPlaying ? '▶ Dengar' : '⏸ Jeda';
+    }
+
+    function toggleTajwid() {
+      document.querySelectorAll('.tajwid-highlight').forEach(el => {
+        el.style.color = el.style.color ? '' : 'inherit';
       });
     }
-
-    function toggleMurottalAudio(url, labelText) {
-      if (!url) return;
-      const isSameAndPlaying = appState.activeAudioUrl === url && !audioPlayer.paused;
-      if (isSameAndPlaying) {
-        stopAudio();
-        return;
-      }
-      appState.activeAudioUrl = url;
-      QuranSpeechEngine.setAcousticGateMute(true);
-      audioPlayer.loop = false;
-      audioPlayer.src = url;
-      audioPlayer.play().catch(() => {
-        QuranSpeechEngine.setAcousticGateMute(false, 200);
-      });
-      document.getElementById("audioTrackLabel").textContent = `Murottal (${appState.qariLabel}): ${labelText}`;
-      refreshAudioButtonStates();
-    }
-
-    function stopAudio() {
-      appState.activeAudioUrl = "";
-      audioPlayer.pause();
-      audioPlayer.currentTime = 0;
-      audioPlayer.loop = false;
-      QuranSpeechEngine.setAcousticGateMute(false, 350);
-      document.getElementById("audioTrackLabel").textContent = `Murottal: Dihentikan (${appState.qariLabel})`;
-      refreshAudioButtonStates();
-      if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
-        setTimeout(() => {
-          if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
-            updateMicUiState(true, false);
-          }
-        }, 380);
-      }
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const saved = JSON.parse(raw);
-        if (saved.account) appState.account = { ...appState.account, ...saved.account };
-        if (saved.theme) appState.theme = saved.theme;
-        if (saved.qariFolder) appState.qariFolder = saved.qariFolder;
-        if (saved.qariLabel) appState.qariLabel = saved.qariLabel;
-        if (typeof saved.notificationsEnabled === "boolean") appState.notificationsEnabled = saved.notificationsEnabled;
-        if (typeof saved.totalPoints === "number") appState.totalPoints = saved.totalPoints;
-        if (saved.dailyScores && typeof saved.dailyScores === "object") appState.dailyScores = saved.dailyScores;
-        if (Array.isArray(saved.memorizedVerses)) appState.memorizedVerses = saved.memorizedVerses;
-        if (Array.isArray(saved.murojaahHistory)) appState.murojaahHistory = saved.murojaahHistory;
-        if (saved.lastRead) { appState.lastRead = saved.lastRead; appState.baca.page = saved.lastRead.page || 6; }
-      } catch (_) {}
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          account: appState.account, theme: appState.theme,
-          qariFolder: appState.qariFolder, qariLabel: appState.qariLabel,
-          notificationsEnabled: appState.notificationsEnabled, totalPoints: appState.totalPoints,
-          dailyScores: appState.dailyScores, memorizedVerses: appState.memorizedVerses,
-          murojaahHistory: appState.murojaahHistory, lastRead: appState.lastRead
-        }));
-      } catch (_) {}
-    }
-
-    function applyTheme() {
-      document.documentElement.setAttribute("data-theme", appState.theme);
-      document.getElementById("quickThemeBtn").textContent = appState.theme === "dark" ? "☀️" : "🌙";
-      document.getElementById("settingThemeSelect").value = appState.theme;
-    }
-
-    function applyQariSetting() {
-      QuranMushafService.setQari(appState.qariFolder, appState.qariLabel);
-      const sel = document.getElementById("settingQariSelect");
-      if (sel) sel.value = `${appState.qariFolder}|${appState.qariLabel}`;
-      const lbl = document.getElementById("audioTrackLabel");
-      if (lbl) lbl.textContent = `Murottal: ${appState.qariLabel}`;
-    }
-
-    function stopGameTimer() {
-      if (appState.tes.timerId) { clearInterval(appState.tes.timerId); appState.tes.timerId = null; }
-    }
-
-    function updateBackButtonVisibility() {
-      document.getElementById("backHistoryBtn").classList.toggle("hidden", appState.currentView === "dashboard");
-    }
-
-    async function switchView(viewName, options = {}) {
-      const { pushState = true, fromPopstate = false } = options;
-      const validView = viewName || "dashboard";
-      if (validView !== "tes") { stopGameTimer(); QuranSpeechEngine.stop(); stopAudio(); }
-
-      appState.currentView = validView;
-      updateBackButtonVisibility();
-      if (pushState && !fromPopstate) {
-        try { history.pushState({ view: validView }, "", `#${validView}`); } catch (_) {}
-      }
-
-      document.querySelectorAll(".view-section").forEach((sec) => {
-        sec.classList.toggle("active", sec.id === `view-${validView}`);
-        sec.classList.toggle("hidden", sec.id !== `view-${validView}`);
-      });
-      document.querySelectorAll(".bottom-nav-item").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.view === validView);
-      });
-
-      if (validView === "baca") await loadBacaPage(appState.baca.page);
-      if (validView === "menghafal") { renderMurojaahHistoryList(); await loadMenghafalPage(appState.menghafal.page); }
-      if (validView === "tes") await syncTesSetupRange();
-      if (validView === "skor") renderSkorView();
-      if (validView === "pengaturan") renderPengaturanView();
-      refreshHeaderAndDashboard();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    async function goBackInApp() {
-      if (appState.currentView !== "dashboard") history.back();
-      else await switchView("dashboard", { pushState: false });
-    }
-
-    window.addEventListener("popstate", async (event) => {
-      await switchView((event.state && event.state.view) || "dashboard", { pushState: false, fromPopstate: true });
-    });
-
-    function calculatePointsFromSpeed(isCorrect) {
-      if (!isCorrect) return 0;
-      const elapsedSec = Math.max(0, (Date.now() - appState.tes.questionStartMs) / 1000);
-      const maxWindowSec = Math.max(8, Math.min(30, appState.tes.durationSec / 4));
-      const speedFactor = Math.max(0, Math.min(1, 1 - elapsedSec / maxWindowSec));
-      return 2 + Math.round(speedFactor * 3);
-    }
-
-    function recordGameResult(isCorrect, sourceVerseEl = null) {
-      const today = getTodayKey();
-      if (!appState.dailyScores[today]) appState.dailyScores[today] = { points: 0, correctCount: 0 };
-
-      const pts = calculatePointsFromSpeed(isCorrect);
-      if (isCorrect && pts >= 2) {
-        appState.dailyScores[today].points += pts;
-        appState.dailyScores[today].correctCount += 1;
-        appState.totalPoints += pts;
-        appState.tes.roundPoints += pts;
-        appState.tes.correctAyatCount += 1;
-
-        GameFeedbackFX.playKling();
-        const targetBadge = document.getElementById("tesLiveScoreBadge");
-        GameFeedbackFX.flyPointsToScore(sourceVerseEl, targetBadge, pts, () => {
-          const scoreEl = document.getElementById("tesScoreTargetNum");
-          if (scoreEl) scoreEl.textContent = String(appState.tes.roundPoints);
-        });
-      } else {
-        appState.tes.wrongAyatCount += 1;
-        GameFeedbackFX.vibrateWrong();
-      }
-
-      saveState();
-      refreshHeaderAndDashboard();
-    }
-
-    function addMurojaahHistoryEntry(labelText) {
-      const nowStr = new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-      appState.murojaahHistory.unshift({ text: `${labelText} • ${nowStr}`, ts: Date.now() });
-      appState.murojaahHistory = appState.murojaahHistory.slice(0, 15);
-      saveState();
-      renderMurojaahHistoryList();
-    }
-
-    function renderMurojaahHistoryList() {
-      const ul = document.getElementById("murojaahHistoryList");
-      if (!ul) return;
-      ul.innerHTML = appState.murojaahHistory.length
-        ? appState.murojaahHistory.map((item) => `<li>${item.text}</li>`).join("")
-        : `<li>Belum ada riwayat murojaah tercatat.</li>`;
-    }
-
-    function refreshHeaderAndDashboard() {
-      const name = appState.account.name || "Saprudin";
-      document.getElementById("topAccountName").textContent = name;
-      document.getElementById("greetingTitle").textContent = `Assalamu'alaikum, ${name}`;
-      document.getElementById("headerTotalPoints").textContent = appState.totalPoints;
-      document.getElementById("heroPointsInline").textContent = appState.totalPoints;
-      document.getElementById("dashLastReadSurah").textContent = appState.lastRead.surahName;
-      document.getElementById("dashLastReadMeta").textContent = `Ayat ${appState.lastRead.ayah} • Hal ${appState.lastRead.page}`;
-
-      const todayScore = appState.dailyScores[getTodayKey()]?.points || 0;
-      document.getElementById("dashTodayPoints").textContent = todayScore;
-      document.getElementById("dashMemorizedBlocks").textContent = appState.memorizedVerses.length;
-      document.getElementById("dashBlocksCount2").textContent = appState.memorizedVerses.length;
-
-      const showAlert = appState.notificationsEnabled && !(todayScore > 0 || appState.murojaahHistory.length > 0);
-      document.getElementById("dashMurojaahAlert").classList.toggle("hidden", !showAlert);
-      document.getElementById("skorReminderBanner").classList.toggle("hidden", !showAlert);
-    }
-
-    function populateTesSurahDropdownForJuz(juzNum, preferredSurahNum = null) {
-      const surahs = QuranMushafService.getSurahsInJuz(juzNum);
-      const sel = document.getElementById("tesSurahSelect");
-      sel.innerHTML = surahs
-        .map((s) => `<option value="${s.number}">${s.number}. ${s.name} (${s.meaning})</option>`)
-        .join("");
-
-      const targetNum = preferredSurahNum && surahs.some((s) => s.number === Number(preferredSurahNum))
-        ? Number(preferredSurahNum)
-        : surahs[0].number;
-      sel.value = String(targetNum);
-      appState.tes.surahNumber = targetNum;
-    }
-
-    function initAllSelectors() {
-      let juzFilterOptions = `<option value="all">Semua Juz</option>`;
-      let juzSelectOptions = "";
-      for (let j = 1; j <= 30; j++) {
-        juzFilterOptions += `<option value="${j}">Juz ${j}</option>`;
-        juzSelectOptions += `<option value="${j}">Juz ${j}</option>`;
-      }
-
-      let pageOptions = "";
-      for (let p = 1; p <= 604; p++) pageOptions += `<option value="${p}">Hal. ${p}</option>`;
-
-      const surahOptions = SURAH_INDEX_114.map(
-        (s) => `<option value="${s.number}">${s.number}. ${s.name} (${s.meaning})</option>`
-      ).join("");
-
-      document.getElementById("bacaJuzFilter").innerHTML = juzFilterOptions;
-      document.getElementById("bacaSurahSelect").innerHTML = surahOptions;
-      document.getElementById("bacaPageSelect").innerHTML = pageOptions;
-      document.getElementById("hafalJuzFilter").innerHTML = juzFilterOptions;
-      document.getElementById("hafalSurahSelect").innerHTML = surahOptions;
-      document.getElementById("hafalPageSelect").innerHTML = pageOptions;
-
-      document.getElementById("tesJuzSelect").innerHTML = juzSelectOptions;
-      document.getElementById("tesJuzSelect").value = String(appState.tes.juzNumber || 12);
-      populateTesSurahDropdownForJuz(appState.tes.juzNumber || 12, appState.tes.surahNumber || 12);
-    }
-
-    function syncSelectorsWithPage(prefix, pageData) {
-      if (!pageData) return;
-      document.getElementById(`${prefix}JuzFilter`).value = String(pageData.juz);
-      document.getElementById(`${prefix}SurahSelect`).value = String(pageData.surahNumber);
-      document.getElementById(`${prefix}PageSelect`).value = String(pageData.page);
-    }
-
-    function buildVerseTajwidItems(verse) {
-      const rawArabic = verse?.arabic || "";
-      const arabic = rawArabic.replace(/﴿[٠-٩0-9]+﴾/g, "").trim();
-      if (!arabic) return [];
-
-      const matches = findTajwidMatches(arabic);
-      const grouped = new Map();
-
-      matches.forEach((m) => {
-        if (!grouped.has(m.key)) {
-          grouped.set(m.key, {
-            colorVar: m.colorVar,
-            label: m.label,
-            rule: m.rule,
-            examples: []
-          });
-        }
-        const entry = grouped.get(m.key);
-        if (!entry.examples.includes(m.text) && entry.examples.length < 5) {
-          entry.examples.push(m.text);
-        }
-      });
-
-      return Array.from(grouped.values());
-    }
-
-    function renderAyahFeedContainer({ containerEl, pageData, mode }) {
-      if (!pageData || !containerEl) return;
-      containerEl.innerHTML = "";
-      const shownSurahHeaders = new Set();
-      const openTajwidMap = mode === "murojaah" ? appState.menghafal.openTajwidKeys : appState.baca.openTajwidKeys;
-
-      (pageData.versesList || []).forEach((verse) => {
-        if (verse.ayah === 1 && !shownSurahHeaders.has(verse.surahNumber)) {
-          shownSurahHeaders.add(verse.surahNumber);
-          const showBasmalah = verse.surahNumber !== 1 && verse.surahNumber !== 9;
-          const sHeader = document.createElement("div");
-          sHeader.className = "qurancom-surah-header";
-          sHeader.innerHTML = `
-            <span class="qurancom-surah-badge">Surah #${verse.surahNumber} • Juz ${pageData.juz}</span>
-            <div class="qurancom-surah-arabic quran-text">${verse.surahArabic}</div>
-            <div class="qurancom-surah-sub">${verse.surahName} (${verse.surahMeaning})</div>
-            ${showBasmalah ? `<div class="qurancom-basmalah quran-text" dir="rtl">${colorizeTajwidSegments(BASMALAH_TEXT)}</div>` : ""}
-          `;
-          containerEl.appendChild(sHeader);
-        }
-
-        const isMurojaah = mode === "murojaah";
-        const isHafal = isMurojaah && appState.memorizedVerses.includes(verse.verseKey);
-        const isTajwidOpen = Boolean(openTajwidMap[verse.verseKey]);
-        const isPlayingThis = Boolean(appState.activeAudioUrl && verse.audioUrl === appState.activeAudioUrl && !audioPlayer.paused);
-
-        const card = document.createElement("article");
-        card.className = [
-          "qurancom-ayah-card",
-          isMurojaah ? "murojaah-selectable" : "",
-          isHafal ? "memorized-ayah-card" : ""
-        ].filter(Boolean).join(" ");
-
-        const tajwidItems = isTajwidOpen ? buildVerseTajwidItems(verse) : [];
-        const tajwidHtml = isTajwidOpen
-          ? `
-            <div class="qurancom-tajwid-panel">
-              <strong>Hukum Tajwid Ayat ${verse.verseKey}:</strong>
-              <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;">
-                ${
-                  tajwidItems.length
-                    ? tajwidItems.map((it) => `
-                        <div style="display:flex;align-items:flex-start;gap:7px;">
-                          <span style="width:9px;height:9px;border-radius:50%;background:${it.colorVar};margin-top:5px;flex-shrink:0;"></span>
-                          <div>
-                            <strong>${it.label}:</strong> ${it.rule}
-                            <span class="quran-text" dir="rtl" style="font-size:1.05rem;margin-right:6px;">(${it.examples.join(" • ")})</span>
-                          </div>
-                        </div>
-                      `).join("")
-                    : `<span>Tidak ada pola tajwid khusus terdeteksi.</span>`
-                }
-              </div>
-            </div>
-          `
-          : "";
-
-        const hafalBadgeHtml = isMurojaah
-          ? `<span class="hafal-status-badge ${isHafal ? "is-hafal" : ""}">${isHafal ? "✓ Hafal" : "Klik Tandai Hafal"}</span>`
-          : "";
-
-        card.innerHTML = `
-          <div class="qurancom-ayah-topbar">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="qurancom-verse-key-pill">${verse.verseKey} • ${verse.surahName}</span>
-              ${hafalBadgeHtml}
-            </div>
-            <div class="qurancom-ayah-tools">
-              <button type="button" class="qcom-icon-btn play-ayah-btn ${isPlayingThis ? "playing-btn" : ""}" data-audio-url="${verse.audioUrl}">${isPlayingThis ? "⏹ Stop" : "▶ Dengar"}</button>
-              <button type="button" class="qcom-icon-btn tajwid-ayah-btn">${isTajwidOpen ? "Tutup Tajwid" : "📘 Tajwid"}</button>
-            </div>
-          </div>
-          <div class="qurancom-arabic-line quran-text" dir="rtl">
-            ${colorizeTajwidSegments(verse.arabic)}
-            <span class="ayah-end-ornament quran-text">﴿${QuranMushafService.toArabicDigits(verse.ayah)}﴾</span>
-          </div>
-          <div class="qurancom-translation-line">
-            ${verse.translation || "Terjemahan tersedia saat terhubung internet."}
-          </div>
-          ${tajwidHtml}
-        `;
-
-        if (isMurojaah) {
-          card.addEventListener("click", () => {
-            const exists = appState.memorizedVerses.includes(verse.verseKey);
-            if (exists) {
-              appState.memorizedVerses = appState.memorizedVerses.filter((k) => k !== verse.verseKey);
-              addMurojaahHistoryEntry(`Batal hafal ${verse.surahName} Ayat ${verse.ayah}`);
-            } else {
-              appState.memorizedVerses.push(verse.verseKey);
-              addMurojaahHistoryEntry(`Hafal ${verse.surahName} Ayat ${verse.ayah} (Hal. ${pageData.page})`);
-            }
-            saveState();
-            refreshHeaderAndDashboard();
-            renderMenghafalView();
-          });
-        }
-
-        card.querySelector(".play-ayah-btn").addEventListener("click", (e) => {
-          e.stopPropagation();
-          toggleMurottalAudio(verse.audioUrl, `${verse.surahName} Ayat ${verse.ayah}`);
-        });
-
-        card.querySelector(".tajwid-ayah-btn").addEventListener("click", (e) => {
-          e.stopPropagation();
-          openTajwidMap[verse.verseKey] = !openTajwidMap[verse.verseKey];
-          if (isMurojaah) renderMenghafalView();
-          else renderBacaPerAyahView();
-        });
-
-        containerEl.appendChild(card);
-      });
-    }
-
-    async function loadBacaPage(pageNum) {
-      const safePage = Math.min(604, Math.max(1, Number(pageNum) || 6));
-      appState.baca.page = safePage;
-      document.getElementById("bacaStatusInfo").textContent = `Memuat Hal. ${safePage}...`;
-
-      const res = await QuranMushafService.fetchMushafPage(safePage);
-      appState.baca.pageData = res.data;
-      document.getElementById("bacaCacheBadge").textContent = res.source;
-      document.getElementById("bacaStatusInfo").textContent = `Hal. ${res.data.page} • Juz ${res.data.juz}`;
-
-      const firstVerse = res.data.versesList?.[0];
-      if (firstVerse) {
-        appState.lastRead = { surahName: firstVerse.surahName, ayah: firstVerse.ayah, page: res.data.page };
-        saveState();
-        refreshHeaderAndDashboard();
-      }
-
-      syncSelectorsWithPage("baca", res.data);
-      renderBacaPerAyahView();
-    }
-
-    function renderBacaPerAyahView() {
-      renderAyahFeedContainer({
-        containerEl: document.getElementById("bacaAyahFeed"),
-        pageData: appState.baca.pageData,
-        mode: "baca"
-      });
-    }
-
-    async function loadMenghafalPage(pageNum) {
-      const safePage = Math.min(604, Math.max(1, Number(pageNum) || 6));
-      appState.menghafal.page = safePage;
-      document.getElementById("hafalStatusInfo").textContent = `Memuat Hal. ${safePage}...`;
-
-      const res = await QuranMushafService.fetchMushafPage(safePage);
-      appState.menghafal.pageData = res.data;
-      document.getElementById("hafalStatusInfo").textContent = `Hal. ${res.data.page} • Klik kotak ayat untuk tandai hafal`;
-      syncSelectorsWithPage("hafal", res.data);
-      renderMenghafalView();
-    }
-
-    function renderMenghafalView() {
-      document.getElementById("hafalProgressBadge").textContent = `${appState.memorizedVerses.length} Hafal`;
-      renderAyahFeedContainer({
-        containerEl: document.getElementById("murojaahAyahFeed"),
-        pageData: appState.menghafal.pageData,
-        mode: "murojaah"
-      });
-    }
-
-    function setTesGameMode(mode) {
-      appState.tes.gameMode = mode;
-      const isChain = mode === "chain";
-      document.getElementById("tabGameChain").classList.toggle("active", isChain);
-      document.getElementById("tabGameSambungAudio").classList.toggle("active", !isChain);
-      document.getElementById("tesChainLengthRow").classList.toggle("hidden", !isChain);
-    }
-
-    async function syncTesSetupRange() {
-      const juzVal = Number(document.getElementById("tesJuzSelect").value) || appState.tes.juzNumber || 12;
-      appState.tes.juzNumber = juzVal;
-      populateTesSurahDropdownForJuz(juzVal, appState.tes.surahNumber);
-
-      const meta = QuranMushafService.getSurahMeta(Number(document.getElementById("tesSurahSelect").value));
-      appState.tes.surahNumber = meta.number;
-
-      const startInp = document.getElementById("tesStartAyahInput");
-      const endInp = document.getElementById("tesEndAyahInput");
-      startInp.max = String(meta.ayahCount);
-      endInp.max = String(meta.ayahCount);
-
-      if (appState.tes.startAyah > meta.ayahCount) appState.tes.startAyah = 1;
-      if (appState.tes.endAyah > meta.ayahCount || appState.tes.endAyah < appState.tes.startAyah) {
-        appState.tes.endAyah = Math.min(meta.ayahCount, appState.tes.startAyah + 9);
-      }
-
-      startInp.value = String(appState.tes.startAyah);
-      endInp.value = String(appState.tes.endAyah);
-      document.getElementById("tesDifficultySelect").value = appState.tes.difficulty;
-      document.getElementById("tesDurationSelect").value = String(appState.tes.durationSec);
-      document.getElementById("tesChainLengthSelect").value = String(appState.tes.chainLength);
-      setTesGameMode(appState.tes.gameMode);
-      showTesSetupOrGame();
-    }
-
-    function showTesSetupOrGame() {
-      const setupEl = document.getElementById("tesSetupPanel");
-      const gameEl = document.getElementById("tesGamePanel");
-      if (appState.tes.isPlaying) {
-        setupEl.classList.add("hidden");
-        gameEl.classList.remove("hidden");
-        renderCurrentQuestion();
-      } else {
-        setupEl.classList.remove("hidden");
-        gameEl.classList.add("hidden");
-      }
-    }
-
-    function updateMicUiState(active, isMutedByAudio = false) {
-      const micBtn = document.getElementById("tesMicBtn");
-      const hintEl = document.getElementById("tesMicHintText");
-      micBtn.classList.remove("recording", "muted-gate");
-
-      if (isMutedByAudio) {
-        micBtn.classList.add("muted-gate");
-        hintEl.textContent = "🔇 Mikrofon dikunci sementara selama audio qari berbunyi...";
-      } else if (active) {
-        micBtn.classList.add("recording");
-        hintEl.textContent = "🎙️ Silakan baca ayat lanjutan (otomatis lanjut saat ayat lengkap)";
-      } else {
-        hintEl.textContent = "Mikrofon dijeda — klik mikrofon untuk lanjut";
-      }
-    }
-
-    function ensureAutoMicForQuestion() {
-      appState.tes.liveInterimArabic = "";
-      appState.tes.questionStartMs = Date.now();
-      updateWordMatchMeter(0);
-
-      if (!appState.tes.sessionMicEnabled) {
-        updateMicUiState(false, false);
-        return;
-      }
-      const started = QuranSpeechEngine.start(true);
-      updateMicUiState(started, QuranSpeechEngine.isGateMuted());
-    }
-
-    function updateWordMatchMeter(ratio) {
-      const fill = document.getElementById("tesWordMatchFill");
-      if (fill) {
-        const pct = Math.max(0, Math.min(100, Math.round((ratio || 0) * 100)));
-        fill.style.width = `${pct}%`;
-      }
-    }
-
-    function openResultPopup(reasonTitle) {
-      stopGameTimer();
-      QuranSpeechEngine.stop();
-      stopAudio();
-      updateMicUiState(false, false);
-
-      const totalEvaluated = appState.tes.correctAyatCount + appState.tes.wrongAyatCount;
-      const accuracy = totalEvaluated > 0 ? Math.round((appState.tes.correctAyatCount / totalEvaluated) * 100) : 0;
-
-      document.getElementById("resultModalBadge").textContent = reasonTitle || "🏆 Selesai";
-      document.getElementById("resultFinalScoreText").textContent = `${appState.tes.roundPoints}`;
-      document.getElementById("resultAccuracyText").textContent =
-        `Akurasi: ${accuracy}% (${appState.tes.correctAyatCount} Benar • ${appState.tes.wrongAyatCount} Salah)`;
-      document.getElementById("resultCorrectCount").textContent = String(appState.tes.correctAyatCount);
-      document.getElementById("resultWrongCount").textContent = String(appState.tes.wrongAyatCount);
-      document.getElementById("resultPointsEarned").textContent = `+${appState.tes.roundPoints}`;
-      document.getElementById("tesResultModal").classList.remove("hidden");
-    }
-
-    function startCountdownTimer() {
-      stopGameTimer();
-      const updateClockUI = () => {
-        const clockStr = formatClock(appState.tes.remainingSec);
-        document.getElementById("tesTimerBadge").textContent = `⏱ ${clockStr}`;
-        document.getElementById("tesRunningTimerText").textContent = `Waktu berjalan: ${clockStr}`;
-      };
-      updateClockUI();
-      appState.tes.timerId = setInterval(() => {
-        appState.tes.remainingSec -= 1;
-        updateClockUI();
-        if (appState.tes.remainingSec <= 0) openResultPopup("⏰ Waktu Habis");
-      }, 1000);
-    }
-
-    function orderPoolByDifficulty(pool, difficulty) {
-      if (difficulty === "mudah") return [...pool];
-      if (difficulty === "sulit") return [...pool].sort(() => Math.random() - 0.5);
-      const chunks = [];
-      for (let i = 0; i < pool.length; i += 2) chunks.push(pool.slice(i, i + 2));
-      chunks.sort(() => Math.random() - 0.5);
-      return chunks.flat();
-    }
-
-    let autoAdvanceLockTimer = null;
-    let accumulatedSpokenSegments = [];
-
-    function resetWaqafBuffer() {
-      if (autoAdvanceLockTimer) {
-        clearTimeout(autoAdvanceLockTimer);
-        autoAdvanceLockTimer = null;
-      }
-      accumulatedSpokenSegments = [];
-      appState.tes.liveInterimArabic = "";
-      updateWordMatchMeter(0);
-    }
-
-    function getCurrentTargetArabic(q) {
-      if (!q) return "";
-      if (q.mode === "sambung_audio") return q.targetNextVerse?.arabic || "";
-      return q.continuations[q.activeContIndex]?.arabic || "";
-    }
-
-    async function startTenQuestionGame() {
-      const juzNum = Number(document.getElementById("tesJuzSelect").value) || 12;
-      const meta = QuranMushafService.getSurahMeta(Number(document.getElementById("tesSurahSelect").value));
-      const sAyah = Math.max(1, Math.min(meta.ayahCount, Number(document.getElementById("tesStartAyahInput").value) || 1));
-      const eAyah = Math.max(sAyah, Math.min(meta.ayahCount, Number(document.getElementById("tesEndAyahInput").value) || meta.ayahCount));
-      const difficulty = document.getElementById("tesDifficultySelect").value || "mudah";
-      const chainLen = Math.max(2, Math.min(6, Number(document.getElementById("tesChainLengthSelect").value) || 5));
-      const durSec = Number(document.getElementById("tesDurationSelect").value) || 120;
-      const mode = appState.tes.gameMode;
-
-      appState.tes.juzNumber = juzNum;
-      appState.tes.surahNumber = meta.number;
-      appState.tes.startAyah = sAyah;
-      appState.tes.endAyah = eAyah;
-      appState.tes.difficulty = difficulty;
-      appState.tes.chainLength = chainLen;
-      appState.tes.durationSec = durSec;
-      appState.tes.remainingSec = durSec;
-
-      const allVerses = await QuranMushafService.fetchSurahVerses(meta.number);
-      const inRange = allVerses.filter((v) => v.ayah >= sAyah && v.ayah <= eAyah);
-      const orderedPool = orderPoolByDifficulty(inRange.length ? inRange : allVerses, difficulty);
-
-      const generated = [];
-      for (let qIdx = 0; qIdx < 10; qIdx++) {
-        const startItem = orderedPool[qIdx % orderedPool.length];
-        const startIdxInAll = allVerses.findIndex((v) => v.ayah === startItem.ayah);
-
-        if (mode === "sambung_audio") {
-          const promptVerse = allVerses[startIdxInAll % allVerses.length];
-          const nextVerse = allVerses[(startIdxInAll + 1) % allVerses.length];
-          generated.push({
-            mode: "sambung_audio", questionNumber: qIdx + 1, surahNumber: meta.number,
-            surahShortLabel: meta.shortLabel, promptVerse, targetNextVerse: nextVerse,
-            answered: false, isCorrect: false, hintRevealed: false, wordsEval: []
-          });
-        } else {
-          const chainVerses = [];
-          for (let k = 0; k < chainLen; k++) {
-            const candidate = allVerses[(startIdxInAll + k) % allVerses.length];
-            chainVerses.push({
-              ayah: candidate.ayah, arabic: candidate.arabic, audioUrl: candidate.audioUrl,
-              hintRevealed: false, status: "pending", wordsEval: []
-            });
-          }
-          generated.push({
-            mode: "chain", questionNumber: qIdx + 1, surahNumber: meta.number,
-            surahShortLabel: meta.shortLabel, anchorVerse: chainVerses[0],
-            continuations: chainVerses.slice(1), activeContIndex: 0
-          });
-        }
-      }
-
-      appState.tes.questions = generated;
-      appState.tes.currentIndex = 0;
-      appState.tes.correctAyatCount = 0;
-      appState.tes.wrongAyatCount = 0;
-      appState.tes.roundPoints = 0;
-      resetWaqafBuffer();
-      appState.tes.isPlaying = true;
-      appState.tes.sessionMicEnabled = true;
-
-      showTesSetupOrGame();
-      startCountdownTimer();
-      ensureAutoMicForQuestion();
-
-      if (mode === "sambung_audio" && generated[0]?.promptVerse) {
-        toggleMurottalAudio(generated[0].promptVerse.audioUrl, `${meta.name} Ayat ${generated[0].promptVerse.ayah}`);
-      }
-    }
-
-    function getQuestionOverallStatus(q) {
-      if (q.mode === "sambung_audio") {
-        if (!q.answered) return "in-progress";
-        return q.isCorrect ? "correct" : "wrong";
-      }
-      const allDone = q.continuations.every((c) => c.status === "done");
-      if (!allDone) return "in-progress";
-      const allClean = q.continuations.every((c) => c.wordsEval.every((w) => !w.isWrong));
-      const allHasWrong = q.continuations.every((c) => c.wordsEval.some((w) => w.isWrong));
-      if (allClean) return "correct";
-      if (allHasWrong) return "wrong";
-      return "mixed";
-    }
-
-    function advanceToNextQuestionOrFinish() {
-      resetWaqafBuffer();
-      setTimeout(() => {
-        if (!appState.tes.isPlaying) return;
-        if (appState.tes.currentIndex < appState.tes.questions.length - 1) {
-          appState.tes.currentIndex += 1;
-          renderCurrentQuestion();
-          ensureAutoMicForQuestion();
-          const nextQ = appState.tes.questions[appState.tes.currentIndex];
-          if (nextQ && nextQ.mode === "sambung_audio" && nextQ.promptVerse) {
-            toggleMurottalAudio(nextQ.promptVerse.audioUrl, `${QuranMushafService.getSurahMeta(nextQ.surahNumber).name} Ayat ${nextQ.promptVerse.ayah}`);
-          }
-        } else {
-          openResultPopup("🏆 10 Soal Selesai");
-        }
-      }, 950);
-    }
-
-    function commitEvaluatedSpokenInput(spokenText) {
-      const q = appState.tes.questions[appState.tes.currentIndex];
-      if (!q) return;
-      const activeVerseEl = document.getElementById("activeEvaluatedVerseSpan");
-      resetWaqafBuffer();
-
-      if (q.mode === "sambung_audio") {
-        if (q.answered) return;
-        const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, q.targetNextVerse.arabic);
-        const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-        const isCorrect = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.8;
-
-        q.wordsEval = wordsEval;
-        q.isCorrect = isCorrect;
-        q.answered = true;
-        renderCurrentQuestion();
-        recordGameResult(isCorrect, document.getElementById("activeEvaluatedVerseSpan") || activeVerseEl);
-        advanceToNextQuestionOrFinish();
-        return;
-      }
-
-      const cont = q.continuations[q.activeContIndex];
-      if (!cont || cont.status === "done") return;
-
-      const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, cont.arabic);
-      const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-      const isClean = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.8;
-
-      cont.wordsEval = wordsEval;
-      cont.status = "done";
-      const justFinishedIdx = q.activeContIndex;
-
-      if (q.activeContIndex < q.continuations.length - 1) {
-        q.activeContIndex += 1;
-        appState.tes.questionStartMs = Date.now();
-        renderCurrentQuestion();
-        const finishedEl = document.querySelector(`[data-cont-idx="${justFinishedIdx}"]`);
-        recordGameResult(isClean, finishedEl);
-        return;
-      }
-
-      renderCurrentQuestion();
-      const finishedEl = document.querySelector(`[data-cont-idx="${justFinishedIdx}"]`);
-      recordGameResult(isClean, finishedEl);
-      advanceToNextQuestionOrFinish();
-    }
-
-    function handleSpokenWithWaqafAndIbtida(latestChunk, isFinalChunk) {
-      if (QuranSpeechEngine.isGateMuted()) return;
-      const q = appState.tes.questions[appState.tes.currentIndex];
-      if (!q) return;
-      const targetArabic = getCurrentTargetArabic(q);
-      if (!targetArabic) return;
-
-      if (autoAdvanceLockTimer) {
-        clearTimeout(autoAdvanceLockTimer);
-        autoAdvanceLockTimer = null;
-      }
-
-      if (isFinalChunk && latestChunk.trim()) {
-        accumulatedSpokenSegments.push(latestChunk.trim());
-      }
-
-      const combinedLive = QuranSpeechEngine.mergeWaqafIbtidaSegments([
-        ...accumulatedSpokenSegments,
-        ...(isFinalChunk ? [] : [latestChunk.trim()])
-      ]);
-
-      appState.tes.liveInterimArabic = combinedLive;
-      renderCurrentQuestion();
-
-      if (!combinedLive) return;
-
-      const matchRatio = QuranSpeechEngine.similarityScore(combinedLive, targetArabic);
-      updateWordMatchMeter(matchRatio);
-
-      const hintEl = document.getElementById("tesMicHintText");
-      const pct = Math.round(matchRatio * 100);
-
-      if (matchRatio >= 0.8) {
-        if (hintEl) hintEl.textContent = `✓ Ayat terbaca (${pct}%) — mengunci jawaban...`;
-        autoAdvanceLockTimer = setTimeout(() => {
-          commitEvaluatedSpokenInput(combinedLive);
-        }, 650);
-      } else {
-        if (hintEl) {
-          hintEl.textContent = `Kecocokan ${pct}% • Lanjutkan ayat atau tekan "✓ Selesai Baca Ayat Ini"`;
-        }
-      }
-    }
-
-    function renderCurrentQuestion() {
-      const qs = appState.tes.questions;
-      const idx = appState.tes.currentIndex;
-      const q = qs[idx];
-      if (!q) return;
-
-      document.getElementById("tesRoundCounter").textContent = `Soal: ${idx + 1} dari 10`;
-      document.getElementById("tesCardSurahTitle").textContent = q.surahShortLabel;
-      document.getElementById("tesLiveScoreBadge").innerHTML =
-        `Poin: <strong id="tesScoreTargetNum">${appState.tes.roundPoints}</strong> • Benar: ${appState.tes.correctAyatCount}`;
-
-      document.getElementById("tesTenProgressBar").innerHTML = qs
-        .map((item, i) => {
-          let cls = "q-seg-bar";
-          const st = getQuestionOverallStatus(item);
-          if (st === "correct") cls += " is-correct";
-          else if (st === "wrong") cls += " is-wrong";
-          else if (st === "mixed") cls += " is-mixed";
-          else if (i === idx) cls += " current";
-          return `<div class="${cls}"></div>`;
-        })
-        .join("");
-
-      const body = document.getElementById("tesCardBody");
-      body.innerHTML = "";
-
-      if (q.mode === "sambung_audio") {
-        document.getElementById("tesCardAyahLabel").textContent = `✦ Lanjutkan Ayat ${q.targetNextVerse.ayah}`;
-
-        const audioBox = document.createElement("div");
-        audioBox.className = "audio-prompt-player-box";
-        audioBox.dir = "ltr";
-        audioBox.style.marginBottom = "10px";
-        audioBox.innerHTML = `
-          <div style="font-size:0.78rem;font-weight:800;color:var(--brand-blue);margin-bottom:6px;">
-            Soal Audio: Dengarkan Ayat ${q.promptVerse.ayah}, lalu bacakan Ayat ${q.targetNextVerse.ayah}
-          </div>
-          <button type="button" id="replayPromptAudioBtn" class="btn-primary-xs">
-            🔊 Putar / Stop Audio Ayat ${q.promptVerse.ayah}
-          </button>
-        `;
-        body.appendChild(audioBox);
-
-        const blurSpan = document.createElement("span");
-        blurSpan.id = "activeEvaluatedVerseSpan";
-        blurSpan.className = "mushaf-blurred-inline";
-        if (q.answered) {
-          blurSpan.classList.add("evaluated-inline");
-          const wordsHtml = q.wordsEval.map((w) => `<span class="${w.isWrong ? "word-wrong" : "word-ok"}">${w.word}</span>`).join(" ");
-          blurSpan.innerHTML = `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.targetNextVerse.ayah)}﴾</span>`;
-        } else if (appState.tes.liveInterimArabic) {
-          blurSpan.classList.add("live-speaking-inline");
-          blurSpan.textContent = appState.tes.liveInterimArabic;
-        } else {
-          blurSpan.classList.add("active-blur-inline");
-          if (q.hintRevealed) blurSpan.classList.add("revealed-inline");
-          blurSpan.innerHTML = `${colorizeTajwidSegments(q.targetNextVerse.arabic)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.targetNextVerse.ayah)}﴾</span>`;
-          blurSpan.addEventListener("dblclick", () => { q.hintRevealed = !q.hintRevealed; renderCurrentQuestion(); });
-        }
-        body.appendChild(blurSpan);
-
-        const playToggle = () => toggleMurottalAudio(q.promptVerse.audioUrl, `${QuranMushafService.getSurahMeta(q.surahNumber).name} Ayat ${q.promptVerse.ayah}`);
-        document.getElementById("replayPromptAudioBtn")?.addEventListener("click", playToggle);
-        document.getElementById("tesListenAyahBtn").onclick = playToggle;
-        document.getElementById("tesPeekAllBtn").onclick = () => {
-          q.hintRevealed = !q.hintRevealed;
-          renderCurrentQuestion();
-        };
-      } else {
-        const activeCont = q.continuations[q.activeContIndex] || q.continuations[0];
-        document.getElementById("tesCardAyahLabel").textContent = `✦ Ayat ${activeCont.ayah}`;
-
-        const clearAnchor = document.createElement("span");
-        clearAnchor.className = "mushaf-clear-verse-inline";
-        clearAnchor.innerHTML = `${colorizeTajwidSegments(q.anchorVerse.arabic)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.anchorVerse.ayah)}﴾</span> `;
-        body.appendChild(clearAnchor);
-
-        q.continuations.forEach((cont, cIdx) => {
-          const span = document.createElement("span");
-          span.className = "mushaf-blurred-inline";
-          span.dataset.contIdx = String(cIdx);
-
-          if (cont.status === "done") {
-            span.classList.add("evaluated-inline");
-            const wordsHtml = cont.wordsEval
-              .map((w) => `<span class="${w.isWrong ? "word-wrong" : "word-ok"}">${w.word}</span>`)
-              .join(" ");
-            span.innerHTML = `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(cont.ayah)}﴾</span> `;
-          } else if (cIdx === q.activeContIndex && appState.tes.liveInterimArabic) {
-            span.classList.add("live-speaking-inline");
-            span.textContent = `${appState.tes.liveInterimArabic} `;
-          } else {
-            if (cIdx === q.activeContIndex) span.classList.add("active-blur-inline");
-            if (cont.hintRevealed) span.classList.add("revealed-inline");
-            span.innerHTML = `${colorizeTajwidSegments(cont.arabic)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(cont.ayah)}﴾</span> `;
-            span.addEventListener("dblclick", () => {
-              cont.hintRevealed = !cont.hintRevealed;
-              renderCurrentQuestion();
-            });
-          }
-
-          body.appendChild(span);
-        });
-
-        document.getElementById("tesListenAyahBtn").onclick = () => {
-          toggleMurottalAudio(q.anchorVerse.audioUrl, `${QuranMushafService.getSurahMeta(q.surahNumber).name} Ayat ${q.anchorVerse.ayah}`);
-        };
-        document.getElementById("tesPeekAllBtn").onclick = () => {
-          q.continuations.forEach((c) => { c.hintRevealed = !c.hintRevealed; });
-          renderCurrentQuestion();
-        };
-      }
-    }
-
-    function initSpeechRecognition() {
-      const ok = QuranSpeechEngine.init({
-        onInterim: (interimText) => {
-          handleSpokenWithWaqafAndIbtida(interimText, false);
-        },
-        onResult: (alternatives) => {
-          const q = appState.tes.questions[appState.tes.currentIndex];
-          if (!q) return;
-          const targetArabic = getCurrentTargetArabic(q);
-
-          let bestTranscript = alternatives[0] || "";
-          let bestScore = -1;
-          alternatives.forEach((alt) => {
-            const sc = QuranSpeechEngine.similarityScore(alt, targetArabic);
-            if (sc > bestScore) { bestScore = sc; bestTranscript = alt; }
-          });
-          handleSpokenWithWaqafAndIbtida(bestTranscript, true);
-        },
-        onError: (errCode) => {
-          updateMicUiState(false, false);
-          document.getElementById("tesMicHintText").textContent = `Kendala mikrofon (${errCode}). Pastikan izin mikrofon aktif.`;
-        },
-        onEnd: () => {
-          if (!QuranSpeechEngine.keepAlive) updateMicUiState(false, false);
-        }
-      });
-
-      if (!ok) document.getElementById("tesMicHintText").textContent = "Gunakan Chrome/Edge untuk merekam suara.";
-    }
-
-    function renderSkorView() {
-      document.getElementById("skorTotalHighlight").textContent = appState.totalPoints;
-      document.getElementById("motivationQuoteText").textContent =
-        `"${MOTIVATION_QUOTES[appState.motivationIndex % MOTIVATION_QUOTES.length]}"`;
-
-      const tbody = document.getElementById("dailyScoresTbody");
-      const today = getTodayKey();
-      const entries = Object.entries(appState.dailyScores).sort((a, b) => b[0].localeCompare(a[0]));
-
-      tbody.innerHTML = entries.length
-        ? entries.map(([dateStr, info]) => `
-            <tr>
-              <td><strong>${dateStr}</strong></td>
-              <td>+${info.points}</td>
-              <td>${info.correctCount} Jawaban</td>
-              <td>${dateStr === today ? "Hari Ini" : "Tercatat"}</td>
-            </tr>
-          `).join("")
-        : `<tr><td colspan="4">Belum ada data poin game harian.</td></tr>`;
-    }
-
-    function renderPengaturanView() {
-      document.getElementById("settingNameInput").value = appState.account.name;
-      document.getElementById("settingEmailInput").value = appState.account.email;
-      document.getElementById("settingThemeSelect").value = appState.theme;
-      document.getElementById("settingQariSelect").value = `${appState.qariFolder}|${appState.qariLabel}`;
-      document.getElementById("settingNotifCheck").checked = appState.notificationsEnabled;
-      document.getElementById("accountPlanBadge").textContent = appState.account.premium ? "👑 Premium" : "Zumar Tartil";
-    }
-
-    function bindEvents() {
-      document.getElementById("backHistoryBtn").addEventListener("click", goBackInApp);
-      document.querySelectorAll(".bottom-nav-item").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
-      document.querySelectorAll("[data-jump-view]").forEach((el) => el.addEventListener("click", () => switchView(el.dataset.jumpView)));
-      document.getElementById("stopAudioBtn").addEventListener("click", stopAudio);
-      document.getElementById("tabGameChain").addEventListener("click", () => setTesGameMode("chain"));
-      document.getElementById("tabGameSambungAudio").addEventListener("click", () => setTesGameMode("sambung_audio"));
-
-      document.getElementById("bacaJuzFilter").addEventListener("change", async (e) => {
-        if (e.target.value === "all") return;
-        const found = SURAH_INDEX_114.find((s) => String(s.juz) === e.target.value);
-        if (found) await loadBacaPage(found.startPage);
-      });
-      document.getElementById("bacaSurahSelect").addEventListener("change", async (e) => {
-        await loadBacaPage(QuranMushafService.getSurahMeta(Number(e.target.value)).startPage);
-      });
-      document.getElementById("bacaPageSelect").addEventListener("change", async (e) => await loadBacaPage(Number(e.target.value)));
-      document.getElementById("bacaPrevPageBtn").addEventListener("click", async () => await loadBacaPage(Math.max(1, appState.baca.page - 1)));
-      document.getElementById("bacaNextPageBtn").addEventListener("click", async () => await loadBacaPage(Math.min(604, appState.baca.page + 1)));
-
-      document.getElementById("hafalJuzFilter").addEventListener("change", async (e) => {
-        if (e.target.value === "all") return;
-        const found = SURAH_INDEX_114.find((s) => String(s.juz) === e.target.value);
-        if (found) await loadMenghafalPage(found.startPage);
-      });
-      document.getElementById("hafalSurahSelect").addEventListener("change", async (e) => {
-        await loadMenghafalPage(QuranMushafService.getSurahMeta(Number(e.target.value)).startPage);
-      });
-      document.getElementById("hafalPageSelect").addEventListener("change", async (e) => await loadMenghafalPage(Number(e.target.value)));
-      document.getElementById("hafalPrevPageBtn").addEventListener("click", async () => await loadMenghafalPage(Math.max(1, appState.menghafal.page - 1)));
-      document.getElementById("hafalNextPageBtn").addEventListener("click", async () => await loadMenghafalPage(Math.min(604, appState.menghafal.page + 1)));
-
-      document.getElementById("tesJuzSelect").addEventListener("change", async (e) => {
-        const juzVal = Number(e.target.value) || 1;
-        appState.tes.juzNumber = juzVal;
-        populateTesSurahDropdownForJuz(juzVal, null);
-        const meta = QuranMushafService.getSurahMeta(appState.tes.surahNumber);
-        appState.tes.startAyah = 1;
-        appState.tes.endAyah = Math.min(meta.ayahCount, 10);
-        await syncTesSetupRange();
-      });
-
-      document.getElementById("tesSurahSelect").addEventListener("change", async (e) => {
-        appState.tes.surahNumber = Number(e.target.value);
-        const meta = QuranMushafService.getSurahMeta(appState.tes.surahNumber);
-        appState.tes.startAyah = 1;
-        appState.tes.endAyah = Math.min(meta.ayahCount, 10);
-        await syncTesSetupRange();
-      });
-
-      document.getElementById("tesPlayBtn").addEventListener("click", async () => await startTenQuestionGame());
-      document.getElementById("tesBackSetupBtn").addEventListener("click", async () => {
-        stopGameTimer(); QuranSpeechEngine.stop(); stopAudio();
-        resetWaqafBuffer();
-        appState.tes.isPlaying = false;
-        await syncTesSetupRange();
-      });
-
-      document.getElementById("tesMicBtn").addEventListener("click", () => {
-        if (appState.tes.sessionMicEnabled && QuranSpeechEngine.isListening) {
-          appState.tes.sessionMicEnabled = false;
-          QuranSpeechEngine.stop();
-          updateMicUiState(false, false);
-        } else {
-          appState.tes.sessionMicEnabled = true;
-          ensureAutoMicForQuestion();
-        }
-      });
-
-      document.getElementById("tesResetUtteranceBtn").addEventListener("click", () => {
-        resetWaqafBuffer();
-        renderCurrentQuestion();
-        document.getElementById("tesMicHintText").textContent = "↺ Bacaan diulang — silakan baca ulang ayat target";
-      });
-
-      document.getElementById("tesConfirmVerseBtn").addEventListener("click", () => {
-        commitEvaluatedSpokenInput(appState.tes.liveInterimArabic || "");
-      });
-
-      document.getElementById("resultCloseBtn").addEventListener("click", () => document.getElementById("tesResultModal").classList.add("hidden"));
-      document.getElementById("resultPlayAgainBtn").addEventListener("click", async () => {
-        document.getElementById("tesResultModal").classList.add("hidden");
-        await startTenQuestionGame();
-      });
-
-      document.getElementById("nextMotivationBtn").addEventListener("click", () => { appState.motivationIndex += 1; renderSkorView(); });
-      document.getElementById("quickThemeBtn").addEventListener("click", () => { appState.theme = appState.theme === "light" ? "dark" : "light"; saveState(); applyTheme(); });
-      document.getElementById("settingThemeSelect").addEventListener("change", (e) => { appState.theme = e.target.value; saveState(); applyTheme(); });
-      document.getElementById("settingQariSelect").addEventListener("change", (e) => {
-        const [folder, label] = (e.target.value || "").split("|");
-        appState.qariFolder = folder || "Alafasy_128kbps";
-        appState.qariLabel = label || "Mishary Rashid Alafasy";
-        saveState(); applyQariSetting();
-      });
-      document.getElementById("settingNotifCheck").addEventListener("change", (e) => { appState.notificationsEnabled = e.target.checked; saveState(); refreshHeaderAndDashboard(); });
-      document.getElementById("saveAccountBtn").addEventListener("click", () => {
-        const n = document.getElementById("settingNameInput").value.trim();
-        const em = document.getElementById("settingEmailInput").value.trim();
-        if (n) appState.account.name = n;
-        if (em) appState.account.email = em;
-        saveState(); refreshHeaderAndDashboard();
-        document.getElementById("accountSaveMsg").textContent = "Profil akun disimpan.";
-      });
-      document.getElementById("upgradePremiumBtn").addEventListener("click", () => { appState.account.premium = true; saveState(); renderPengaturanView(); document.getElementById("premiumStatusMsg").textContent = "Mode Premium aktif."; });
-      document.getElementById("logoutBtn").addEventListener("click", () => { document.getElementById("logoutMsg").textContent = "Sesi lokal keluar. Ubah nama di Pengaturan untuk masuk kembali."; });
-    }
-
-    async function init() {
-      loadState();
-      applyTheme();
-      applyQariSetting();
-      try { history.replaceState({ view: appState.currentView }, "", `#${appState.currentView}`); } catch (_) {}
-      updateBackButtonVisibility();
-      initAllSelectors();
-      renderMurojaahHistoryList();
-      initSpeechRecognition();
-      bindEvents();
-      refreshHeaderAndDashboard();
-
-      await Promise.all([loadBacaPage(appState.baca.page), loadMenghafalPage(appState.menghafal.page), syncTesSetupRange()]);
-      renderSkorView();
-      renderPengaturanView();
-    }
-
-    init();
   </script>
 </body>
 </html>
