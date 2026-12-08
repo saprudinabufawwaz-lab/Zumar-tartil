@@ -162,7 +162,7 @@
               <span class="card-badge-icon blue">🏆</span>
               <span class="card-points-pill"><strong id="headerTotalPoints">0</strong> poin</span>
             </div>
-            <div class="card-caption">Poin Game &amp; Ayat Hafal</div>
+            <div class="card-caption">Poin Game & Ayat Hafal</div>
             <div class="card-big-title"><span id="dashMemorizedBlocks">0</span> Hafal</div>
             <div class="streak-bars">
               <span class="s-bar"></span><span class="s-bar"></span><span class="s-bar"></span>
@@ -174,7 +174,7 @@
 
         <div class="info-card full-card">
           <div class="card-header-flex">
-            <h3>Progres Hafalan &amp; Poin Game</h3>
+            <h3>Progres Hafalan & Poin Game</h3>
             <span class="link-blue" data-jump-view="skor">Lihat Poin →</span>
           </div>
 
@@ -207,7 +207,7 @@
         </div>
 
         <div class="info-card full-card">
-          <div class="tip-title">Adab &amp; Keutamaan Murojaah</div>
+          <div class="tip-title">Adab & Keutamaan Murojaah</div>
           <p class="tip-desc">
             Awali setiap sesi murojaah dengan niat yang tulus dan membaca <strong>Basmalah</strong> agar hafalan semakin kokoh.
           </p>
@@ -230,7 +230,7 @@
         <div class="section-top-card">
           <div class="card-header-flex">
             <div>
-              <span class="mini-kicker">Zumar Tartil • Mushaf Per Ayat &amp; Tajwid Berwarna</span>
+              <span class="mini-kicker">Zumar Tartil • Mushaf Per Ayat & Tajwid Berwarna</span>
               <h2 class="section-heading">Baca Qur'an</h2>
             </div>
             <span class="pill-soft-blue" id="bacaCacheBadge">Per Ayat</span>
@@ -312,8 +312,8 @@
         <div id="tesSetupPanel" class="info-card full-card">
           <div class="card-header-flex">
             <div>
-              <span class="mini-kicker">Game Murojaah • Smart Tartil Voice &amp; Fuzzy Arabic</span>
-              <h2 class="section-heading">Game Sambung &amp; Rangkaian Ayat</h2>
+              <span class="mini-kicker">Game Murojaah • Smart Tartil Voice & Fuzzy Arabic</span>
+              <h2 class="section-heading">Game Sambung & Rangkaian Ayat</h2>
             </div>
             <span class="pill-soft-blue" id="tesEngineBadge">🎙️ Smart Arabic Voice</span>
           </div>
@@ -330,7 +330,7 @@
           <div class="warm-guide-box">
             <div class="warm-bismillah quran-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <p id="tesWarmGuideText" class="warm-guide-text">
-              Mikrofon <strong>otomatis terkunci saat audio qari berbunyi</strong> sehingga tidak bocor mengisi jawaban sendiri. Bacaan dicocokkan per kata secara fonetik Arab dan mendukung <strong>Waqaf &amp; Ibtida'</strong>.
+              Mikrofon <strong>otomatis terkunci saat audio qari berbunyi</strong> sehingga tidak bocor mengisi jawaban sendiri. Bacaan dicocokkan per kata secara fonetik Arab & rentang frasa, mendukung <strong>Waqaf & Ibtida'</strong>.
             </p>
           </div>
 
@@ -386,7 +386,7 @@
           </div>
 
           <button type="button" id="tesPlayBtn" class="btn-primary-wide">
-            🤲 Bismillah &amp; Mainkan (10 Soal)
+            🤲 Bismillah & Mainkan (10 Soal)
           </button>
         </div>
 
@@ -488,7 +488,7 @@
         <div class="section-top-card">
           <div class="card-header-flex">
             <div>
-              <span class="mini-kicker">Akun, Tema &amp; Qari Murottal</span>
+              <span class="mini-kicker">Akun, Tema & Qari Murottal</span>
               <h2 class="section-heading">Pengaturan</h2>
             </div>
             <span class="pill-soft-blue" id="accountPlanBadge">Zumar Tartil</span>
@@ -510,7 +510,7 @@
         </div>
 
         <div class="info-card full-card">
-          <div class="tip-title">🎨 Tampilan, Qari Murottal &amp; Audio</div>
+          <div class="tip-title">🎨 Tampilan, Qari Murottal & Audio</div>
           <div class="toggle-row">
             <span>Tema Aplikasi</span>
             <select id="settingThemeSelect" class="select-clean compact-select">
@@ -538,9 +538,9 @@
         </div>
 
         <div class="info-card full-card">
-          <div class="tip-title">👑 Premium &amp; Informasi Aplikasi</div>
+          <div class="tip-title">👑 Premium & Informasi Aplikasi</div>
           <p class="tip-desc">
-            <strong>Zumar Tartil</strong> — Mushaf per ayat ala Qur'an.com dengan pewarnaan hukum tajwid, mode murojaah interaktif, serta game suara Smart Arabic Voice dengan pengunci anti-bocor audio qari.
+            <strong>Zumar Tartil</strong> — Mushaf per ayat ala Qur'an.com dengan pewarnaan hukum tajwid (termasuk nun sukun & tanwin), mode murojaah interaktif, serta game suara Smart Arabic Voice dengan pengunci anti-bocor audio qari.
           </p>
           <div class="tes-btn-group">
             <button type="button" id="upgradePremiumBtn" class="btn-primary-xs">Aktifkan Premium</button>
@@ -968,7 +968,7 @@
 
       normalizeArabic(str) {
         return (str || "")
-          .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+          .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u08E3-\u08FF]/g, "")
           .replace(/[أإآٱ]/g, "ا")
           .replace(/ى/g, "ي")
           .replace(/ة/g, "ه")
@@ -981,12 +981,14 @@
 
       phoneticSkeleton(word) {
         return this.normalizeArabic(word)
+          .replace(/ال(?=\S{2,})/g, "")
           .replace(/[صض]/g, "س")
           .replace(/[ذظ]/g, "ز")
           .replace(/[ط]/g, "ت")
           .replace(/[ق]/g, "ك")
           .replace(/[ح]/g, "ه")
-          .replace(/[ع]/g, "ا");
+          .replace(/[ع]/g, "ا")
+          .replace(/(.)\1+/g, "$1");
       },
 
       levenshtein(a, b) {
@@ -1007,21 +1009,39 @@
         return dp[m][n];
       },
 
-      isWordPhoneticMatch(spokenWord, targetWord) {
+      wordSimilarity(spokenWord, targetWord) {
         const sNorm = this.normalizeArabic(spokenWord);
         const tNorm = this.normalizeArabic(targetWord);
-        if (!sNorm || !tNorm) return false;
-        if (sNorm === tNorm) return true;
+        if (!sNorm || !tNorm) return 0;
+        if (sNorm === tNorm) return 1;
 
         const sSkel = this.phoneticSkeleton(sNorm);
         const tSkel = this.phoneticSkeleton(tNorm);
-        if (sSkel === tSkel) return true;
+        if (!sSkel || !tSkel) return 0;
+        if (sSkel === tSkel) return 0.95;
 
         const maxLen = Math.max(sSkel.length, tSkel.length);
-        if (maxLen <= 2) return sSkel === tSkel;
         const dist = this.levenshtein(sSkel, tSkel);
-        const ratio = 1 - dist / maxLen;
-        return ratio >= 0.72;
+        return Math.max(0, 1 - dist / maxLen);
+      },
+
+      isWordPhoneticMatch(spokenWord, targetWord) {
+        const sSkel = this.phoneticSkeleton(spokenWord);
+        const tSkel = this.phoneticSkeleton(targetWord);
+        const maxLen = Math.max(sSkel.length, tSkel.length);
+        const score = this.wordSimilarity(spokenWord, targetWord);
+        if (maxLen <= 2) return score >= 0.8;
+        return score >= 0.66;
+      },
+
+      buildSpokenCandidatePool(spokenText) {
+        const tokens = this.normalizeArabic(spokenText).split(" ").filter(Boolean);
+        const pool = [...tokens];
+        for (let i = 0; i < tokens.length - 1; i++) {
+          pool.push(`${tokens[i]}${tokens[i + 1]}`);
+          pool.push(`${tokens[i]} ${tokens[i + 1]}`);
+        }
+        return pool;
       },
 
       mergeWaqafIbtidaSegments(segments) {
@@ -1069,7 +1089,7 @@
         this.recognition.lang = "ar-SA";
         this.recognition.continuous = true;
         this.recognition.interimResults = true;
-        this.recognition.maxAlternatives = 4;
+        this.recognition.maxAlternatives = 5;
 
         this.recognition.onresult = (event) => {
           if (this.isGateMuted()) return;
@@ -1101,7 +1121,7 @@
                 this.recognition.start();
                 this.isListening = true;
               } catch (_) {}
-            }, 160);
+            }, 140);
           } else {
             this.callbacks.onEnd?.();
           }
@@ -1132,41 +1152,54 @@
       },
 
       similarityScore(spoken, target) {
-        const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
+        const candidates = this.buildSpokenCandidatePool(spoken);
         const tWords = this.normalizeArabic(target).split(" ").filter(Boolean);
         if (!tWords.length) return 0;
-        let hit = 0;
+
+        let totalSim = 0;
         tWords.forEach((tw) => {
-          if (sWords.some((sw) => this.isWordPhoneticMatch(sw, tw))) hit += 1;
+          let best = 0;
+          candidates.forEach((cw) => {
+            const sc = this.wordSimilarity(cw, tw);
+            if (sc > best) best = sc;
+          });
+          totalSim += best >= 0.66 ? Math.max(0.85, best) : best * 0.6;
         });
-        return hit / tWords.length;
+        return totalSim / tWords.length;
       },
 
       evaluateWords(spoken, target) {
-        const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
+        const candidates = this.buildSpokenCandidatePool(spoken);
         const rawTargetWords = (target || "").split(/\s+/).filter(Boolean);
-        const usedIndices = new Set();
+        const usedCandidates = new Set();
 
         return rawTargetWords.map((w) => {
           const normW = this.normalizeArabic(w);
           if (!normW) return { word: w, isWrong: false };
 
-          let matchedIdx = -1;
-          for (let i = 0; i < sWords.length; i++) {
-            if (!usedIndices.has(i) && this.isWordPhoneticMatch(sWords[i], normW)) {
-              matchedIdx = i;
-              break;
+          let bestIdx = -1;
+          let bestScore = 0;
+          for (let i = 0; i < candidates.length; i++) {
+            if (usedCandidates.has(i)) continue;
+            const sc = this.wordSimilarity(candidates[i], normW);
+            if (this.isWordPhoneticMatch(candidates[i], normW) && sc > bestScore) {
+              bestScore = sc;
+              bestIdx = i;
             }
           }
 
-          if (matchedIdx !== -1) {
-            usedIndices.add(matchedIdx);
+          if (bestIdx !== -1) {
+            usedCandidates.add(bestIdx);
             return { word: w, isWrong: false };
           }
           return { word: w, isWrong: true };
         });
       }
     };
+
+    const TANWIN_CHAR = "[\\u064B-\\u064D\\u08F0-\\u08F2]";
+    const ARABIC_DIACRITIC = "[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u08E3-\\u08FF]";
+    const OPT_MARKS = `${ARABIC_DIACRITIC}*`;
 
     const TAJWID_RULE_DEFINITIONS = [
       {
@@ -1176,13 +1209,13 @@
         label: "Merah",
         rule: "Idgham Bilaghunnah / Mutamasilain / Mutajanisain / Mutaqaribain",
         patterns: [
-          /(?:ن[ْ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[لر][ّ]?[\u064B-\u065F\u0670]*/gu,
-          /د\s*تَّ[\u064B-\u065F\u0670]*/gu,
-          /ذ\s*ذَّ[\u064B-\u065F\u0670]*/gu,
-          /ل\s*رَّ[\u064B-\u065F\u0670]*/gu,
-          /ت\s*دَّ[\u064B-\u065F\u0670]*/gu,
-          /ث\s*ذَّ[\u064B-\u065F\u0670]*/gu,
-          /ب\s*مَّ[\u064B-\u065F\u0670]*/gu
+          new RegExp(`(?:نْ|${TANWIN_CHAR})${OPT_MARKS}\\s*[لر]${OPT_MARKS}`, "gu"),
+          new RegExp(`د${OPT_MARKS}\\s*تَّ${OPT_MARKS}`, "gu"),
+          new RegExp(`ذ${OPT_MARKS}\\s*ذَّ${OPT_MARKS}`, "gu"),
+          new RegExp(`ل${OPT_MARKS}\\s*رَّ${OPT_MARKS}`, "gu"),
+          new RegExp(`ت${OPT_MARKS}\\s*دَّ${OPT_MARKS}`, "gu"),
+          new RegExp(`ث${OPT_MARKS}\\s*ذَّ${OPT_MARKS}`, "gu"),
+          new RegExp(`ب${OPT_MARKS}\\s*مَّ${OPT_MARKS}`, "gu")
         ]
       },
       {
@@ -1192,10 +1225,10 @@
         label: "Pink",
         rule: "Ghunnah / Idgham Bighunnah / Idgham Mimi / Mad Lazim / Mad Farq",
         patterns: [
-          /[نم]ّ[\u064B-\u065F\u0670]*/gu,
-          /(?:ن[ْ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[ينمو][ّ]?[\u064B-\u065F\u0670]*/gu,
-          /م[ْ]?\s+م[ّ]?[\u064B-\u065F\u0670]*/gu,
-          /[\u0621-\u064A][\u064E-\u0650]?[اويىٰ]ٓ[\u064B-\u065F\u0670]*[\u0621-\u064A]ّ[\u064B-\u065F\u0670]*/gu
+          new RegExp(`[نم]ّ${OPT_MARKS}`, "gu"),
+          new RegExp(`(?:نْ|${TANWIN_CHAR})${OPT_MARKS}\\s*[ينمو]${OPT_MARKS}`, "gu"),
+          new RegExp(`مْ${OPT_MARKS}\\s+م${OPT_MARKS}`, "gu"),
+          new RegExp(`[\\u0621-\\u064A][\\u064E-\\u0650]?[اويىٰ]ٓ${OPT_MARKS}[\\u0621-\\u064A]ّ${OPT_MARKS}`, "gu")
         ]
       },
       {
@@ -1203,11 +1236,11 @@
         cls: "tajwid-hijau",
         colorVar: "var(--tajwid-hijau)",
         label: "Hijau",
-        rule: "Ikhfa Haqiqi / Ikhfa Syafawi / Mad Jaiz Munfashil / Mad Silah Thawilah",
+        rule: "Ikhfa Haqiqi (Nun Sukun & Tanwin) / Ikhfa Syafawi / Mad Jaiz Munfashil",
         patterns: [
-          /(?:ن[ْ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲ]?\s*[تثجدذزسشصضطظفقك][\u064B-\u065F\u0670]*/gu,
-          /م[ْ]?\s+ب[\u064B-\u065F\u0670]*/gu,
-          /[\u0621-\u064A][\u064E-\u0650]?[اويىٰۦۥ]ٓ\s+[أإآٱء][\u064B-\u065F\u0670]*/gu
+          new RegExp(`(?:نْ|${TANWIN_CHAR})${OPT_MARKS}\\s*[تثجدذزسشصضطظفقك]${OPT_MARKS}`, "gu"),
+          new RegExp(`مْ${OPT_MARKS}\\s+ب${OPT_MARKS}`, "gu"),
+          new RegExp(`[\\u0621-\\u064A][\\u064E-\\u0650]?[اويىٰۦۥ]ٓ${OPT_MARKS}\\s+[أإآٱء]${OPT_MARKS}`, "gu")
         ]
       },
       {
@@ -1215,10 +1248,10 @@
         cls: "tajwid-biru",
         colorVar: "var(--tajwid-biru)",
         label: "Biru",
-        rule: "Iqlab / Mad Wajib Muttashil",
+        rule: "Iqlab (Nun Sukun & Tanwin + Ba) / Mad Wajib Muttashil",
         patterns: [
-          /(?:ن[ْۭۢ]?|(?=[ًࣰٌࣱٍࣲ]))[ًࣰٌࣱٍࣲۭۢ]?\s*ب[\u064B-\u065F\u0670]*/gu,
-          /[\u0621-\u064A][\u064E-\u0650]?[اويىٰ]ٓ[ءأإؤئ][\u064B-\u065F\u0670]*/gu
+          new RegExp(`(?:ن[ْۭۢ]?|${TANWIN_CHAR}[ۭۢ]?)${OPT_MARKS}\\s*ب${OPT_MARKS}`, "gu"),
+          new RegExp(`[\\u0621-\\u064A][\\u064E-\\u0650]?[اويىٰ]ٓ[ءأإؤئ]${OPT_MARKS}`, "gu")
         ]
       },
       {
@@ -2059,7 +2092,7 @@
         if (q.answered) return;
         const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, q.targetNextVerse.arabic);
         const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-        const isCorrect = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.8;
+        const isCorrect = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.72;
 
         q.wordsEval = wordsEval;
         q.isCorrect = isCorrect;
@@ -2075,7 +2108,7 @@
 
       const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, cont.arabic);
       const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-      const isClean = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.8;
+      const isClean = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.72;
 
       cont.wordsEval = wordsEval;
       cont.status = "done";
@@ -2128,11 +2161,11 @@
       const hintEl = document.getElementById("tesMicHintText");
       const pct = Math.round(matchRatio * 100);
 
-      if (matchRatio >= 0.8) {
+      if (matchRatio >= 0.78) {
         if (hintEl) hintEl.textContent = `✓ Ayat terbaca (${pct}%) — mengunci jawaban...`;
         autoAdvanceLockTimer = setTimeout(() => {
           commitEvaluatedSpokenInput(combinedLive);
-        }, 650);
+        }, 700);
       } else {
         if (hintEl) {
           hintEl.textContent = `Kecocokan ${pct}% • Lanjutkan ayat atau tekan "✓ Selesai Baca Ayat Ini"`;
