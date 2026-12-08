@@ -8,8 +8,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg-app:#f4f7fb; --bg-card:#ffffff; --bg-soft:#eef3fa; --text-main:#0f172a; --text-muted:#64748b; --border-light:#e2e8f0; --brand-blue:#154ea8; --brand-blue-soft:rgba(21,78,168,0.1); --brand-green:#15803d; --brand-green-soft:rgba(21,128,61,0.12); --tajwid-hitam:#0f172a; --tajwid-merah:#dc2626; --tajwid-pink:#db2777; --tajwid-hijau:#15803d; --tajwid-biru:#1d4ed8; --tajwid-ungu:#7e22ce; }
-    [data-theme="dark"] { --bg-app:#0b1120; --bg-card:#111827; --bg-soft:#1e293b; --text-main:#f8fafc; --text-muted:#94a3b8; --border-light:#273549; --brand-blue:#60a5fa; --brand-blue-soft:rgba(96,165,250,0.16); --brand-green:#4ade80; --brand-green-soft:rgba(74,222,128,0.14); --tajwid-hitam:#f8fafc; --tajwid-merah:#f87171; --tajwid-pink:#f472b6; --tajwid-hijau:#4ade80; --tajwid-biru:#60a5fa; --tajwid-ungu:#c084fc; }
+    :root {
+      --bg-app:#f4f7fb; --bg-card:#ffffff; --bg-soft:#eef3fa; --text-main:#0f172a; --text-muted:#64748b;
+      --border-light:#e2e8f0; --brand-blue:#154ea8; --brand-blue-soft:rgba(21,78,168,0.1);
+      --brand-green:#15803d; --brand-green-soft:rgba(21,128,61,0.12);
+      --tajwid-hitam:#0f172a; --tajwid-hijau:#15803d; --tajwid-merah-gelap:#991b1b;
+      --tajwid-pink:#db2777; --tajwid-oranye:#ea580c; --tajwid-kuning:#ca8a04;
+      --tajwid-biru-muda:#0284c7; --tajwid-biru-tua:#1e3a8a; --tajwid-abu:#64748b;
+    }
+    [data-theme="dark"] {
+      --bg-app:#0b1120; --bg-card:#111827; --bg-soft:#1e293b; --text-main:#f8fafc; --text-muted:#94a3b8;
+      --border-light:#273549; --brand-blue:#60a5fa; --brand-blue-soft:rgba(96,165,250,0.16);
+      --brand-green:#4ade80; --brand-green-soft:rgba(74,222,128,0.14);
+      --tajwid-hitam:#f8fafc; --tajwid-hijau:#4ade80; --tajwid-merah-gelap:#f87171;
+      --tajwid-pink:#f472b6; --tajwid-oranye:#fb923c; --tajwid-kuning:#facc15;
+      --tajwid-biru-muda:#38bdf8; --tajwid-biru-tua:#93c5fd; --tajwid-abu:#94a3b8;
+    }
     * { box-sizing:border-box; } body { margin:0; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; background:var(--bg-app); color:var(--text-main); padding-bottom:84px; }
     .hidden { display:none !important; } .app-responsive-wrapper { max-width:580px; margin:0 auto; min-height:100vh; }
     @media (min-width:640px) { .app-responsive-wrapper { max-width:820px; } } @media (min-width:1024px) { .app-responsive-wrapper { max-width:1080px; } }
@@ -25,7 +39,7 @@
     .db-dot { width:8px; height:8px; border-radius:50%; background:#16a34a; } .quick-circle-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
     .quick-circle-item { border:1px solid var(--border-light); background:var(--bg-card); color:var(--text-main); border-radius:14px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:6px; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer; }
     .circle-icon { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:1.15rem; background:var(--bg-soft); }
-    .two-col-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; } .clickable-card { cursor:pointer; } .card-top-row, .card-header-flex { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .two-col-cards { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; } .clickable-card { cursor:pointer; } .card-top-row, .card-header-flex { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
     .card-caption { font-size:0.74rem; color:var(--text-muted); margin-top:8px; } .card-big-title { font-size:1.05rem; font-weight:800; margin-top:2px; } .card-foot-green { font-size:0.74rem; color:var(--brand-green); font-weight:700; margin-top:4px; }
     .card-points-pill, .pill-soft-blue { background:var(--brand-blue-soft); color:var(--brand-blue); padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
     .pill-soft-green { background:var(--brand-green-soft); color:var(--brand-green); padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:700; }
@@ -34,17 +48,22 @@
     .stat-col small { display:block; font-size:0.68rem; color:var(--text-muted); } .stat-col strong { font-size:0.92rem; }
     .inline-reminder-note { background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); border-radius:12px; padding:8px 12px; font-size:0.76rem; font-weight:600; margin-bottom:10px; }
     .btn-primary-wide { width:100%; border:none; background:var(--brand-blue); color:#fff; padding:11px 14px; border-radius:12px; font-family:inherit; font-size:0.82rem; font-weight:800; cursor:pointer; }
-    .quran-text { font-family:'Amiri',serif; line-height:2; } .basmalah-proportional, .qurancom-basmalah, .warm-bismillah { text-align:center; font-size:1.45rem; margin:8px 0; }
+    .quran-text { font-family:'Amiri',serif; line-height:2; } .basmalah-proportional, .qurancom-basmalah, .warm-bismillah { text-align:center; font-size:1.45rem; margin:6px 0 2px; }
     .tip-title { font-size:0.92rem; font-weight:800; margin-bottom:4px; } .tip-desc { margin:4px 0 10px; font-size:0.8rem; color:var(--text-muted); line-height:1.5; } .tip-caption-center { font-size:0.75rem; color:var(--text-muted); text-align:center; margin-top:6px; }
     .link-blue { font-size:0.76rem; color:var(--brand-blue); font-weight:700; cursor:pointer; } .mini-kicker { font-size:0.68rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; } .section-heading { margin:2px 0 0; font-size:1.1rem; font-weight:800; }
     .filter-row-3, .filter-row-2 { display:grid; gap:8px; margin-top:10px; } .filter-row-3 { grid-template-columns:repeat(3,1fr); } .filter-row-2 { grid-template-columns:repeat(2,1fr); }
     @media (max-width:560px) { .filter-row-3 { grid-template-columns:1fr; } .filter-row-2 { grid-template-columns:1fr; } }
     label { display:block; font-size:0.72rem; font-weight:700; color:var(--text-muted); margin-bottom:4px; }
     .select-clean { width:100%; border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); border-radius:10px; padding:8px 10px; font-family:inherit; font-size:0.78rem; font-weight:600; }
-    .compact-select { width:auto; min-width:150px; } .page-stepper-row { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; flex-wrap:wrap; }
+    .compact-select { width:auto; min-width:150px; } .page-status-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .display-mode-toggle { display:inline-flex; background:var(--bg-soft); border:1px solid var(--border-light); border-radius:999px; padding:2px; gap:2px; }
+    .display-mode-btn { border:none; background:transparent; color:var(--text-muted); border-radius:999px; padding:4px 10px; font-family:inherit; font-size:0.72rem; font-weight:700; cursor:pointer; }
+    .display-mode-btn.active { background:var(--brand-blue); color:#fff; }
     .stepper-label { font-size:0.75rem; font-weight:700; color:var(--text-muted); } .qurancom-feed-wrap { display:flex; flex-direction:column; gap:10px; }
-    .qurancom-surah-header { background:var(--bg-card); border:1px solid var(--border-light); border-radius:16px; padding:14px; text-align:center; }
-    .qurancom-surah-arabic { font-size:1.5rem; font-weight:700; } .qurancom-surah-sub { font-size:0.78rem; color:var(--text-muted); font-weight:700; }
+    .qurancom-surah-header { background:linear-gradient(180deg, var(--bg-card) 0%, var(--bg-soft) 100%); border:1px solid var(--border-light); border-radius:18px; padding:16px 14px; text-align:center; position:relative; }
+    .qurancom-surah-ornament { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:4px 18px; border-radius:999px; background:var(--bg-card); border:1px solid var(--border-light); margin-bottom:4px; }
+    .qurancom-surah-arabic { font-size:1.75rem; font-weight:700; line-height:1.6; color:var(--text-main); }
+    .qurancom-surah-sub { font-size:0.78rem; color:var(--text-muted); font-weight:700; margin-top:2px; }
     .qurancom-ayah-card { background:var(--bg-card); border:1px solid var(--border-light); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:8px; }
     .murojaah-selectable { cursor:pointer; } .memorized-ayah-card { border-color:var(--brand-green); background:rgba(21,128,61,0.05); }
     .qurancom-ayah-topbar, .qurancom-ayah-tools { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
@@ -55,7 +74,15 @@
     .qcom-icon-btn.playing-btn { background:#dc2626; color:#fff; border-color:#dc2626; } .qurancom-arabic-line { font-size:1.55rem; text-align:right; }
     .ayah-end-ornament { color:var(--brand-blue); font-size:1.25rem; margin-right:4px; } .qurancom-translation-line { font-size:0.82rem; color:var(--text-muted); line-height:1.5; }
     .qurancom-tajwid-panel { background:var(--bg-soft); border-radius:12px; padding:10px; font-size:0.76rem; }
-    .tajwid-hitam { color:var(--tajwid-hitam); } .tajwid-merah { color:var(--tajwid-merah); } .tajwid-pink { color:var(--tajwid-pink); } .tajwid-hijau { color:var(--tajwid-hijau); } .tajwid-biru { color:var(--tajwid-biru); } .tajwid-ungu { color:var(--tajwid-ungu); }
+    .tajwid-hitam { color:var(--tajwid-hitam); }
+    .tajwid-hijau { color:var(--tajwid-hijau); }
+    .tajwid-merah-gelap { color:var(--tajwid-merah-gelap); }
+    .tajwid-pink { color:var(--tajwid-pink); }
+    .tajwid-oranye { color:var(--tajwid-oranye); }
+    .tajwid-kuning { color:var(--tajwid-kuning); }
+    .tajwid-biru-muda { color:var(--tajwid-biru-muda); }
+    .tajwid-biru-tua { color:var(--tajwid-biru-tua); }
+    .tajwid-abu { color:var(--tajwid-abu); }
     .murojaah-history-list { margin:6px 0 0; padding-left:18px; font-size:0.78rem; color:var(--text-muted); display:flex; flex-direction:column; gap:4px; }
     .mode-switcher-tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px; }
     .mode-tab-btn { border:1px solid var(--border-light); background:var(--bg-soft); color:var(--text-main); border-radius:12px; padding:9px; font-family:inherit; font-size:0.78rem; font-weight:700; cursor:pointer; }
@@ -87,7 +114,7 @@
     .result-modal-card { width:100%; max-width:380px; background:var(--bg-card); border:1px solid var(--border-light); border-radius:20px; padding:18px; text-align:center; }
     .result-score-big { font-size:2.2rem; font-weight:800; color:var(--brand-blue); margin:6px 0; } .result-sub-stat { font-size:0.8rem; color:var(--text-muted); margin-bottom:12px; }
     .result-stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; } .r-stat-box { background:var(--bg-soft); border-radius:12px; padding:8px; } .r-stat-box small { display:block; font-size:0.68rem; color:var(--text-muted); } .result-modal-actions { display:flex; flex-direction:column; gap:8px; }
-    .flying-point-bubble { position:fixed; z-index:80; background:#16a34a; color:#fff; font-weight:800; font-size:0.85rem; padding:4px 10px; border-radius:999px; pointer-events:none; transition:transform 0.75s ease, opacity 0.75s ease; }
+    .flying-point-bubble { position:fixed; z-80; background:#16a34a; color:#fff; font-weight:800; font-size:0.85rem; padding:4px 10px; border-radius:999px; pointer-events:none; transition:transform 0.75s ease, opacity 0.75s ease; }
     .bottom-nav-bar { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:580px; z-index:40; background:var(--bg-card); border-top:1px solid var(--border-light); padding:7px 6px 9px; display:grid; grid-template-columns:repeat(6,1fr); gap:2px; box-shadow:0 -4px 16px rgba(0,0,0,0.05); }
     @media (min-width:640px) { .bottom-nav-bar { max-width:820px; } } @media (min-width:1024px) { .bottom-nav-bar { max-width:1080px; } }
     .bottom-nav-item { border:none; background:transparent; color:var(--text-muted); display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px 2px; font-family:inherit; cursor:pointer; }
@@ -230,10 +257,13 @@
         <div class="section-top-card">
           <div class="card-header-flex">
             <div>
-              <span class="mini-kicker">Zumar Tartil • Mushaf Per Ayat & Tajwid Berwarna</span>
+              <span class="mini-kicker">Zumar Tartil • Mushaf Per Ayat</span>
               <h2 class="section-heading">Baca Qur'an</h2>
             </div>
-            <span class="pill-soft-blue" id="bacaCacheBadge">Per Ayat</span>
+            <div class="display-mode-toggle" role="group" aria-label="Mode Tampilan Mushaf">
+              <button type="button" id="bacaModeDefaultBtn" class="display-mode-btn" data-mushaf-mode="default">Mushaf Default</button>
+              <button type="button" id="bacaModeTajwidBtn" class="display-mode-btn active" data-mushaf-mode="tajwid">Tajwid</button>
+            </div>
           </div>
 
           <div class="filter-row-3">
@@ -251,10 +281,9 @@
             </div>
           </div>
 
-          <div class="page-stepper-row">
-            <button type="button" id="bacaNextPageBtn" class="btn-outline-sm">◀ Hal. Berikutnya (Kiri)</button>
+          <div class="page-status-bar">
             <span id="bacaStatusInfo" class="stepper-label">Hal. 6</span>
-            <button type="button" id="bacaPrevPageBtn" class="btn-outline-sm">Hal. Sebelumnya (Kanan) ▶</button>
+            <span class="pill-soft-blue" id="bacaCacheBadge">Tajwid</span>
           </div>
         </div>
 
@@ -269,7 +298,13 @@
               <span class="mini-kicker">Murojaah • Klik Kotak Ayat untuk Tandai Hafal</span>
               <h2 class="section-heading">Murojaah Hafalan</h2>
             </div>
-            <span class="pill-soft-green" id="hafalProgressBadge">0 Hafal</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div class="display-mode-toggle" role="group" aria-label="Mode Tampilan Murojaah">
+                <button type="button" id="hafalModeDefaultBtn" class="display-mode-btn" data-mushaf-mode="default">Mushaf Default</button>
+                <button type="button" id="hafalModeTajwidBtn" class="display-mode-btn active" data-mushaf-mode="tajwid">Tajwid</button>
+              </div>
+              <span class="pill-soft-green" id="hafalProgressBadge">0 Hafal</span>
+            </div>
           </div>
 
           <div class="filter-row-3">
@@ -287,10 +322,8 @@
             </div>
           </div>
 
-          <div class="page-stepper-row">
-            <button type="button" id="hafalNextPageBtn" class="btn-outline-sm">◀ Hal. Berikutnya (Kiri)</button>
+          <div class="page-status-bar">
             <span id="hafalStatusInfo" class="stepper-label">Klik kotak ayat untuk menandai hafal</span>
-            <button type="button" id="hafalPrevPageBtn" class="btn-outline-sm">Hal. Sebelumnya (Kanan) ▶</button>
           </div>
         </div>
 
@@ -330,7 +363,7 @@
           <div class="warm-guide-box">
             <div class="warm-bismillah quran-text" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <p id="tesWarmGuideText" class="warm-guide-text">
-              Mikrofon <strong>otomatis terkunci saat audio qari berbunyi</strong> sehingga tidak bocor mengisi jawaban sendiri. Bacaan dicocokkan per kata secara fonetik Arab & rentang frasa, mendukung <strong>Waqaf & Ibtida'</strong>.
+              Mikrofon <strong>otomatis terkunci saat audio qari berbunyi</strong> dan otomatis mengisolasi bacaan per ayat agar tidak melompat ke ayat berikutnya. Jika ayat yang dibaca keliru, sistem otomatis menandai merah setelah jeda bacaan.
             </p>
           </div>
 
@@ -512,6 +545,13 @@
         <div class="info-card full-card">
           <div class="tip-title">🎨 Tampilan, Qari Murottal & Audio</div>
           <div class="toggle-row">
+            <span>Tampilan Mushaf Default</span>
+            <select id="settingMushafModeSelect" class="select-clean compact-select">
+              <option value="tajwid">🎨 Tajwid Berwarna</option>
+              <option value="default">📖 Mushaf Default (Polos)</option>
+            </select>
+          </div>
+          <div class="toggle-row">
             <span>Tema Aplikasi</span>
             <select id="settingThemeSelect" class="select-clean compact-select">
               <option value="light">☀️ Terang</option>
@@ -540,7 +580,7 @@
         <div class="info-card full-card">
           <div class="tip-title">👑 Premium & Informasi Aplikasi</div>
           <p class="tip-desc">
-            <strong>Zumar Tartil</strong> — Mushaf per ayat ala Qur'an.com dengan pewarnaan hukum tajwid (termasuk nun sukun & tanwin), mode murojaah interaktif, serta game suara Smart Arabic Voice dengan pengunci anti-bocor audio qari.
+            <strong>Zumar Tartil</strong> — Mushaf per ayat ala Qur'an.com dengan opsi Mushaf Default atau Tajwid berwarna lengkap (Ghunnah, Iqlab, Ikhfa, Idgham, Madd 2/4-5/6/fleksibel, Qalqalah, Tafkhim, serta huruf/harakat yang dihilangkan), mode murojaah interaktif, dan game suara Smart Arabic Voice.
           </p>
           <div class="tes-btn-group">
             <button type="button" id="upgradePremiumBtn" class="btn-primary-xs">Aktifkan Premium</button>
@@ -584,7 +624,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "zumar_tartil_state_v4";
+    const STORAGE_KEY = "zumar_tartil_state_v5";
     const BASMALAH_TEXT = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
 
     const SURAH_INDEX_114 = [
@@ -952,6 +992,7 @@
       isListening: false,
       keepAlive: false,
       gateMutedUntilMs: 0,
+      sessionEpoch: 0,
       callbacks: {},
 
       setAcousticGateMute(isAudioPlaying, cooldownMs = 650) {
@@ -964,6 +1005,25 @@
 
       isGateMuted() {
         return Date.now() < this.gateMutedUntilMs;
+      },
+
+      flushAndRestartForNextVerse(delayMs = 320) {
+        this.sessionEpoch += 1;
+        this.gateMutedUntilMs = Date.now() + delayMs;
+        if (this.recognition) {
+          try { this.recognition.abort(); } catch (_) {}
+          this.isListening = false;
+        }
+        if (this.keepAlive) {
+          const expectedEpoch = this.sessionEpoch;
+          setTimeout(() => {
+            if (!this.keepAlive || this.sessionEpoch !== expectedEpoch) return;
+            try {
+              this.recognition.start();
+              this.isListening = true;
+            } catch (_) {}
+          }, delayMs);
+        }
       },
 
       normalizeArabic(str) {
@@ -981,14 +1041,12 @@
 
       phoneticSkeleton(word) {
         return this.normalizeArabic(word)
-          .replace(/ال(?=\S{2,})/g, "")
           .replace(/[صض]/g, "س")
           .replace(/[ذظ]/g, "ز")
           .replace(/[ط]/g, "ت")
           .replace(/[ق]/g, "ك")
           .replace(/[ح]/g, "ه")
-          .replace(/[ع]/g, "ا")
-          .replace(/(.)\1+/g, "$1");
+          .replace(/[ع]/g, "ا");
       },
 
       levenshtein(a, b) {
@@ -1018,7 +1076,7 @@
         const sSkel = this.phoneticSkeleton(sNorm);
         const tSkel = this.phoneticSkeleton(tNorm);
         if (!sSkel || !tSkel) return 0;
-        if (sSkel === tSkel) return 0.95;
+        if (sSkel === tSkel) return 0.94;
 
         const maxLen = Math.max(sSkel.length, tSkel.length);
         const dist = this.levenshtein(sSkel, tSkel);
@@ -1030,18 +1088,9 @@
         const tSkel = this.phoneticSkeleton(targetWord);
         const maxLen = Math.max(sSkel.length, tSkel.length);
         const score = this.wordSimilarity(spokenWord, targetWord);
-        if (maxLen <= 2) return score >= 0.8;
-        return score >= 0.66;
-      },
-
-      buildSpokenCandidatePool(spokenText) {
-        const tokens = this.normalizeArabic(spokenText).split(" ").filter(Boolean);
-        const pool = [...tokens];
-        for (let i = 0; i < tokens.length - 1; i++) {
-          pool.push(`${tokens[i]}${tokens[i + 1]}`);
-          pool.push(`${tokens[i]} ${tokens[i + 1]}`);
-        }
-        return pool;
+        if (maxLen <= 2) return score >= 0.9;
+        if (maxLen <= 4) return score >= 0.78;
+        return score >= 0.74;
       },
 
       mergeWaqafIbtidaSegments(segments) {
@@ -1093,15 +1142,17 @@
 
         this.recognition.onresult = (event) => {
           if (this.isGateMuted()) return;
+          const activeEpoch = this.sessionEpoch;
 
           for (let i = event.resultIndex; i < event.results.length; i++) {
+            if (this.sessionEpoch !== activeEpoch) return;
             const res = event.results[i];
             if (!res) continue;
             if (!res.isFinal) {
-              this.callbacks.onInterim?.(res[0]?.transcript || "");
+              this.callbacks.onInterim?.(res[0]?.transcript || "", activeEpoch);
             } else {
               const alts = Array.from(res).map((r) => r.transcript);
-              this.callbacks.onResult?.(alts);
+              this.callbacks.onResult?.(alts, activeEpoch);
             }
           }
         };
@@ -1114,15 +1165,16 @@
 
         this.recognition.onend = () => {
           this.isListening = false;
-          if (this.keepAlive) {
+          if (this.keepAlive && !this.isGateMuted()) {
+            const expectedEpoch = this.sessionEpoch;
             setTimeout(() => {
-              if (!this.keepAlive) return;
+              if (!this.keepAlive || this.sessionEpoch !== expectedEpoch || this.isGateMuted()) return;
               try {
                 this.recognition.start();
                 this.isListening = true;
               } catch (_) {}
             }, 140);
-          } else {
+          } else if (!this.keepAlive) {
             this.callbacks.onEnd?.();
           }
         };
@@ -1145,33 +1197,48 @@
 
       stop() {
         this.keepAlive = false;
-        if (this.recognition && this.isListening) {
-          try { this.recognition.stop(); } catch (_) {}
+        this.sessionEpoch += 1;
+        if (this.recognition) {
+          try { this.recognition.abort(); } catch (_) {}
         }
         this.isListening = false;
       },
 
       similarityScore(spoken, target) {
-        const candidates = this.buildSpokenCandidatePool(spoken);
+        const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
         const tWords = this.normalizeArabic(target).split(" ").filter(Boolean);
-        if (!tWords.length) return 0;
+        if (!tWords.length || !sWords.length) return 0;
 
-        let totalSim = 0;
+        const used = new Set();
+        let matchedPoints = 0;
+
         tWords.forEach((tw) => {
-          let best = 0;
-          candidates.forEach((cw) => {
-            const sc = this.wordSimilarity(cw, tw);
-            if (sc > best) best = sc;
+          let bestIdx = -1;
+          let bestScore = 0;
+          sWords.forEach((sw, idx) => {
+            if (used.has(idx)) return;
+            const sc = this.wordSimilarity(sw, tw);
+            if (this.isWordPhoneticMatch(sw, tw) && sc > bestScore) {
+              bestScore = sc;
+              bestIdx = idx;
+            }
           });
-          totalSim += best >= 0.66 ? Math.max(0.85, best) : best * 0.6;
+          if (bestIdx !== -1) {
+            used.add(bestIdx);
+            matchedPoints += bestScore;
+          }
         });
-        return totalSim / tWords.length;
+
+        const recall = matchedPoints / tWords.length;
+        const extraWrongWords = Math.max(0, sWords.length - used.size);
+        const precisionPenalty = extraWrongWords > 0 ? Math.min(0.35, (extraWrongWords / Math.max(tWords.length, sWords.length)) * 0.5) : 0;
+        return Math.max(0, recall - precisionPenalty);
       },
 
       evaluateWords(spoken, target) {
-        const candidates = this.buildSpokenCandidatePool(spoken);
+        const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
         const rawTargetWords = (target || "").split(/\s+/).filter(Boolean);
-        const usedCandidates = new Set();
+        const usedIndices = new Set();
 
         return rawTargetWords.map((w) => {
           const normW = this.normalizeArabic(w);
@@ -1179,17 +1246,17 @@
 
           let bestIdx = -1;
           let bestScore = 0;
-          for (let i = 0; i < candidates.length; i++) {
-            if (usedCandidates.has(i)) continue;
-            const sc = this.wordSimilarity(candidates[i], normW);
-            if (this.isWordPhoneticMatch(candidates[i], normW) && sc > bestScore) {
+          for (let i = 0; i < sWords.length; i++) {
+            if (usedIndices.has(i)) continue;
+            const sc = this.wordSimilarity(sWords[i], normW);
+            if (this.isWordPhoneticMatch(sWords[i], normW) && sc > bestScore) {
               bestScore = sc;
               bestIdx = i;
             }
           }
 
           if (bestIdx !== -1) {
-            usedCandidates.add(bestIdx);
+            usedIndices.add(bestIdx);
             return { word: w, isWrong: false };
           }
           return { word: w, isWrong: true };
@@ -1197,71 +1264,101 @@
       }
     };
 
+    const ARABIC_LETTER = "[\\u0621-\\u064A]";
     const TANWIN_CHAR = "[\\u064B-\\u064D\\u08F0-\\u08F2]";
-    const ARABIC_DIACRITIC = "[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u08E3-\\u08FF]";
-    const OPT_MARKS = `${ARABIC_DIACRITIC}*`;
+    const HARAKAT_NO_TANWIN = "[\\u0610-\\u061A\\u064E-\\u065F\\u0670\\u06D6-\\u06ED\\u08E3-\\u08EF\\u08F3-\\u08FF]";
+    const ALL_MARKS = "[\\u0610-\\u061A\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u08E3-\\u08EF\\u08F3-\\u08FF]";
+    const OPT_MARKS = `${ALL_MARKS}*`;
+    const NUN_SUKUN_OR_TANWIN = `(?:نْ|${ARABIC_LETTER}${HARAKAT_NO_TANWIN}*${TANWIN_CHAR}[اىٰ]?)${OPT_MARKS}`;
 
+    // Urutan prioritas disesuaikan dengan panduan warna tajwid pada tangkapan layar
     const TAJWID_RULE_DEFINITIONS = [
       {
-        key: "merah",
-        cls: "tajwid-merah",
-        colorVar: "var(--tajwid-merah)",
-        label: "Merah",
-        rule: "Idgham Bilaghunnah / Mutamasilain / Mutajanisain / Mutaqaribain",
+        key: "abu",
+        cls: "tajwid-abu",
+        colorVar: "var(--tajwid-abu)",
+        label: "Abu-abu (Hilang / Tanpa Pelafalan)",
+        rule: "Huruf/harakat yang dihilangkan atau dileburkan tanpa dilafalkan (mis. lam/nun lebur)",
         patterns: [
-          new RegExp(`(?:نْ|${TANWIN_CHAR})${OPT_MARKS}\\s*[لر]${OPT_MARKS}`, "gu"),
-          new RegExp(`د${OPT_MARKS}\\s*تَّ${OPT_MARKS}`, "gu"),
-          new RegExp(`ذ${OPT_MARKS}\\s*ذَّ${OPT_MARKS}`, "gu"),
-          new RegExp(`ل${OPT_MARKS}\\s*رَّ${OPT_MARKS}`, "gu"),
-          new RegExp(`ت${OPT_MARKS}\\s*دَّ${OPT_MARKS}`, "gu"),
-          new RegExp(`ث${OPT_MARKS}\\s*ذَّ${OPT_MARKS}`, "gu"),
-          new RegExp(`ب${OPT_MARKS}\\s*مَّ${OPT_MARKS}`, "gu")
+          new RegExp(`(?:ال|لِ?)${OPT_MARKS}(?=[تثدذرزسشصضطظن]ّ)`, "gu")
+        ]
+      },
+      {
+        key: "merah-gelap",
+        cls: "tajwid-merah-gelap",
+        colorVar: "var(--tajwid-merah-gelap)",
+        label: "Merah Gelap (Madd 6 Ketukan)",
+        rule: "Madd Lazim / Mad Farq (6 ketukan) & Idgham Bilaghunnah (ل، ر)",
+        patterns: [
+          new RegExp(`${ARABIC_LETTER}${OPT_MARKS}[آا]ٓ${OPT_MARKS}${ARABIC_LETTER}[ّْ]${OPT_MARKS}`, "gu"),
+          new RegExp(`آل${OPT_MARKS}${ARABIC_LETTER}${OPT_MARKS}`, "gu"),
+          new RegExp(`${ARABIC_LETTER}${HARAKAT_NO_TANWIN}*[اويىٰ]ٓ${OPT_MARKS}${ARABIC_LETTER}[ّْ]${OPT_MARKS}`, "gu"),
+          new RegExp(`${NUN_SUKUN_OR_TANWIN}\\s*[لر]${OPT_MARKS}`, "gu")
         ]
       },
       {
         key: "pink",
         cls: "tajwid-pink",
         colorVar: "var(--tajwid-pink)",
-        label: "Pink",
-        rule: "Ghunnah / Idgham Bighunnah / Idgham Mimi / Mad Lazim / Mad Farq",
+        label: "Pink / Merah Muda (Madd 4–5 Ketukan & Idgham Mimi)",
+        rule: "Madd Wajib Muttashil (4–5 ketukan) & Idgham Mimi (مْ + م)",
         patterns: [
-          new RegExp(`[نم]ّ${OPT_MARKS}`, "gu"),
-          new RegExp(`(?:نْ|${TANWIN_CHAR})${OPT_MARKS}\\s*[ينمو]${OPT_MARKS}`, "gu"),
-          new RegExp(`مْ${OPT_MARKS}\\s+م${OPT_MARKS}`, "gu"),
-          new RegExp(`[\\u0621-\\u064A][\\u064E-\\u0650]?[اويىٰ]ٓ${OPT_MARKS}[\\u0621-\\u064A]ّ${OPT_MARKS}`, "gu")
+          new RegExp(`${ARABIC_LETTER}${HARAKAT_NO_TANWIN}*[اويىٰ]ٓ[ءأإؤئ]${OPT_MARKS}`, "gu"),
+          new RegExp(`مْ${OPT_MARKS}\\s*م${OPT_MARKS}`, "gu")
         ]
       },
       {
         key: "hijau",
         cls: "tajwid-hijau",
         colorVar: "var(--tajwid-hijau)",
-        label: "Hijau",
-        rule: "Ikhfa Haqiqi (Nun Sukun & Tanwin) / Ikhfa Syafawi / Mad Jaiz Munfashil",
+        label: "Hijau (Ghunnah, Iqlab, Ikhfa & Idgham Bighunnah)",
+        rule: "Ghunnah (نّ، مّ) • Iqlab (ب) • Ikhfa Haqiqi • Idgham Bighunnah (ي ن م و) • Ikhfa Syafawi",
         patterns: [
-          new RegExp(`(?:نْ|${TANWIN_CHAR})${OPT_MARKS}\\s*[تثجدذزسشصضطظفقك]${OPT_MARKS}`, "gu"),
-          new RegExp(`مْ${OPT_MARKS}\\s+ب${OPT_MARKS}`, "gu"),
-          new RegExp(`[\\u0621-\\u064A][\\u064E-\\u0650]?[اويىٰۦۥ]ٓ${OPT_MARKS}\\s+[أإآٱء]${OPT_MARKS}`, "gu")
+          new RegExp(`[نم]ّ${OPT_MARKS}`, "gu"),
+          new RegExp(`(?:ن[ْۭۢ]?|${ARABIC_LETTER}${HARAKAT_NO_TANWIN}*${TANWIN_CHAR}[اىٰ]?[ۭۢ]?)${OPT_MARKS}\\s*ب${OPT_MARKS}`, "gu"),
+          new RegExp(`${NUN_SUKUN_OR_TANWIN}\\s*[ينمو]${OPT_MARKS}`, "gu"),
+          new RegExp(`${NUN_SUKUN_OR_TANWIN}\\s*[تثجدذزسشصضطظفقك]${OPT_MARKS}`, "gu"),
+          new RegExp(`مْ${OPT_MARKS}\\s*ب${OPT_MARKS}`, "gu")
         ]
       },
       {
-        key: "biru",
-        cls: "tajwid-biru",
-        colorVar: "var(--tajwid-biru)",
-        label: "Biru",
-        rule: "Iqlab (Nun Sukun & Tanwin + Ba) / Mad Wajib Muttashil",
+        key: "oranye",
+        cls: "tajwid-oranye",
+        colorVar: "var(--tajwid-oranye)",
+        label: "Oranye (Madd 2, 4, atau 6 Ketukan)",
+        rule: "Madd 'Aridh Lissukun / Pemanjangan Fleksibel (2, 4, atau 6 ketukan)",
         patterns: [
-          new RegExp(`(?:ن[ْۭۢ]?|${TANWIN_CHAR}[ۭۢ]?)${OPT_MARKS}\\s*ب${OPT_MARKS}`, "gu"),
-          new RegExp(`[\\u0621-\\u064A][\\u064E-\\u0650]?[اويىٰ]ٓ[ءأإؤئ]${OPT_MARKS}`, "gu")
+          new RegExp(`${ARABIC_LETTER}${HARAKAT_NO_TANWIN}*[اويىٰۦۥ]ٓ${OPT_MARKS}\\s+[أإآٱء]${OPT_MARKS}`, "gu")
         ]
       },
       {
-        key: "ungu",
-        cls: "tajwid-ungu",
-        colorVar: "var(--tajwid-ungu)",
-        label: "Ungu",
-        rule: "Qalqalah (Sughra & Kubra)",
+        key: "biru-muda",
+        cls: "tajwid-biru-muda",
+        colorVar: "var(--tajwid-biru-muda)",
+        label: "Biru Muda (Qalqalah)",
+        rule: "Huruf Qalqalah (ق ط ب ج د) berharakat sukun / memantul",
         patterns: [
           /[قطبجد]ْ/gu
+        ]
+      },
+      {
+        key: "biru-tua",
+        cls: "tajwid-biru-tua",
+        colorVar: "var(--tajwid-biru-tua)",
+        label: "Biru Tua (Tafkhim)",
+        rule: "Penebalan huruf Ra (ر) tafkhim & huruf Isti'la' (خ ص ض غ ط ق ظ)",
+        patterns: [
+          new RegExp(`[خصضغظ]${OPT_MARKS}`, "gu")
+        ]
+      },
+      {
+        key: "kuning",
+        cls: "tajwid-kuning",
+        colorVar: "var(--tajwid-kuning)",
+        label: "Kuning (Madd 2 Ketukan)",
+        rule: "Madd Thabi'i / Pemanjangan standar 2 ketukan",
+        patterns: [
+          new RegExp(`${ARABIC_LETTER}${HARAKAT_NO_TANWIN}*[اوىٰ]${OPT_MARKS}`, "gu")
         ]
       }
     ];
@@ -1300,8 +1397,11 @@
       return matches;
     }
 
-    function colorizeTajwidSegments(arabicText) {
+    function formatArabicByMode(arabicText, mode = "tajwid") {
       if (!arabicText) return "";
+      if (mode === "default") {
+        return `<span class="tajwid-hitam quran-text">${arabicText}</span>`;
+      }
       const matches = findTajwidMatches(arabicText);
       let cursor = 0;
       const parts = [];
@@ -1349,8 +1449,8 @@
       lastRead: { surahName: "QS. Al-Baqarah", ayah: 35, page: 6 },
       currentView: "dashboard",
       activeAudioUrl: "",
-      baca: { page: 6, pageData: null, openTajwidKeys: {} },
-      menghafal: { page: 6, pageData: null, openTajwidKeys: {} },
+      baca: { page: 6, pageData: null, openTajwidKeys: {}, mushafMode: "tajwid" },
+      menghafal: { page: 6, pageData: null, openTajwidKeys: {}, mushafMode: "tajwid" },
       tes: {
         gameMode: "chain", difficulty: "mudah", juzNumber: 12, surahNumber: 12, startAyah: 1, endAyah: 35,
         chainLength: 5, durationSec: 120, remainingSec: 120, timerId: null, isPlaying: false,
@@ -1378,6 +1478,7 @@
         setTimeout(() => {
           if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
             appState.tes.questionStartMs = Date.now();
+            QuranSpeechEngine.start(true);
             updateMicUiState(true, false);
           }
         }, 680);
@@ -1388,6 +1489,7 @@
       QuranSpeechEngine.setAcousticGateMute(false, 200);
       refreshAudioButtonStates();
       if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
+        QuranSpeechEngine.start(true);
         updateMicUiState(true, false);
       }
     });
@@ -1429,6 +1531,7 @@
       if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
         setTimeout(() => {
           if (appState.tes.isPlaying && appState.tes.sessionMicEnabled) {
+            QuranSpeechEngine.start(true);
             updateMicUiState(true, false);
           }
         }, 380);
@@ -1450,6 +1553,8 @@
         if (Array.isArray(saved.memorizedVerses)) appState.memorizedVerses = saved.memorizedVerses;
         if (Array.isArray(saved.murojaahHistory)) appState.murojaahHistory = saved.murojaahHistory;
         if (saved.lastRead) { appState.lastRead = saved.lastRead; appState.baca.page = saved.lastRead.page || 6; }
+        if (saved.bacaMushafMode) appState.baca.mushafMode = saved.bacaMushafMode;
+        if (saved.hafalMushafMode) appState.menghafal.mushafMode = saved.hafalMushafMode;
       } catch (_) {}
     }
 
@@ -1460,7 +1565,8 @@
           qariFolder: appState.qariFolder, qariLabel: appState.qariLabel,
           notificationsEnabled: appState.notificationsEnabled, totalPoints: appState.totalPoints,
           dailyScores: appState.dailyScores, memorizedVerses: appState.memorizedVerses,
-          murojaahHistory: appState.murojaahHistory, lastRead: appState.lastRead
+          murojaahHistory: appState.murojaahHistory, lastRead: appState.lastRead,
+          bacaMushafMode: appState.baca.mushafMode, hafalMushafMode: appState.menghafal.mushafMode
         }));
       } catch (_) {}
     }
@@ -1477,6 +1583,21 @@
       if (sel) sel.value = `${appState.qariFolder}|${appState.qariLabel}`;
       const lbl = document.getElementById("audioTrackLabel");
       if (lbl) lbl.textContent = `Murottal: ${appState.qariLabel}`;
+    }
+
+    function syncMushafModeButtons() {
+      const bMode = appState.baca.mushafMode;
+      document.getElementById("bacaModeDefaultBtn")?.classList.toggle("active", bMode === "default");
+      document.getElementById("bacaModeTajwidBtn")?.classList.toggle("active", bMode === "tajwid");
+      const badge = document.getElementById("bacaCacheBadge");
+      if (badge) badge.textContent = bMode === "tajwid" ? "Tajwid" : "Default";
+
+      const hMode = appState.menghafal.mushafMode;
+      document.getElementById("hafalModeDefaultBtn")?.classList.toggle("active", hMode === "default");
+      document.getElementById("hafalModeTajwidBtn")?.classList.toggle("active", hMode === "tajwid");
+
+      const prefSel = document.getElementById("settingMushafModeSelect");
+      if (prefSel) prefSel.value = bMode;
     }
 
     function stopGameTimer() {
@@ -1668,11 +1789,12 @@
       return Array.from(grouped.values());
     }
 
-    function renderAyahFeedContainer({ containerEl, pageData, mode }) {
+    function renderAyahFeedContainer({ containerEl, pageData, mode, mushafMode }) {
       if (!pageData || !containerEl) return;
       containerEl.innerHTML = "";
       const shownSurahHeaders = new Set();
       const openTajwidMap = mode === "murojaah" ? appState.menghafal.openTajwidKeys : appState.baca.openTajwidKeys;
+      const activeMushafMode = mushafMode || "tajwid";
 
       (pageData.versesList || []).forEach((verse) => {
         if (verse.ayah === 1 && !shownSurahHeaders.has(verse.surahNumber)) {
@@ -1681,10 +1803,13 @@
           const sHeader = document.createElement("div");
           sHeader.className = "qurancom-surah-header";
           sHeader.innerHTML = `
-            <span class="qurancom-surah-badge">Surah #${verse.surahNumber} • Juz ${pageData.juz}</span>
-            <div class="qurancom-surah-arabic quran-text">${verse.surahArabic}</div>
-            <div class="qurancom-surah-sub">${verse.surahName} (${verse.surahMeaning})</div>
-            ${showBasmalah ? `<div class="qurancom-basmalah quran-text" dir="rtl">${colorizeTajwidSegments(BASMALAH_TEXT)}</div>` : ""}
+            <div class="qurancom-surah-ornament">
+              <span style="color:var(--brand-blue);font-size:0.9rem;">۞</span>
+              <div class="qurancom-surah-arabic quran-text" dir="rtl">${verse.surahArabic}</div>
+              <span style="color:var(--brand-blue);font-size:0.9rem;">۞</span>
+            </div>
+            <div class="qurancom-surah-sub">${verse.surahName} • ${verse.surahMeaning}</div>
+            ${showBasmalah ? `<div class="qurancom-basmalah quran-text" dir="rtl">${formatArabicByMode(BASMALAH_TEXT, activeMushafMode)}</div>` : ""}
           `;
           containerEl.appendChild(sHeader);
         }
@@ -1741,7 +1866,7 @@
             </div>
           </div>
           <div class="qurancom-arabic-line quran-text" dir="rtl">
-            ${colorizeTajwidSegments(verse.arabic)}
+            ${formatArabicByMode(verse.arabic, activeMushafMode)}
             <span class="ayah-end-ornament quran-text">﴿${QuranMushafService.toArabicDigits(verse.ayah)}﴾</span>
           </div>
           <div class="qurancom-translation-line">
@@ -1789,7 +1914,7 @@
 
       const res = await QuranMushafService.fetchMushafPage(safePage);
       appState.baca.pageData = res.data;
-      document.getElementById("bacaCacheBadge").textContent = res.source;
+      syncMushafModeButtons();
       document.getElementById("bacaStatusInfo").textContent = `Hal. ${res.data.page} • Juz ${res.data.juz}`;
 
       const firstVerse = res.data.versesList?.[0];
@@ -1807,7 +1932,8 @@
       renderAyahFeedContainer({
         containerEl: document.getElementById("bacaAyahFeed"),
         pageData: appState.baca.pageData,
-        mode: "baca"
+        mode: "baca",
+        mushafMode: appState.baca.mushafMode
       });
     }
 
@@ -1818,6 +1944,7 @@
 
       const res = await QuranMushafService.fetchMushafPage(safePage);
       appState.menghafal.pageData = res.data;
+      syncMushafModeButtons();
       document.getElementById("hafalStatusInfo").textContent = `Hal. ${res.data.page} • Klik kotak ayat untuk tandai hafal`;
       syncSelectorsWithPage("hafal", res.data);
       renderMenghafalView();
@@ -1828,7 +1955,8 @@
       renderAyahFeedContainer({
         containerEl: document.getElementById("murojaahAyahFeed"),
         pageData: appState.menghafal.pageData,
-        mode: "murojaah"
+        mode: "murojaah",
+        mushafMode: appState.menghafal.mushafMode
       });
     }
 
@@ -1890,7 +2018,7 @@
         hintEl.textContent = "🔇 Mikrofon dikunci sementara selama audio qari berbunyi...";
       } else if (active) {
         micBtn.classList.add("recording");
-        hintEl.textContent = "🎙️ Silakan baca ayat lanjutan (otomatis lanjut saat ayat lengkap)";
+        hintEl.textContent = "🎙️ Silakan baca ayat target sekarang...";
       } else {
         hintEl.textContent = "Mikrofon dijeda — klik mikrofon untuk lanjut";
       }
@@ -1961,12 +2089,18 @@
     }
 
     let autoAdvanceLockTimer = null;
+    let utteranceIdleJudgeTimer = null;
     let accumulatedSpokenSegments = [];
+    let isCommittingVerse = false;
 
     function resetWaqafBuffer() {
       if (autoAdvanceLockTimer) {
         clearTimeout(autoAdvanceLockTimer);
         autoAdvanceLockTimer = null;
+      }
+      if (utteranceIdleJudgeTimer) {
+        clearTimeout(utteranceIdleJudgeTimer);
+        utteranceIdleJudgeTimer = null;
       }
       accumulatedSpokenSegments = [];
       appState.tes.liveInterimArabic = "";
@@ -2037,6 +2171,7 @@
       appState.tes.correctAyatCount = 0;
       appState.tes.wrongAyatCount = 0;
       appState.tes.roundPoints = 0;
+      isCommittingVerse = false;
       resetWaqafBuffer();
       appState.tes.isPlaying = true;
       appState.tes.sessionMicEnabled = true;
@@ -2070,6 +2205,7 @@
         if (!appState.tes.isPlaying) return;
         if (appState.tes.currentIndex < appState.tes.questions.length - 1) {
           appState.tes.currentIndex += 1;
+          isCommittingVerse = false;
           renderCurrentQuestion();
           ensureAutoMicForQuestion();
           const nextQ = appState.tes.questions[appState.tes.currentIndex];
@@ -2077,22 +2213,28 @@
             toggleMurottalAudio(nextQ.promptVerse.audioUrl, `${QuranMushafService.getSurahMeta(nextQ.surahNumber).name} Ayat ${nextQ.promptVerse.ayah}`);
           }
         } else {
+          isCommittingVerse = false;
           openResultPopup("🏆 10 Soal Selesai");
         }
       }, 950);
     }
 
     function commitEvaluatedSpokenInput(spokenText) {
+      if (isCommittingVerse) return;
       const q = appState.tes.questions[appState.tes.currentIndex];
       if (!q) return;
+
+      isCommittingVerse = true;
       const activeVerseEl = document.getElementById("activeEvaluatedVerseSpan");
       resetWaqafBuffer();
+      QuranSpeechEngine.flushAndRestartForNextVerse(380);
 
       if (q.mode === "sambung_audio") {
-        if (q.answered) return;
+        if (q.answered) { isCommittingVerse = false; return; }
         const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, q.targetNextVerse.arabic);
+        const matchRatio = QuranSpeechEngine.similarityScore(spokenText, q.targetNextVerse.arabic);
         const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-        const isCorrect = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.72;
+        const isCorrect = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.8 && matchRatio >= 0.78;
 
         q.wordsEval = wordsEval;
         q.isCorrect = isCorrect;
@@ -2104,11 +2246,12 @@
       }
 
       const cont = q.continuations[q.activeContIndex];
-      if (!cont || cont.status === "done") return;
+      if (!cont || cont.status === "done") { isCommittingVerse = false; return; }
 
       const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, cont.arabic);
+      const matchRatio = QuranSpeechEngine.similarityScore(spokenText, cont.arabic);
       const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-      const isClean = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.72;
+      const isClean = wordsEval.length > 0 && correctWords / wordsEval.length >= 0.8 && matchRatio >= 0.78;
 
       cont.wordsEval = wordsEval;
       cont.status = "done";
@@ -2117,9 +2260,17 @@
       if (q.activeContIndex < q.continuations.length - 1) {
         q.activeContIndex += 1;
         appState.tes.questionStartMs = Date.now();
+        updateWordMatchMeter(0);
         renderCurrentQuestion();
         const finishedEl = document.querySelector(`[data-cont-idx="${justFinishedIdx}"]`);
         recordGameResult(isClean, finishedEl);
+        setTimeout(() => {
+          isCommittingVerse = false;
+          const hintEl = document.getElementById("tesMicHintText");
+          if (hintEl && appState.tes.isPlaying) {
+            hintEl.textContent = `🎙️ Lanjut bacakan Ayat ${q.continuations[q.activeContIndex].ayah}...`;
+          }
+        }, 400);
         return;
       }
 
@@ -2129,8 +2280,10 @@
       advanceToNextQuestionOrFinish();
     }
 
-    function handleSpokenWithWaqafAndIbtida(latestChunk, isFinalChunk) {
-      if (QuranSpeechEngine.isGateMuted()) return;
+    function handleSpokenWithWaqafAndIbtida(latestChunk, isFinalChunk, eventEpoch) {
+      if (QuranSpeechEngine.isGateMuted() || isCommittingVerse) return;
+      if (typeof eventEpoch === "number" && eventEpoch !== QuranSpeechEngine.sessionEpoch) return;
+
       const q = appState.tes.questions[appState.tes.currentIndex];
       if (!q) return;
       const targetArabic = getCurrentTargetArabic(q);
@@ -2139,6 +2292,10 @@
       if (autoAdvanceLockTimer) {
         clearTimeout(autoAdvanceLockTimer);
         autoAdvanceLockTimer = null;
+      }
+      if (utteranceIdleJudgeTimer) {
+        clearTimeout(utteranceIdleJudgeTimer);
+        utteranceIdleJudgeTimer = null;
       }
 
       if (isFinalChunk && latestChunk.trim()) {
@@ -2160,16 +2317,31 @@
 
       const hintEl = document.getElementById("tesMicHintText");
       const pct = Math.round(matchRatio * 100);
+      const spokenWordCount = QuranSpeechEngine.normalizeArabic(combinedLive).split(" ").filter(Boolean).length;
+      const targetWordCount = QuranSpeechEngine.normalizeArabic(targetArabic).split(" ").filter(Boolean).length;
 
-      if (matchRatio >= 0.78) {
+      if (matchRatio >= 0.80) {
         if (hintEl) hintEl.textContent = `✓ Ayat terbaca (${pct}%) — mengunci jawaban...`;
         autoAdvanceLockTimer = setTimeout(() => {
           commitEvaluatedSpokenInput(combinedLive);
-        }, 700);
+        }, 550);
+        return;
+      }
+
+      if (isFinalChunk && spokenWordCount >= Math.max(2, Math.min(targetWordCount, 3))) {
+        if (hintEl) hintEl.textContent = `✗ Bacaan belum sesuai (${pct}%) — mengevaluasi...`;
+        utteranceIdleJudgeTimer = setTimeout(() => {
+          commitEvaluatedSpokenInput(combinedLive);
+        }, 650);
       } else {
         if (hintEl) {
-          hintEl.textContent = `Kecocokan ${pct}% • Lanjutkan ayat atau tekan "✓ Selesai Baca Ayat Ini"`;
+          hintEl.textContent = `Mendengar (${pct}%) • Selesaikan ayat atau jeda 1,8 detik untuk evaluasi`;
         }
+        utteranceIdleJudgeTimer = setTimeout(() => {
+          if (spokenWordCount >= 1 && !isCommittingVerse) {
+            commitEvaluatedSpokenInput(combinedLive);
+          }
+        }, 1850);
       }
     }
 
@@ -2229,7 +2401,7 @@
         } else {
           blurSpan.classList.add("active-blur-inline");
           if (q.hintRevealed) blurSpan.classList.add("revealed-inline");
-          blurSpan.innerHTML = `${colorizeTajwidSegments(q.targetNextVerse.arabic)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.targetNextVerse.ayah)}﴾</span>`;
+          blurSpan.innerHTML = `${formatArabicByMode(q.targetNextVerse.arabic, appState.baca.mushafMode)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.targetNextVerse.ayah)}﴾</span>`;
           blurSpan.addEventListener("dblclick", () => { q.hintRevealed = !q.hintRevealed; renderCurrentQuestion(); });
         }
         body.appendChild(blurSpan);
@@ -2247,7 +2419,7 @@
 
         const clearAnchor = document.createElement("span");
         clearAnchor.className = "mushaf-clear-verse-inline";
-        clearAnchor.innerHTML = `${colorizeTajwidSegments(q.anchorVerse.arabic)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.anchorVerse.ayah)}﴾</span> `;
+        clearAnchor.innerHTML = `${formatArabicByMode(q.anchorVerse.arabic, appState.baca.mushafMode)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.anchorVerse.ayah)}﴾</span> `;
         body.appendChild(clearAnchor);
 
         q.continuations.forEach((cont, cIdx) => {
@@ -2267,7 +2439,7 @@
           } else {
             if (cIdx === q.activeContIndex) span.classList.add("active-blur-inline");
             if (cont.hintRevealed) span.classList.add("revealed-inline");
-            span.innerHTML = `${colorizeTajwidSegments(cont.arabic)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(cont.ayah)}﴾</span> `;
+            span.innerHTML = `${formatArabicByMode(cont.arabic, appState.baca.mushafMode)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(cont.ayah)}﴾</span> `;
             span.addEventListener("dblclick", () => {
               cont.hintRevealed = !cont.hintRevealed;
               renderCurrentQuestion();
@@ -2289,10 +2461,10 @@
 
     function initSpeechRecognition() {
       const ok = QuranSpeechEngine.init({
-        onInterim: (interimText) => {
-          handleSpokenWithWaqafAndIbtida(interimText, false);
+        onInterim: (interimText, epoch) => {
+          handleSpokenWithWaqafAndIbtida(interimText, false, epoch);
         },
-        onResult: (alternatives) => {
+        onResult: (alternatives, epoch) => {
           const q = appState.tes.questions[appState.tes.currentIndex];
           if (!q) return;
           const targetArabic = getCurrentTargetArabic(q);
@@ -2303,7 +2475,7 @@
             const sc = QuranSpeechEngine.similarityScore(alt, targetArabic);
             if (sc > bestScore) { bestScore = sc; bestTranscript = alt; }
           });
-          handleSpokenWithWaqafAndIbtida(bestTranscript, true);
+          handleSpokenWithWaqafAndIbtida(bestTranscript, true, epoch);
         },
         onError: (errCode) => {
           updateMicUiState(false, false);
@@ -2341,6 +2513,7 @@
     function renderPengaturanView() {
       document.getElementById("settingNameInput").value = appState.account.name;
       document.getElementById("settingEmailInput").value = appState.account.email;
+      document.getElementById("settingMushafModeSelect").value = appState.baca.mushafMode;
       document.getElementById("settingThemeSelect").value = appState.theme;
       document.getElementById("settingQariSelect").value = `${appState.qariFolder}|${appState.qariLabel}`;
       document.getElementById("settingNotifCheck").checked = appState.notificationsEnabled;
@@ -2355,6 +2528,34 @@
       document.getElementById("tabGameChain").addEventListener("click", () => setTesGameMode("chain"));
       document.getElementById("tabGameSambungAudio").addEventListener("click", () => setTesGameMode("sambung_audio"));
 
+      document.querySelectorAll("#view-baca [data-mushaf-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.baca.mushafMode = btn.dataset.mushafMode;
+          saveState();
+          syncMushafModeButtons();
+          renderBacaPerAyahView();
+        });
+      });
+
+      document.querySelectorAll("#view-menghafal [data-mushaf-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.menghafal.mushafMode = btn.dataset.mushafMode;
+          saveState();
+          syncMushafModeButtons();
+          renderMenghafalView();
+        });
+      });
+
+      document.getElementById("settingMushafModeSelect").addEventListener("change", (e) => {
+        const chosen = e.target.value === "default" ? "default" : "tajwid";
+        appState.baca.mushafMode = chosen;
+        appState.menghafal.mushafMode = chosen;
+        saveState();
+        syncMushafModeButtons();
+        renderBacaPerAyahView();
+        renderMenghafalView();
+      });
+
       document.getElementById("bacaJuzFilter").addEventListener("change", async (e) => {
         if (e.target.value === "all") return;
         const found = SURAH_INDEX_114.find((s) => String(s.juz) === e.target.value);
@@ -2364,8 +2565,6 @@
         await loadBacaPage(QuranMushafService.getSurahMeta(Number(e.target.value)).startPage);
       });
       document.getElementById("bacaPageSelect").addEventListener("change", async (e) => await loadBacaPage(Number(e.target.value)));
-      document.getElementById("bacaPrevPageBtn").addEventListener("click", async () => await loadBacaPage(Math.max(1, appState.baca.page - 1)));
-      document.getElementById("bacaNextPageBtn").addEventListener("click", async () => await loadBacaPage(Math.min(604, appState.baca.page + 1)));
 
       document.getElementById("hafalJuzFilter").addEventListener("change", async (e) => {
         if (e.target.value === "all") return;
@@ -2376,8 +2575,6 @@
         await loadMenghafalPage(QuranMushafService.getSurahMeta(Number(e.target.value)).startPage);
       });
       document.getElementById("hafalPageSelect").addEventListener("change", async (e) => await loadMenghafalPage(Number(e.target.value)));
-      document.getElementById("hafalPrevPageBtn").addEventListener("click", async () => await loadMenghafalPage(Math.max(1, appState.menghafal.page - 1)));
-      document.getElementById("hafalNextPageBtn").addEventListener("click", async () => await loadMenghafalPage(Math.min(604, appState.menghafal.page + 1)));
 
       document.getElementById("tesJuzSelect").addEventListener("change", async (e) => {
         const juzVal = Number(e.target.value) || 1;
@@ -2401,6 +2598,7 @@
       document.getElementById("tesBackSetupBtn").addEventListener("click", async () => {
         stopGameTimer(); QuranSpeechEngine.stop(); stopAudio();
         resetWaqafBuffer();
+        isCommittingVerse = false;
         appState.tes.isPlaying = false;
         await syncTesSetupRange();
       });
@@ -2418,6 +2616,7 @@
 
       document.getElementById("tesResetUtteranceBtn").addEventListener("click", () => {
         resetWaqafBuffer();
+        QuranSpeechEngine.flushAndRestartForNextVerse(250);
         renderCurrentQuestion();
         document.getElementById("tesMicHintText").textContent = "↺ Bacaan diulang — silakan baca ulang ayat target";
       });
@@ -2458,6 +2657,7 @@
       loadState();
       applyTheme();
       applyQariSetting();
+      syncMushafModeButtons();
       try { history.replaceState({ view: appState.currentView }, "", `#${appState.currentView}`); } catch (_) {}
       updateBackButtonVisibility();
       initAllSelectors();
