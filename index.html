@@ -3062,133 +3062,234 @@
       }, timing.idleMs);
     }
 
-    function renderCurrentQuestion() {
-      const qs = appState.tes.questions;
-      const idx = appState.tes.currentIndex;
-      const q = qs[idx];
-      if (!q) return;
 
-      document.getElementById("tesRoundCounter").textContent = `Soal: ${idx + 1} dari 10`;
-      document.getElementById("tesCardSurahTitle").textContent = q.surahShortLabel;
-      document.getElementById("tesLiveScoreBadge").innerHTML =
-        `Poin: <strong id="tesScoreTargetNum">${appState.tes.roundPoints}</strong> • Benar: ${appState.tes.correctAyatCount}`;
+function renderCurrentQuestion() {
+  const qs = appState.tes.questions;
+  const idx = appState.tes.currentIndex;
+  const q = qs[idx];
+  if (!q) return;
 
-      document.getElementById("tesTenProgressBar").innerHTML = qs
-        .map((item, i) => {
-          let cls = "q-seg-bar";
-          const st = getQuestionOverallStatus(item);
-          if (st === "correct") cls += " is-correct";
-          else if (st === "wrong") cls += " is-wrong";
-          else if (st === "mixed") cls += " is-mixed";
-          else if (i === idx) cls += " current";
-          return `<div class="${cls}"></div>`;
-        })
-        .join("");
+  // Tentukan ayat target yang sedang ditampilkan
+  const activeCont = q.mode === "chain"
+    ? (q.continuations[q.activeContIndex] || q.continuations[0])
+    : null;
 
-      const corrBox = document.getElementById("tesCorrectionBox");
-      if (corrBox) {
-        if (appState.tes.lastCorrectionHtml) {
-          corrBox.className = `correction-feedback-box ${appState.tes.lastCorrectionOk ? "ok-box" : ""}`;
-          corrBox.innerHTML = appState.tes.lastCorrectionHtml;
-        } else {
-          corrBox.className = "hidden";
-          corrBox.innerHTML = "";
-        }
-      }
+  const displayedVerse = q.mode === "sambung_audio"
+    ? q.targetNextVerse
+    : activeCont;
 
-      const body = document.getElementById("tesCardBody");
-      body.innerHTML = "";
+  // Nama surah dan ayat selalu mengikuti ayat target
+  const surahTitle =
+    displayedVerse?.surahShortLabel ||
+    q.surahShortLabel;
 
-    if (q.mode === "sambung_audio") {
+  document.getElementById("tesRoundCounter").textContent =
+    `Soal: ${idx + 1} dari 10`;
+
+  document.getElementById("tesCardSurahTitle").textContent =
+    surahTitle;
+
   document.getElementById("tesCardAyahLabel").textContent =
-    `✦ Ayat ${q.targetNextVerse.ayah}`;
+    `✦ Ayat ${displayedVerse?.ayah || ""}`;
 
-        const audioBox = document.createElement("div");
-        audioBox.className = "audio-prompt-player-box";
-        audioBox.dir = "ltr";
-        audioBox.style.marginBottom = "10px";
-        audioBox.innerHTML = `
-          <div style="font-size:0.78rem;font-weight:800;color:var(--brand-blue);margin-bottom:6px;">
-           Soal Audio: Dengarkan audio, lalu bacakan ayat target.
-          </div>
-          <button type="button" id="replayPromptAudioBtn" class="btn-primary-xs">
-            🔊 Putar / Stop Audio Ayat ${q.promptVerse.ayah}
-          </button>
-        `;
-        body.appendChild(audioBox);
+  document.getElementById("tesLiveScoreBadge").innerHTML =
+    `Poin: <strong id="tesScoreTargetNum">${appState.tes.roundPoints}</strong> • Benar: ${appState.tes.correctAyatCount}`;
 
-        const blurSpan = document.createElement("span");
-        blurSpan.id = "activeEvaluatedVerseSpan";
-        blurSpan.className = "mushaf-blurred-inline";
-        if (q.answered) {
-          blurSpan.classList.add("evaluated-inline");
-          const wordsHtml = q.wordsEval.map((w) => `<span class="${w.isWrong ? "word-wrong" : "word-ok"}" title="${w.reason || ""}">${w.word}</span>`).join(" ");
-          blurSpan.innerHTML = `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.targetNextVerse.ayah)}﴾</span>`;
-        } else if (appState.tes.liveInterimArabic) {
-          blurSpan.classList.add("live-speaking-inline");
-          blurSpan.textContent = appState.tes.liveInterimArabic;
-        } else {
-          blurSpan.classList.add("active-blur-inline");
-          if (q.hintRevealed) blurSpan.classList.add("revealed-inline", "hint-preview-active");
-          blurSpan.innerHTML = buildVerseHintHtml(q.targetNextVerse.arabic, q.targetNextVerse.ayah, q.hintRevealed);
-          blurSpan.title = "Klik dua kali untuk melihat dua kata pertama sebagai petunjuk";
-          blurSpan.addEventListener("dblclick", () => { q.hintRevealed = !q.hintRevealed; renderCurrentQuestion(); });
-        }
-        body.appendChild(blurSpan);
+  document.getElementById("tesTenProgressBar").innerHTML = qs
+    .map((item, i) => {
+      let cls = "q-seg-bar";
+      const st = getQuestionOverallStatus(item);
 
-        const playToggle = () => toggleMurottalAudio(q.promptVerse.audioUrl, `${QuranMushafService.getSurahMeta(q.surahNumber).name} Ayat ${q.promptVerse.ayah}`);
-        document.getElementById("replayPromptAudioBtn")?.addEventListener("click", playToggle);
-        document.getElementById("tesListenAyahBtn").onclick = playToggle;
-        document.getElementById("tesPeekAllBtn").onclick = () => {
-          q.hintRevealed = !q.hintRevealed;
-          renderCurrentQuestion();
-        };
-      } else {
-        const activeCont = q.continuations[q.activeContIndex] || q.continuations[0];
-        document.getElementById("tesCardAyahLabel").textContent = `✦ Ayat ${activeCont.ayah}`;
+      if (st === "correct") cls += " is-correct";
+      else if (st === "wrong") cls += " is-wrong";
+      else if (st === "mixed") cls += " is-mixed";
+      else if (i === idx) cls += " current";
 
-        const clearAnchor = document.createElement("span");
-        clearAnchor.className = "mushaf-clear-verse-inline";
-        clearAnchor.innerHTML = `${formatArabicByMode(q.anchorVerse.arabic, appState.baca.mushafMode)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.anchorVerse.ayah)}﴾</span> `;
-        body.appendChild(clearAnchor);
+      return `<div class="${cls}"></div>`;
+    })
+    .join("");
 
-        q.continuations.forEach((cont, cIdx) => {
-          const span = document.createElement("span");
-          span.className = "mushaf-blurred-inline";
-          span.dataset.contIdx = String(cIdx);
+  const corrBox = document.getElementById("tesCorrectionBox");
 
-          if (cont.status === "done") {
-            span.classList.add("evaluated-inline");
-            const wordsHtml = cont.wordsEval
-              .map((w) => `<span class="${w.isWrong ? "word-wrong" : "word-ok"}" title="${w.reason || ""}">${w.word}</span>`)
-              .join(" ");
-            span.innerHTML = `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(cont.ayah)}﴾</span> `;
-          } else if (cIdx === q.activeContIndex && appState.tes.liveInterimArabic) {
-            span.classList.add("live-speaking-inline");
-            span.textContent = `${appState.tes.liveInterimArabic} `;
-          } else {
-            if (cIdx === q.activeContIndex) span.classList.add("active-blur-inline");
-            if (cont.hintRevealed) span.classList.add("revealed-inline", "hint-preview-active");
-            span.innerHTML = `${buildVerseHintHtml(cont.arabic, cont.ayah, cont.hintRevealed)} `;
-            span.title = "Klik dua kali untuk melihat dua kata pertama sebagai petunjuk";
-            span.addEventListener("dblclick", () => {
-              cont.hintRevealed = !cont.hintRevealed;
-              renderCurrentQuestion();
-            });
-          }
-
-          body.appendChild(span);
-        });
-
-        document.getElementById("tesListenAyahBtn").onclick = () => {
-          toggleMurottalAudio(q.anchorVerse.audioUrl, `${QuranMushafService.getSurahMeta(q.surahNumber).name} Ayat ${q.anchorVerse.ayah}`);
-        };
-        document.getElementById("tesPeekAllBtn").onclick = () => {
-          q.continuations.forEach((c) => { c.hintRevealed = !c.hintRevealed; });
-          renderCurrentQuestion();
-        };
-      }
+  if (corrBox) {
+    if (appState.tes.lastCorrectionHtml) {
+      corrBox.className =
+        `correction-feedback-box ${appState.tes.lastCorrectionOk ? "ok-box" : ""}`;
+      corrBox.innerHTML = appState.tes.lastCorrectionHtml;
+    } else {
+      corrBox.className = "hidden";
+      corrBox.innerHTML = "";
     }
+  }
+
+  const body = document.getElementById("tesCardBody");
+  body.innerHTML = "";
+
+  // MODE SAMBUNG AUDIO
+  if (q.mode === "sambung_audio") {
+
+    const audioBox = document.createElement("div");
+    audioBox.className = "audio-prompt-player-box";
+    audioBox.dir = "ltr";
+    audioBox.style.marginBottom = "10px";
+
+    audioBox.innerHTML = `
+      <div style="font-size:0.78rem;font-weight:800;color:var(--brand-blue);margin-bottom:6px;">
+        Soal Audio: Dengarkan audio, lalu bacakan ayat target.
+      </div>
+
+      <button type="button" id="replayPromptAudioBtn" class="btn-primary-xs">
+        🔊 Putar / Stop Audio
+      </button>
+    `;
+
+    body.appendChild(audioBox);
+
+    const blurSpan = document.createElement("span");
+    blurSpan.id = "activeEvaluatedVerseSpan";
+    blurSpan.className = "mushaf-blurred-inline";
+
+    if (q.answered) {
+      blurSpan.classList.add("evaluated-inline");
+
+      const wordsHtml = q.wordsEval
+        .map(w =>
+          `<span class="${w.isWrong ? "word-wrong" : "word-ok"}" title="${w.reason || ""}">${w.word}</span>`
+        )
+        .join(" ");
+
+      blurSpan.innerHTML =
+        `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.targetNextVerse.ayah)}﴾</span>`;
+
+    } else if (appState.tes.liveInterimArabic) {
+
+      blurSpan.classList.add("live-speaking-inline");
+      blurSpan.textContent = appState.tes.liveInterimArabic;
+
+    } else {
+
+      blurSpan.classList.add("active-blur-inline");
+
+      if (q.hintRevealed) {
+        blurSpan.classList.add("revealed-inline", "hint-preview-active");
+      }
+
+      blurSpan.innerHTML = buildVerseHintHtml(
+        q.targetNextVerse.arabic,
+        q.targetNextVerse.ayah,
+        q.hintRevealed
+      );
+
+      blurSpan.title =
+        "Klik dua kali untuk melihat dua kata pertama sebagai petunjuk";
+
+      blurSpan.addEventListener("dblclick", () => {
+        q.hintRevealed = !q.hintRevealed;
+        renderCurrentQuestion();
+      });
+    }
+
+    body.appendChild(blurSpan);
+
+    const playToggle = () => {
+      toggleMurottalAudio(
+        q.promptVerse.audioUrl,
+        `${QuranMushafService.getSurahMeta(q.promptVerse.surahNumber || q.surahNumber).name} Ayat ${q.promptVerse.ayah}`
+      );
+    };
+
+    document
+      .getElementById("replayPromptAudioBtn")
+      ?.addEventListener("click", playToggle);
+
+    document.getElementById("tesListenAyahBtn").onclick =
+      playToggle;
+
+    document.getElementById("tesPeekAllBtn").onclick = () => {
+      q.hintRevealed = !q.hintRevealed;
+      renderCurrentQuestion();
+    };
+
+  } else {
+
+    // MODE RANGKAIAN AYAT
+    const clearAnchor = document.createElement("span");
+    clearAnchor.className = "mushaf-clear-verse-inline";
+
+    clearAnchor.innerHTML =
+      `${formatArabicByMode(q.anchorVerse.arabic, appState.baca.mushafMode)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.anchorVerse.ayah)}﴾</span> `;
+
+    body.appendChild(clearAnchor);
+
+    q.continuations.forEach((cont, cIdx) => {
+
+      const span = document.createElement("span");
+      span.className = "mushaf-blurred-inline";
+      span.dataset.contIdx = String(cIdx);
+
+      if (cont.status === "done") {
+
+        span.classList.add("evaluated-inline");
+
+        const wordsHtml = cont.wordsEval
+          .map(w =>
+            `<span class="${w.isWrong ? "word-wrong" : "word-ok"}" title="${w.reason || ""}">${w.word}</span>`
+          )
+          .join(" ");
+
+        span.innerHTML =
+          `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(cont.ayah)}﴾</span> `;
+
+      } else if (
+        cIdx === q.activeContIndex &&
+        appState.tes.liveInterimArabic
+      ) {
+
+        span.classList.add("live-speaking-inline");
+        span.textContent =
+          `${appState.tes.liveInterimArabic} `;
+
+      } else {
+
+        if (cIdx === q.activeContIndex) {
+          span.classList.add("active-blur-inline");
+        }
+
+        if (cont.hintRevealed) {
+          span.classList.add("revealed-inline", "hint-preview-active");
+        }
+
+        span.innerHTML =
+          `${buildVerseHintHtml(cont.arabic, cont.ayah, cont.hintRevealed)} `;
+
+        span.title =
+          "Klik dua kali untuk melihat dua kata pertama sebagai petunjuk";
+
+        span.addEventListener("dblclick", () => {
+          cont.hintRevealed = !cont.hintRevealed;
+          renderCurrentQuestion();
+        });
+      }
+
+      body.appendChild(span);
+    });
+
+    document.getElementById("tesListenAyahBtn").onclick = () => {
+      toggleMurottalAudio(
+        q.anchorVerse.audioUrl,
+        `${QuranMushafService.getSurahMeta(q.anchorVerse.surahNumber || q.surahNumber).name} Ayat ${q.anchorVerse.ayah}`
+      );
+    };
+
+    document.getElementById("tesPeekAllBtn").onclick = () => {
+      q.continuations.forEach(c => {
+        c.hintRevealed = !c.hintRevealed;
+      });
+
+      renderCurrentQuestion();
+    };
+  }
+}
 
     function initSpeechRecognition() {
       const ok = QuranSpeechEngine.init({
