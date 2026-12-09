@@ -3099,8 +3099,9 @@
       const body = document.getElementById("tesCardBody");
       body.innerHTML = "";
 
-      if (q.mode === "sambung_audio") {
-        document.getElementById("tesCardAyahLabel").textContent = `✦ Lanjutkan Ayat ${q.targetNextVerse.ayah}`;
+    if (q.mode === "sambung_audio") {
+  document.getElementById("tesCardAyahLabel").textContent =
+    `✦ Ayat ${q.targetNextVerse.ayah}`;
 
         const audioBox = document.createElement("div");
         audioBox.className = "audio-prompt-player-box";
@@ -3108,7 +3109,7 @@
         audioBox.style.marginBottom = "10px";
         audioBox.innerHTML = `
           <div style="font-size:0.78rem;font-weight:800;color:var(--brand-blue);margin-bottom:6px;">
-            Soal Audio: Dengarkan Ayat ${q.promptVerse.ayah}, lalu bacakan Ayat ${q.targetNextVerse.ayah}
+           Soal Audio: Dengarkan audio, lalu bacakan ayat target.
           </div>
           <button type="button" id="replayPromptAudioBtn" class="btn-primary-xs">
             🔊 Putar / Stop Audio Ayat ${q.promptVerse.ayah}
