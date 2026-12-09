@@ -3063,34 +3063,15 @@
     }
 
 
+
 function renderCurrentQuestion() {
   const qs = appState.tes.questions;
   const idx = appState.tes.currentIndex;
   const q = qs[idx];
   if (!q) return;
 
-  // Tentukan ayat target yang sedang ditampilkan
-  const activeCont = q.mode === "chain"
-    ? (q.continuations[q.activeContIndex] || q.continuations[0])
-    : null;
-
-  const displayedVerse = q.mode === "sambung_audio"
-    ? q.targetNextVerse
-    : activeCont;
-
-  // Nama surah dan ayat selalu mengikuti ayat target
-  const surahTitle =
-    displayedVerse?.surahShortLabel ||
-    q.surahShortLabel;
-
   document.getElementById("tesRoundCounter").textContent =
     `Soal: ${idx + 1} dari 10`;
-
-  document.getElementById("tesCardSurahTitle").textContent =
-    surahTitle;
-
-  document.getElementById("tesCardAyahLabel").textContent =
-    `✦ Ayat ${displayedVerse?.ayah || ""}`;
 
   document.getElementById("tesLiveScoreBadge").innerHTML =
     `Poin: <strong id="tesScoreTargetNum">${appState.tes.roundPoints}</strong> • Benar: ${appState.tes.correctAyatCount}`;
@@ -3109,6 +3090,7 @@ function renderCurrentQuestion() {
     })
     .join("");
 
+  // Tampilkan hasil koreksi terakhir
   const corrBox = document.getElementById("tesCorrectionBox");
 
   if (corrBox) {
@@ -3125,9 +3107,23 @@ function renderCurrentQuestion() {
   const body = document.getElementById("tesCardBody");
   body.innerHTML = "";
 
+  // ==========================================
   // MODE SAMBUNG AUDIO
+  // ==========================================
   if (q.mode === "sambung_audio") {
 
+    // AYAT SOAL adalah targetNextVerse,
+    // BUKAN promptVerse (audio pemancing).
+    const ayatSoal = q.targetNextVerse;
+
+    // Identitas surah dan ayat mengikuti teks Arab soal
+    document.getElementById("tesCardSurahTitle").textContent =
+      ayatSoal.surahShortLabel || q.surahShortLabel;
+
+    document.getElementById("tesCardAyahLabel").textContent =
+      `✦ Ayat ${ayatSoal.ayah}`;
+
+    // Pemutar audio tetap menggunakan ayat pemancing
     const audioBox = document.createElement("div");
     audioBox.className = "audio-prompt-player-box";
     audioBox.dir = "ltr";
@@ -3145,6 +3141,7 @@ function renderCurrentQuestion() {
 
     body.appendChild(audioBox);
 
+    // Area teks Arab target
     const blurSpan = document.createElement("span");
     blurSpan.id = "activeEvaluatedVerseSpan";
     blurSpan.className = "mushaf-blurred-inline";
@@ -3159,7 +3156,7 @@ function renderCurrentQuestion() {
         .join(" ");
 
       blurSpan.innerHTML =
-        `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.targetNextVerse.ayah)}﴾</span>`;
+        `${wordsHtml} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(ayatSoal.ayah)}﴾</span>`;
 
     } else if (appState.tes.liveInterimArabic) {
 
@@ -3175,8 +3172,8 @@ function renderCurrentQuestion() {
       }
 
       blurSpan.innerHTML = buildVerseHintHtml(
-        q.targetNextVerse.arabic,
-        q.targetNextVerse.ayah,
+        ayatSoal.arabic,
+        ayatSoal.ayah,
         q.hintRevealed
       );
 
@@ -3191,10 +3188,14 @@ function renderCurrentQuestion() {
 
     body.appendChild(blurSpan);
 
+    // Audio tetap mengambil ayat pemancing
     const playToggle = () => {
+      const promptSurahMeta =
+        QuranMushafService.getSurahMeta(q.promptVerse.surahNumber || q.surahNumber);
+
       toggleMurottalAudio(
         q.promptVerse.audioUrl,
-        `${QuranMushafService.getSurahMeta(q.promptVerse.surahNumber || q.surahNumber).name} Ayat ${q.promptVerse.ayah}`
+        `${promptSurahMeta.name} Ayat ${q.promptVerse.ayah}`
       );
     };
 
@@ -3212,7 +3213,21 @@ function renderCurrentQuestion() {
 
   } else {
 
+    // ==========================================
     // MODE RANGKAIAN AYAT
+    // ==========================================
+
+    const activeCont =
+      q.continuations[q.activeContIndex] || q.continuations[0];
+
+    // Identitas mengikuti ayat lanjutan yang sedang dikerjakan
+    document.getElementById("tesCardSurahTitle").textContent =
+      activeCont.surahShortLabel || q.surahShortLabel;
+
+    document.getElementById("tesCardAyahLabel").textContent =
+      `✦ Ayat ${activeCont.ayah}`;
+
+    // Ayat pembuka
     const clearAnchor = document.createElement("span");
     clearAnchor.className = "mushaf-clear-verse-inline";
 
@@ -3221,6 +3236,7 @@ function renderCurrentQuestion() {
 
     body.appendChild(clearAnchor);
 
+    // Daftar ayat lanjutan
     q.continuations.forEach((cont, cIdx) => {
 
       const span = document.createElement("span");
@@ -3274,13 +3290,18 @@ function renderCurrentQuestion() {
       body.appendChild(span);
     });
 
+    // Putar audio ayat pembuka
     document.getElementById("tesListenAyahBtn").onclick = () => {
+      const anchorSurahMeta =
+        QuranMushafService.getSurahMeta(q.anchorVerse.surahNumber || q.surahNumber);
+
       toggleMurottalAudio(
         q.anchorVerse.audioUrl,
-        `${QuranMushafService.getSurahMeta(q.anchorVerse.surahNumber || q.surahNumber).name} Ayat ${q.anchorVerse.ayah}`
+        `${anchorSurahMeta.name} Ayat ${q.anchorVerse.ayah}`
       );
     };
 
+    // Tampilkan/sembunyikan petunjuk
     document.getElementById("tesPeekAllBtn").onclick = () => {
       q.continuations.forEach(c => {
         c.hintRevealed = !c.hintRevealed;
