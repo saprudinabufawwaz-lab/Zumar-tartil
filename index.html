@@ -87,6 +87,12 @@
     .qurancom-feed-wrap { display:flex; flex-direction:column; gap:10px; touch-action:pan-y; user-select:none; }
     .tc-swipe-bar { margin-top:8px; padding:7px 10px; border-radius:12px; background:var(--bg-soft); border:1px dashed var(--border-light); display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:0.73rem; font-weight:700; color:var(--text-muted); touch-action:pan-y; user-select:none; cursor:grab; }
     .full-mushaf-sheet { background:var(--bg-card); border:1px solid var(--border-light); border-radius:18px; padding:18px 16px; text-align:justify; font-size:1.58rem; line-height:2.25; }
+    .full-mushaf-surah-banner { background:linear-gradient(180deg, var(--bg-card) 0%, var(--bg-soft) 100%); border:1px solid var(--border-light); border-radius:18px; padding:14px 12px; text-align:center; margin:8px 0 14px; }
+    .full-mushaf-surah-banner .qurancom-surah-ornament { border-bottom:2px solid var(--brand-blue); }
+    .is-full-page-active .section-top-card { display:none !important; }
+    .is-full-page-active .bottom-nav-bar { display:none !important; }
+    .is-full-page-active .app-topbar { display:none !important; }
+    .is-full-page-active { padding-bottom:16px !important; }
     .full-mushaf-ayah-inline { border-radius:8px; padding:1px 3px; transition:background 0.2s ease; }
     .full-mushaf-ayah-inline.is-hafal-inline { background:rgba(21,128,61,0.14); }
     .qurancom-surah-header { background:linear-gradient(180deg, var(--bg-card) 0%, var(--bg-soft) 100%); border:1px solid var(--border-light); border-radius:18px; padding:16px 14px; text-align:center; position:relative; }
@@ -340,7 +346,7 @@
             </div>
           </div>
 
-          <div class="filter-row-3">
+          <div class="filter-row-2">
             <div>
               <label for="bacaJuzFilter">Juz (1–30)</label>
               <select id="bacaJuzFilter" class="select-clean"></select>
@@ -349,16 +355,10 @@
               <label for="bacaSurahSelect">Surah (1–114)</label>
               <select id="bacaSurahSelect" class="select-clean"></select>
             </div>
-            <div>
-              <label for="bacaPageSelect">Halaman (1–604)</label>
-              <select id="bacaPageSelect" class="select-clean"></select>
-            </div>
           </div>
 
-          <div class="tc-swipe-bar" id="bacaTcSwipeBar" title="Usap / geser layar untuk pindah surah">
-            <button type="button" id="bacaPrevSurahBtn" class="btn-outline-sm">← Surah Sebelum</button>
-            <span>👆 Usap / Geser TC Pindah Surah</span>
-            <button type="button" id="bacaNextSurahBtn" class="btn-outline-sm">Surah Berikut →</button>
+          <div class="tc-swipe-bar" id="bacaTcSwipeBar" title="Usap / geser layar untuk pindah surah" style="justify-content:center;">
+            <span>👆 Usap Kiri (Surah Berikutnya) • Usap Kanan (Surah Sebelumnya)</span>
           </div>
 
           <div class="page-status-bar">
@@ -391,7 +391,7 @@
             </div>
           </div>
 
-          <div class="filter-row-3">
+          <div class="filter-row-2">
             <div>
               <label for="hafalJuzFilter">Juz (1–30)</label>
               <select id="hafalJuzFilter" class="select-clean"></select>
@@ -400,16 +400,10 @@
               <label for="hafalSurahSelect">Surah (1–114)</label>
               <select id="hafalSurahSelect" class="select-clean"></select>
             </div>
-            <div>
-              <label for="hafalPageSelect">Halaman (1–604)</label>
-              <select id="hafalPageSelect" class="select-clean"></select>
-            </div>
           </div>
 
-          <div class="tc-swipe-bar" id="hafalTcSwipeBar" title="Usap / geser layar untuk pindah surah">
-            <button type="button" id="hafalPrevSurahBtn" class="btn-outline-sm">← Surah Sebelum</button>
-            <span>👆 Usap / Geser TC Pindah Surah</span>
-            <button type="button" id="hafalNextSurahBtn" class="btn-outline-sm">Surah Berikut →</button>
+          <div class="tc-swipe-bar" id="hafalTcSwipeBar" title="Usap / geser layar untuk pindah surah" style="justify-content:center;">
+            <span>👆 Usap Kiri (Surah Berikutnya) • Usap Kanan (Surah Sebelumnya)</span>
           </div>
 
           <div class="page-status-bar">
@@ -998,6 +992,8 @@
         }
       },
 
+      fullSurahPageCache: new Map(),
+
       async fetchSurahVerses(surahNum) {
         const num = Number(surahNum) || 1;
         if (this.surahCache.has(num)) return this.surahCache.get(num);
@@ -1017,6 +1013,84 @@
           return list;
         } catch (_) {
           return [{ ayah: 1, arabic: BASMALAH_TEXT, audioUrl: this.buildAudioUrl(num, 1) }];
+        }
+      },
+
+      async fetchFullSurahData(surahNum) {
+        const num = Math.min(114, Math.max(1, Number(surahNum) || 1));
+        if (this.fullSurahPageCache.has(num)) {
+          return { data: this.fullSurahPageCache.get(num), source: "Surah Lengkap" };
+        }
+        const sMeta = this.getSurahMeta(num);
+        try {
+          const [versesRes, transRes] = await Promise.all([
+            fetch(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${num}`),
+            fetch(`https://api.quran.com/api/v4/quran/translations/33?chapter_number=${num}`)
+          ]);
+          if (!versesRes.ok) throw new Error("Gagal memuat surah");
+          const versesJson = await versesRes.json();
+          const transJson = transRes.ok ? await transRes.json() : { translations: [] };
+          const transList = transJson.translations || [];
+          const versesList = [];
+          const versesMap = {};
+
+          (versesJson.verses || []).forEach((v, idx) => {
+            const ayah = Number((v.verse_key || `${num}:${idx + 1}`).split(":")[1]);
+            const vKey = `${num}:${ayah}`;
+            const rawTrans = (transList[idx]?.text || "").replace(/<[^>]*>/g, "");
+            const verseObj = {
+              verseKey: vKey,
+              surahNumber: num,
+              surahName: sMeta.name,
+              surahArabic: sMeta.arabicName,
+              surahMeaning: sMeta.meaning,
+              ayah,
+              arabic: v.text_uthmani || "",
+              translation: rawTrans,
+              audioUrl: this.buildAudioUrl(num, ayah)
+            };
+            versesList.push(verseObj);
+            versesMap[vKey] = verseObj;
+          });
+
+          const surahData = {
+            page: sMeta.startPage,
+            juz: sMeta.juz,
+            juzArabic: JUZ_ARABIC_NAMES[sMeta.juz] || JUZ_ARABIC_NAMES[1],
+            surahNumber: num,
+            surahName: sMeta.name,
+            surahArabic: sMeta.arabicName,
+            versesList,
+            versesMap
+          };
+          this.fullSurahPageCache.set(num, surahData);
+          return { data: surahData, source: "Surah Lengkap" };
+        } catch (_) {
+          const vKey = `${num}:1`;
+          const vObj = {
+            verseKey: vKey,
+            surahNumber: num,
+            surahName: sMeta.name,
+            surahArabic: sMeta.arabicName,
+            surahMeaning: sMeta.meaning,
+            ayah: 1,
+            arabic: BASMALAH_TEXT,
+            translation: "Mode offline — hubungkan internet untuk memuat teks lengkap.",
+            audioUrl: this.buildAudioUrl(num, 1)
+          };
+          return {
+            data: {
+              page: sMeta.startPage,
+              juz: sMeta.juz,
+              juzArabic: JUZ_ARABIC_NAMES[sMeta.juz] || JUZ_ARABIC_NAMES[1],
+              surahNumber: num,
+              surahName: sMeta.name,
+              surahArabic: sMeta.arabicName,
+              versesList: [vObj],
+              versesMap: { [vKey]: vObj }
+            },
+            source: "Offline"
+          };
         }
       }
     };
@@ -1687,8 +1761,8 @@
       lastRead: { surahName: "QS. Al-Baqarah", ayah: 35, page: 6 },
       currentView: "dashboard",
       activeAudioUrl: "",
-      baca: { page: 6, pageData: null, openTajwidKeys: {}, mushafMode: "tajwid", layoutMode: "per_ayah" },
-      menghafal: { page: 6, pageData: null, openTajwidKeys: {}, mushafMode: "tajwid", layoutMode: "per_ayah" },
+      baca: { page: 6, surahNumber: 2, pageData: null, openTajwidKeys: {}, mushafMode: "tajwid", layoutMode: "per_ayah" },
+      menghafal: { page: 6, surahNumber: 2, pageData: null, openTajwidKeys: {}, mushafMode: "tajwid", layoutMode: "per_ayah" },
       tes: {
         gameMode: "chain", difficulty: "mudah", juzNumber: 12, surahNumber: 12, startAyah: 1, endAyah: 35,
         chainLength: 5, durationSec: 120, remainingSec: 120, timerId: null, isPlaying: false,
@@ -1845,6 +1919,10 @@
 
       const prefSel = document.getElementById("settingMushafModeSelect");
       if (prefSel) prefSel.value = bMode;
+
+      const isBacaFull = appState.currentView === "baca" && appState.baca.layoutMode === "full_page";
+      const isHafalFull = appState.currentView === "menghafal" && appState.menghafal.layoutMode === "full_page";
+      document.body.classList.toggle("is-full-page-active", isBacaFull || isHafalFull);
     }
 
     function stopGameTimer() {
@@ -1874,8 +1952,9 @@
         btn.classList.toggle("active", btn.dataset.view === validView);
       });
 
-      if (validView === "baca") await loadBacaPage(appState.baca.page);
-      if (validView === "menghafal") { renderMurojaahHistoryList(); await loadMenghafalPage(appState.menghafal.page); }
+      if (validView === "baca") await loadBacaSurah(appState.baca.surahNumber || 2);
+      if (validView === "menghafal") { renderMurojaahHistoryList(); await loadMenghafalSurah(appState.menghafal.surahNumber || 2); }
+      syncMushafModeButtons();
       if (validView === "tes") await syncTesSetupRange();
       if (validView === "skor") renderSkorView();
       if (validView === "pengaturan") renderPengaturanView();
@@ -1984,19 +2063,14 @@
         juzSelectOptions += `<option value="${j}">Juz ${j}</option>`;
       }
 
-      let pageOptions = "";
-      for (let p = 1; p <= 604; p++) pageOptions += `<option value="${p}">Hal. ${p}</option>`;
-
       const surahOptions = SURAH_INDEX_114.map(
-        (s) => `<option value="${s.number}">${s.number}. ${s.name} (${s.meaning})</option>`
+        (s) => `<option value="${s.number}">Juz ${s.juz} • ${s.number}. ${s.name} (${s.meaning})</option>`
       ).join("");
 
       document.getElementById("bacaJuzFilter").innerHTML = juzFilterOptions;
       document.getElementById("bacaSurahSelect").innerHTML = surahOptions;
-      document.getElementById("bacaPageSelect").innerHTML = pageOptions;
       document.getElementById("hafalJuzFilter").innerHTML = juzFilterOptions;
       document.getElementById("hafalSurahSelect").innerHTML = surahOptions;
-      document.getElementById("hafalPageSelect").innerHTML = pageOptions;
 
       document.getElementById("tesJuzSelect").innerHTML = juzSelectOptions;
       document.getElementById("tesJuzSelect").value = String(appState.tes.juzNumber || 12);
@@ -2007,7 +2081,6 @@
       if (!pageData) return;
       document.getElementById(`${prefix}JuzFilter`).value = String(pageData.juz);
       document.getElementById(`${prefix}SurahSelect`).value = String(pageData.surahNumber);
-      document.getElementById(`${prefix}PageSelect`).value = String(pageData.page);
     }
 
     async function shiftSurahInMode(modePrefix, delta) {
@@ -2015,12 +2088,13 @@
       const currentSurahNum = currentData?.surahNumber || Number(document.getElementById(`${modePrefix}SurahSelect`)?.value) || 1;
       const targetSurah = QuranMushafService.getAdjacentSurah(currentSurahNum, delta);
       if (modePrefix === "baca") {
-        await loadBacaPage(targetSurah.startPage);
+        await loadBacaSurah(targetSurah.number);
         document.getElementById("bacaSurahSelect").value = String(targetSurah.number);
       } else {
-        await loadMenghafalPage(targetSurah.startPage);
+        await loadMenghafalSurah(targetSurah.number);
         document.getElementById("hafalSurahSelect").value = String(targetSurah.number);
       }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function attachSwipeAndTcHandlers(element, onSwipeDelta) {
@@ -2111,12 +2185,30 @@
             shownSurahHeaders.add(verse.surahNumber);
             const showBasmalah = verse.surahNumber !== 1 && verse.surahNumber !== 9;
             const headDiv = document.createElement("div");
-            headDiv.style.margin = "8px 0 12px";
-            headDiv.style.textAlign = "center";
+            headDiv.className = "full-mushaf-surah-banner";
+            headDiv.title = "Ketuk 2x judul surah untuk kembali ke mode Per Ayat";
             headDiv.innerHTML = `
-              <div class="qurancom-surah-arabic quran-text">${verse.surahArabic}</div>
-              ${showBasmalah ? `<div class="qurancom-basmalah quran-text">${formatArabicByMode(BASMALAH_TEXT, activeMushafMode)}</div>` : ""}
+              <div class="qurancom-surah-ornament">
+                <span style="color:var(--brand-blue);font-size:0.95rem;">۞</span>
+                <div class="qurancom-surah-arabic quran-text">${verse.surahArabic}</div>
+                <span style="color:var(--brand-blue);font-size:0.95rem;">۞</span>
+              </div>
+              <div class="qurancom-surah-sub" dir="ltr" style="border-top:1px solid var(--border-light);padding-top:6px;margin-top:6px;">${verse.surahName} • ${verse.surahMeaning}</div>
+              ${showBasmalah ? `<div class="qurancom-basmalah quran-text" style="border-top:1px dashed var(--border-light);padding-top:8px;margin-top:8px;">${formatArabicByMode(BASMALAH_TEXT, activeMushafMode)}</div>` : ""}
             `;
+            headDiv.addEventListener("dblclick", () => {
+              if (isMurojaah) {
+                appState.menghafal.layoutMode = "per_ayah";
+                saveState();
+                syncMushafModeButtons();
+                renderMenghafalView();
+              } else {
+                appState.baca.layoutMode = "per_ayah";
+                saveState();
+                syncMushafModeButtons();
+                renderBacaPerAyahView();
+              }
+            });
             sheet.appendChild(headDiv);
           }
 
@@ -2259,19 +2351,21 @@
       });
     }
 
-    async function loadBacaPage(pageNum) {
-      const safePage = Math.min(604, Math.max(1, Number(pageNum) || 6));
-      appState.baca.page = safePage;
-      document.getElementById("bacaStatusInfo").textContent = `Memuat Hal. ${safePage}...`;
+    async function loadBacaSurah(surahNum) {
+      const safeSurah = Math.min(114, Math.max(1, Number(surahNum) || 2));
+      appState.baca.surahNumber = safeSurah;
+      const meta = QuranMushafService.getSurahMeta(safeSurah);
+      appState.baca.page = meta.startPage;
+      document.getElementById("bacaStatusInfo").textContent = `Memuat ${meta.name}...`;
 
-      const res = await QuranMushafService.fetchMushafPage(safePage);
+      const res = await QuranMushafService.fetchFullSurahData(safeSurah);
       appState.baca.pageData = res.data;
       syncMushafModeButtons();
-      document.getElementById("bacaStatusInfo").textContent = `Hal. ${res.data.page} • Juz ${res.data.juz} • ${res.data.surahName}`;
+      document.getElementById("bacaStatusInfo").textContent = `Juz ${res.data.juz} • ${res.data.surahName} (${meta.ayahCount} Ayat)`;
 
       const firstVerse = res.data.versesList?.[0];
       if (firstVerse) {
-        appState.lastRead = { surahName: firstVerse.surahName, ayah: firstVerse.ayah, page: res.data.page };
+        appState.lastRead = { surahName: firstVerse.surahName, ayah: firstVerse.ayah, page: meta.startPage };
         saveState();
         refreshHeaderAndDashboard();
       }
@@ -2290,15 +2384,17 @@
       });
     }
 
-    async function loadMenghafalPage(pageNum) {
-      const safePage = Math.min(604, Math.max(1, Number(pageNum) || 6));
-      appState.menghafal.page = safePage;
-      document.getElementById("hafalStatusInfo").textContent = `Memuat Hal. ${safePage}...`;
+    async function loadMenghafalSurah(surahNum) {
+      const safeSurah = Math.min(114, Math.max(1, Number(surahNum) || 2));
+      appState.menghafal.surahNumber = safeSurah;
+      const meta = QuranMushafService.getSurahMeta(safeSurah);
+      appState.menghafal.page = meta.startPage;
+      document.getElementById("hafalStatusInfo").textContent = `Memuat ${meta.name}...`;
 
-      const res = await QuranMushafService.fetchMushafPage(safePage);
+      const res = await QuranMushafService.fetchFullSurahData(safeSurah);
       appState.menghafal.pageData = res.data;
       syncMushafModeButtons();
-      document.getElementById("hafalStatusInfo").textContent = `Hal. ${res.data.page} • ${res.data.surahName} • Klik ayat untuk tandai hafal`;
+      document.getElementById("hafalStatusInfo").textContent = `Juz ${res.data.juz} • ${res.data.surahName} (${meta.ayahCount} Ayat) • Klik ayat untuk tandai hafal`;
       syncSelectorsWithPage("hafal", res.data);
       renderMenghafalView();
     }
@@ -2994,11 +3090,6 @@
         });
       });
 
-      document.getElementById("bacaPrevSurahBtn").addEventListener("click", () => shiftSurahInMode("baca", -1));
-      document.getElementById("bacaNextSurahBtn").addEventListener("click", () => shiftSurahInMode("baca", 1));
-      document.getElementById("hafalPrevSurahBtn").addEventListener("click", () => shiftSurahInMode("hafal", -1));
-      document.getElementById("hafalNextSurahBtn").addEventListener("click", () => shiftSurahInMode("hafal", 1));
-
       attachSwipeAndTcHandlers(document.getElementById("bacaAyahFeed"), (delta) => shiftSurahInMode("baca", delta));
       attachSwipeAndTcHandlers(document.getElementById("bacaTcSwipeBar"), (delta) => shiftSurahInMode("baca", delta));
       attachSwipeAndTcHandlers(document.getElementById("murojaahAyahFeed"), (delta) => shiftSurahInMode("hafal", delta));
@@ -3015,24 +3106,26 @@
       });
 
       document.getElementById("bacaJuzFilter").addEventListener("change", async (e) => {
-        if (e.target.value === "all") return;
-        const found = SURAH_INDEX_114.find((s) => String(s.juz) === e.target.value);
-        if (found) await loadBacaPage(found.startPage);
+        const val = e.target.value;
+        const surahSel = document.getElementById("bacaSurahSelect");
+        const list = val === "all" ? SURAH_INDEX_114 : QuranMushafService.getSurahsInJuz(Number(val));
+        surahSel.innerHTML = list.map((s) => `<option value="${s.number}">Juz ${s.juz} • ${s.number}. ${s.name} (${s.meaning})</option>`).join("");
+        if (list[0]) await loadBacaSurah(list[0].number);
       });
       document.getElementById("bacaSurahSelect").addEventListener("change", async (e) => {
-        await loadBacaPage(QuranMushafService.getSurahMeta(Number(e.target.value)).startPage);
+        await loadBacaSurah(Number(e.target.value));
       });
-      document.getElementById("bacaPageSelect").addEventListener("change", async (e) => await loadBacaPage(Number(e.target.value)));
 
       document.getElementById("hafalJuzFilter").addEventListener("change", async (e) => {
-        if (e.target.value === "all") return;
-        const found = SURAH_INDEX_114.find((s) => String(s.juz) === e.target.value);
-        if (found) await loadMenghafalPage(found.startPage);
+        const val = e.target.value;
+        const surahSel = document.getElementById("hafalSurahSelect");
+        const list = val === "all" ? SURAH_INDEX_114 : QuranMushafService.getSurahsInJuz(Number(val));
+        surahSel.innerHTML = list.map((s) => `<option value="${s.number}">Juz ${s.juz} • ${s.number}. ${s.name} (${s.meaning})</option>`).join("");
+        if (list[0]) await loadMenghafalSurah(list[0].number);
       });
       document.getElementById("hafalSurahSelect").addEventListener("change", async (e) => {
-        await loadMenghafalPage(QuranMushafService.getSurahMeta(Number(e.target.value)).startPage);
+        await loadMenghafalSurah(Number(e.target.value));
       });
-      document.getElementById("hafalPageSelect").addEventListener("change", async (e) => await loadMenghafalPage(Number(e.target.value)));
 
       document.getElementById("tesJuzSelect").addEventListener("change", async (e) => {
         const juzVal = Number(e.target.value) || 1;
@@ -3125,7 +3218,7 @@
       bindEvents();
       refreshHeaderAndDashboard();
 
-      await Promise.all([loadBacaPage(appState.baca.page), loadMenghafalPage(appState.menghafal.page), syncTesSetupRange()]);
+      await Promise.all([loadBacaSurah(appState.baca.surahNumber), loadMenghafalSurah(appState.menghafal.surahNumber), syncTesSetupRange()]);
       renderSkorView();
       renderPengaturanView();
     }
