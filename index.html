@@ -3211,31 +3211,25 @@ function renderCurrentQuestion() {
       renderCurrentQuestion();
     };
 
-  } else {
+ } else {
 
-    // ==========================================
-    // MODE RANGKAIAN AYAT
-    // ==========================================
+  // MODE RANGKAIAN AYAT
+  // Identitas mengikuti ayat Arab yang terlihat jelas
+  const ayatSoal = q.anchorVerse;
 
-    const activeCont =
-      q.continuations[q.activeContIndex] || q.continuations[0];
+  document.getElementById("tesCardSurahTitle").textContent =
+    `${ayatSoal.surahNumber} ${ayatSoal.surahShortLabel || q.surahShortLabel}`;
 
-    // Identitas mengikuti ayat lanjutan yang sedang dikerjakan
-    document.getElementById("tesCardSurahTitle").textContent =
-      activeCont.surahShortLabel || q.surahShortLabel;
+  document.getElementById("tesCardAyahLabel").textContent =
+    `✦ Ayat ${ayatSoal.ayah}`;
 
-    document.getElementById("tesCardAyahLabel").textContent =
-      `✦ Ayat ${activeCont.ayah}`;
+  const clearAnchor = document.createElement("span");
+  clearAnchor.className = "mushaf-clear-verse-inline";
 
-    // Ayat pembuka
-    const clearAnchor = document.createElement("span");
-    clearAnchor.className = "mushaf-clear-verse-inline";
+  clearAnchor.innerHTML =
+    `${formatArabicByMode(q.anchorVerse.arabic, appState.baca.mushafMode)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.anchorVerse.ayah)}﴾</span> `;
 
-    clearAnchor.innerHTML =
-      `${formatArabicByMode(q.anchorVerse.arabic, appState.baca.mushafMode)} <span class="mushaf-verse-num-mark">﴿${QuranMushafService.toArabicDigits(q.anchorVerse.ayah)}﴾</span> `;
-
-    body.appendChild(clearAnchor);
-
+  body.appendChild(clearAnchor);
     // Daftar ayat lanjutan
     q.continuations.forEach((cont, cIdx) => {
 
