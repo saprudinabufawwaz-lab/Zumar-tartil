@@ -2240,17 +2240,22 @@
           }
         });
 
-        topFloatBar.querySelector(".fp-prev-page-btn").addEventListener("click", async () => {
-          if (pageData.page <= 1) return;
-          if (isMurojaah) await loadMenghafalMushafPage(pageData.page - 1);
-          else await loadBacaMushafPage(pageData.page - 1);
-        });
-
-        topFloatBar.querySelector(".fp-next-page-btn").addEventListener("click", async () => {
-          if (pageData.page >= 604) return;
-          if (isMurojaah) await loadMenghafalMushafPage(pageData.page + 1);
-          else await loadBacaMushafPage(pageData.page + 1);
-        });
+       if (layoutMode === "full_page") {
+        const topFloatBar = document.createElement("div");
+        topFloatBar.className = "full-page-floating-bar";
+        topFloatBar.innerHTML = `
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:0.75rem;font-weight:800;">Hal. ${pageData.page} • Juz ${pageData.juz}</span>
+            <span style="font-size:0.68rem;color:var(--text-muted);font-weight:600;">(Usap kiri/kanan pindah hal)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="display-mode-toggle">
+              <button type="button" class="display-mode-btn fp-switch-ayat-btn">Per Ayat</button>
+              <button type="button" class="display-mode-btn active">Full Halaman</button>
+            </div>
+            <button type="button" class="btn-outline-sm fp-toggle-tajwid-btn">${activeMushafMode === "tajwid" ? "Default" : "Tajwid"}</button>
+          </div>
+        `;
 
         containerEl.appendChild(topFloatBar);
 
@@ -3188,10 +3193,37 @@
         });
       });
 
-      attachSwipeAndTcHandlers(document.getElementById("bacaAyahFeed"), (delta) => shiftSurahInMode("baca", delta));
-      attachSwipeAndTcHandlers(document.getElementById("bacaTcSwipeBar"), (delta) => shiftSurahInMode("baca", delta));
-      attachSwipeAndTcHandlers(document.getElementById("murojaahAyahFeed"), (delta) => shiftSurahInMode("hafal", delta));
-      attachSwipeAndTcHandlers(document.getElementById("hafalTcSwipeBar"), (delta) => shiftSurahInMode("hafal", delta));
+   attachSwipeAndTcHandlers(document.getElementById("bacaAyahFeed"), async (delta) => {
+        if (appState.baca.layoutMode === "full_page") {
+          const targetPage = appState.baca.page + delta;
+          if (targetPage >= 1 && targetPage <= 604) {
+            await loadBacaMushafPage(targetPage);
+          }
+          return; // Matikan perpindahan surah saat mode full halaman
+        }
+        shiftSurahInMode("baca", delta);
+      });
+
+      attachSwipeAndTcHandlers(document.getElementById("bacaTcSwipeBar"), (delta) => {
+        if (appState.baca.layoutMode === "full_page") return;
+        shiftSurahInMode("baca", delta);
+      });
+
+      attachSwipeAndTcHandlers(document.getElementById("murojaahAyahFeed"), async (delta) => {
+        if (appState.menghafal.layoutMode === "full_page") {
+          const targetPage = appState.menghafal.page + delta;
+          if (targetPage >= 1 && targetPage <= 604) {
+            await loadMenghafalMushafPage(targetPage);
+          }
+          return; // Matikan perpindahan surah saat mode full halaman
+        }
+        shiftSurahInMode("hafal", delta);
+      });
+
+      attachSwipeAndTcHandlers(document.getElementById("hafalTcSwipeBar"), (delta) => {
+        if (appState.menghafal.layoutMode === "full_page") return;
+        shiftSurahInMode("hafal", delta);
+      });
 
       document.getElementById("settingMushafModeSelect").addEventListener("change", (e) => {
         const chosen = e.target.value === "default" ? "default" : "tajwid";
