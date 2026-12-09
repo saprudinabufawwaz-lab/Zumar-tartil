@@ -2193,14 +2193,13 @@
       const activeMushafMode = mushafMode || "tajwid";
       const isMurojaah = mode === "murojaah";
 
-      if (layoutMode === "full_page") {
+       if (layoutMode === "full_page") {
         const topFloatBar = document.createElement("div");
         topFloatBar.className = "full-page-floating-bar";
         topFloatBar.innerHTML = `
           <div style="display:flex;align-items:center;gap:6px;">
-            <button type="button" class="btn-outline-sm fp-prev-page-btn" ${pageData.page <= 1 ? "disabled" : ""}>← Hal</button>
             <span style="font-size:0.75rem;font-weight:800;">Hal. ${pageData.page} • Juz ${pageData.juz}</span>
-            <button type="button" class="btn-outline-sm fp-next-page-btn" ${pageData.page >= 604 ? "disabled" : ""}>Hal →</button>
+            <span style="font-size:0.68rem;color:var(--text-muted);font-weight:600;">(Usap kiri/kanan pindah hal)</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
             <div class="display-mode-toggle">
@@ -2239,23 +2238,6 @@
             renderBacaPerAyahView();
           }
         });
-
-       if (layoutMode === "full_page") {
-        const topFloatBar = document.createElement("div");
-        topFloatBar.className = "full-page-floating-bar";
-        topFloatBar.innerHTML = `
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span style="font-size:0.75rem;font-weight:800;">Hal. ${pageData.page} • Juz ${pageData.juz}</span>
-            <span style="font-size:0.68rem;color:var(--text-muted);font-weight:600;">(Usap kiri/kanan pindah hal)</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <div class="display-mode-toggle">
-              <button type="button" class="display-mode-btn fp-switch-ayat-btn">Per Ayat</button>
-              <button type="button" class="display-mode-btn active">Full Halaman</button>
-            </div>
-            <button type="button" class="btn-outline-sm fp-toggle-tajwid-btn">${activeMushafMode === "tajwid" ? "Default" : "Tajwid"}</button>
-          </div>
-        `;
 
         containerEl.appendChild(topFloatBar);
 
