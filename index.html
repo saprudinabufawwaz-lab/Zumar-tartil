@@ -432,7 +432,7 @@
         <div id="tesSetupPanel" class="info-card full-card">
           <div class="card-header-flex">
             <div>
-              <span class="mini-kicker">Game Murojaah • Smart Tartil Voice & Strict Tajwid</span>
+              <span class="mini-kicker">Game Murojaah • Smart Tartil Voice • Pengenalan Bacaan Fleksibel</span>
               <h2 class="section-heading">Game Sambung & Rangkaian Ayat</h2>
             </div>
             <span class="pill-soft-blue" id="tesEngineBadge">🎙️ Smart Arabic Voice</span>
@@ -1372,6 +1372,11 @@
       checkStrictHarakatMadTajwid(spokenRaw, targetArabic) {
         const issues = [];
         const hasSpokenMarks = /[\u064B-\u065F\u0670]/.test(spokenRaw || "");
+        // Browser speech recognition umumnya mengembalikan teks Arab tanpa harakat.
+        // Jangan menyimpulkan kesalahan mad/tajwid dari teks polos tersebut.
+        if (!hasSpokenMarks) {
+          return { strictFailed: false, issues: [] };
+        }
 
         const targetMadCount = (targetArabic.match(/[آا]ٓ|[\u064E][\u0627\u0649\u0670]|[\u064F]\u0648|[\u0650]\u064A/g) || []).length;
         const spokenMadCount = (spokenRaw.match(/[آا]ٓ|[\u064E][\u0627\u0649\u0670]|[\u064F]\u0648|[\u0650]\u064A/g) || []).length;
@@ -1516,67 +1521,100 @@
         this.isListening = false;
       },
 
-      similarityScore(spoken, target) {
+      // Pencocokan berurutan yang toleran terhadap kata terlewat / salah transkripsi.
+      // Transkripsi Web Speech API bukan alat ukur harakat atau tajwid.
+      alignWords(spoken, target) {
         const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
         const tWords = this.normalizeArabic(target).split(" ").filter(Boolean);
-        if (!tWords.length || !sWords.length) return 0;
+        const n = tWords.length;
+        const m = sWords.length;
+        const gapTarget = 0.82;
+        const gapSpoken = 0.48;
+        const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+        const back = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(""));
 
-        const used = new Set();
-        let matchedPoints = 0;
+        for (let i = 1; i <= n; i++) { dp[i][0] = i * gapTarget; back[i][0] = "target"; }
+        for (let j = 1; j <= m; j++) { dp[0][j] = j * gapSpoken; back[0][j] = "spoken"; }
 
-        tWords.forEach((tw) => {
-          let bestIdx = -1;
-          let bestScore = 0;
-          sWords.forEach((sw, idx) => {
-            if (used.has(idx)) return;
-            const sc = this.wordSimilarity(sw, tw);
-            if (this.isWordPhoneticMatch(sw, tw) && sc > bestScore) {
-              bestScore = sc;
-              bestIdx = idx;
-            }
-          });
-          if (bestIdx !== -1) {
-            used.add(bestIdx);
-            matchedPoints += bestScore;
+        for (let i = 1; i <= n; i++) {
+          for (let j = 1; j <= m; j++) {
+            const sim = this.wordSimilarity(sWords[j - 1], tWords[i - 1]);
+            const canMatch = this.isWordPhoneticMatch(sWords[j - 1], tWords[i - 1]);
+            const subCost = canMatch ? (1 - sim) * 0.72 : 1.05;
+            const choices = [
+              { cost: dp[i - 1][j - 1] + subCost, step: "pair" },
+              { cost: dp[i - 1][j] + gapTarget, step: "target" },
+              { cost: dp[i][j - 1] + gapSpoken, step: "spoken" }
+            ];
+            choices.sort((a, b) => a.cost - b.cost);
+            dp[i][j] = choices[0].cost;
+            back[i][j] = choices[0].step;
           }
-        });
+        }
 
-        const recall = matchedPoints / tWords.length;
-        const extraWrongWords = Math.max(0, sWords.length - used.size);
-        const precisionPenalty = extraWrongWords > 0 ? Math.min(0.3, (extraWrongWords / Math.max(tWords.length, sWords.length)) * 0.45) : 0;
-        return Math.max(0, recall - precisionPenalty);
+        const targetMatches = new Array(n).fill(null);
+        let i = n;
+        let j = m;
+        while (i > 0 || j > 0) {
+          const step = back[i][j];
+          if (step === "pair" && i > 0 && j > 0) {
+            const sim = this.wordSimilarity(sWords[j - 1], tWords[i - 1]);
+            if (this.isWordPhoneticMatch(sWords[j - 1], tWords[i - 1])) {
+              targetMatches[i - 1] = { spokenIndex: j - 1, score: sim };
+            }
+            i--; j--;
+          } else if (step === "target" && i > 0) {
+            i--;
+          } else if (step === "spoken" && j > 0) {
+            j--;
+          } else {
+            break;
+          }
+        }
+
+        const matched = targetMatches.filter(Boolean);
+        const recall = n ? matched.reduce((sum, item) => sum + item.score, 0) / n : 0;
+        const extras = Math.max(0, m - matched.length);
+        const extraPenalty = n ? Math.min(0.16, (extras / Math.max(n, m, 1)) * 0.22) : 0;
+        return {
+          spokenWords: sWords,
+          targetWords: tWords,
+          targetMatches,
+          matchedCount: matched.length,
+          score: Math.max(0, recall - extraPenalty)
+        };
+      },
+
+      similarityScore(spoken, target) {
+        return this.alignWords(spoken, target).score;
       },
 
       evaluateWords(spoken, target, strictIssues = []) {
-        const sWords = this.normalizeArabic(spoken).split(" ").filter(Boolean);
+        const alignment = this.alignWords(spoken, target);
         const rawTargetWords = (target || "").split(/\s+/).filter(Boolean);
-        const usedIndices = new Set();
-        const hasStrictError = strictIssues.length > 0;
-
-        return rawTargetWords.map((w) => {
-          const normW = this.normalizeArabic(w);
-          if (!normW) return { word: w, isWrong: false, reason: "" };
-
-          let bestIdx = -1;
-          let bestScore = 0;
-          for (let i = 0; i < sWords.length; i++) {
-            if (usedIndices.has(i)) continue;
-            const sc = this.wordSimilarity(sWords[i], normW);
-            if (this.isWordPhoneticMatch(sWords[i], normW) && sc > bestScore) {
-              bestScore = sc;
-              bestIdx = i;
-            }
-          }
-
-          if (bestIdx !== -1) {
-            usedIndices.add(bestIdx);
-            if (hasStrictError) {
-              return { word: w, isWrong: true, reason: strictIssues[0] };
-            }
-            return { word: w, isWrong: false, reason: "" };
-          }
-          return { word: w, isWrong: true, reason: "Lafaz / huruf belum sesuai" };
+        return rawTargetWords.map((word, index) => {
+          const match = alignment.targetMatches[index];
+          return {
+            word,
+            isWrong: !match,
+            reason: match ? "" : "Tidak tertangkap jelas oleh pengenal suara"
+          };
         });
+      },
+
+      getAllowedRecognitionErrors(target) {
+        const count = this.normalizeArabic(target).split(" ").filter(Boolean).length;
+        if (count <= 5) return 1;
+        if (count <= 10) return 2;
+        return Math.min(3, Math.ceil(count * 0.18));
+      },
+
+      isRecognitionAccepted(spoken, target) {
+        const alignment = this.alignWords(spoken, target);
+        const targetCount = alignment.targetWords.length;
+        if (!targetCount || !alignment.spokenWords.length) return false;
+        const missed = targetCount - alignment.matchedCount;
+        return missed <= this.getAllowedRecognitionErrors(target) && alignment.score >= 0.72;
       }
     };
 
@@ -2193,7 +2231,7 @@
       const activeMushafMode = mushafMode || "tajwid";
       const isMurojaah = mode === "murojaah";
 
-       if (layoutMode === "full_page") {
+      if (layoutMode === "full_page") {
         const topFloatBar = document.createElement("div");
         topFloatBar.className = "full-page-floating-bar";
         topFloatBar.innerHTML = `
@@ -2819,8 +2857,7 @@
         const strictCheck = QuranSpeechEngine.checkStrictHarakatMadTajwid(spokenText, q.targetNextVerse.arabic);
         const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, q.targetNextVerse.arabic, strictCheck.issues);
         const matchRatio = QuranSpeechEngine.similarityScore(spokenText, q.targetNextVerse.arabic);
-        const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-        const isCorrect = !strictCheck.strictFailed && wordsEval.length > 0 && correctWords === wordsEval.length && matchRatio >= 0.72;
+        const isCorrect = QuranSpeechEngine.isRecognitionAccepted(spokenText, q.targetNextVerse.arabic);
 
         q.wordsEval = wordsEval;
         q.isCorrect = isCorrect;
@@ -2843,8 +2880,7 @@
       const strictCheck = QuranSpeechEngine.checkStrictHarakatMadTajwid(spokenText, cont.arabic);
       const wordsEval = QuranSpeechEngine.evaluateWords(spokenText, cont.arabic, strictCheck.issues);
       const matchRatio = QuranSpeechEngine.similarityScore(spokenText, cont.arabic);
-      const correctWords = wordsEval.filter((w) => !w.isWrong).length;
-      const isClean = !strictCheck.strictFailed && wordsEval.length > 0 && correctWords === wordsEval.length && matchRatio >= 0.72;
+      const isClean = QuranSpeechEngine.isRecognitionAccepted(spokenText, cont.arabic);
 
       cont.wordsEval = wordsEval;
       cont.status = "done";
@@ -2919,8 +2955,12 @@
       const pct = Math.round(matchRatio * 100);
       const spokenWordCount = QuranSpeechEngine.normalizeArabic(combinedLive).split(" ").filter(Boolean).length;
       const targetWordCount = QuranSpeechEngine.normalizeArabic(targetArabic).split(" ").filter(Boolean).length;
+      const minAutoWords = Math.max(
+        1,
+        targetWordCount - QuranSpeechEngine.getAllowedRecognitionErrors(targetArabic)
+      );
 
-      if (matchRatio >= 0.75 && !strictCheck.strictFailed) {
+      if (matchRatio >= 0.72 && spokenWordCount >= minAutoWords) {
         if (hintEl) hintEl.textContent = `✓ Ayat terbaca (${pct}%) — mengunci jawaban...`;
         autoAdvanceLockTimer = setTimeout(() => {
           commitEvaluatedSpokenInput(combinedLive);
@@ -2928,17 +2968,17 @@
         return;
       }
 
-      if (isFinalChunk && spokenWordCount >= Math.max(2, Math.min(targetWordCount, 3))) {
-        if (hintEl) hintEl.textContent = `✗ Ada catatan harakat/mad/tajwid/lafaz — mengevaluasi...`;
+      if (isFinalChunk && spokenWordCount >= minAutoWords) {
+        if (hintEl) hintEl.textContent = `Mengevaluasi kecocokan bacaan...`;
         utteranceIdleJudgeTimer = setTimeout(() => {
           commitEvaluatedSpokenInput(combinedLive);
         }, 650);
       } else {
         if (hintEl) {
-          hintEl.textContent = `Mendengar (${pct}%) • Selesaikan ayat atau jeda 1,8 detik untuk evaluasi`;
+          hintEl.textContent = `Mendengar (${pct}%) • Lanjutkan bacaan sampai selesai, atau tekan tombol selesai`;
         }
         utteranceIdleJudgeTimer = setTimeout(() => {
-          if (spokenWordCount >= 1 && !isCommittingVerse) {
+          if (spokenWordCount >= minAutoWords && !isCommittingVerse) {
             commitEvaluatedSpokenInput(combinedLive);
           }
         }, 1850);
