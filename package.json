@@ -1,0 +1,16 @@
+{
+  "name": "az-zumar",
+  "version": "1.0.0",
+  "description": "Paket ini berisi: - `index.html`: dashboard awal Super Admin Az Zumar tanpa sidebar kiri. - `modules/zumar-smart-tartil/`: aplikasi Zumar Tartil asli yang ditempatkan sebagai modul.   - Fungsi internal modul dipertahankan; hanya judul dokumen dan judul topbar diubah menjadi Zumar Smart Tartil.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@quran.ws/engine": "^0.11.0"
+  }
+}

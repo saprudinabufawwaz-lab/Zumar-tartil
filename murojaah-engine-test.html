@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uji Mushaf - Az Zumar</title>
+  <style>
+   
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Arial, sans-serif;
+  background: #f3f0e8;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.reader {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+}
+
+.reader-info {
+  width: 100%;
+  max-width: 480px;
+  min-height: 28px;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  color: #14243d;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.page-container {
+  position: relative;
+  width: min(100%, calc((100dvh - 76px) * 0.707));
+  aspect-ratio: 0.707 / 1;
+  max-height: calc(100dvh - 76px);
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 24px #0002;
+}
+
+#mushaf {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  touch-action: pan-y;
+  z-index: 1;
+}
+
+
+#surahHeaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.surah-header-auto {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.page-indicator {
+  padding: 8px;
+  color: #526070;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* Tampilan HP */
+@media (max-width: 599px) {
+  .reader {
+    padding: 5px 8px;
+  }
+
+  .reader-info {
+    max-width: 100%;
+    min-height: 26px;
+  }
+
+  .page-container {
+    width: min(100%, calc((100dvh - 66px) * 0.707));
+    max-height: calc(100dvh - 66px);
+  }
+
+  .page-indicator {
+    padding: 6px;
+  }
+}
+
+/* Tampilan tablet dan desktop */
+@media (min-width: 600px) {
+  .reader {
+    padding: 10px;
+  }
+
+  .reader-info {
+    max-width: 480px;
+  }
+
+  .page-container {
+    width: min(480px, calc((100dvh - 76px) * 0.707));
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <main class="reader">
+    <div class="reader-info">
+      <span>AZ ZUMAR</span>
+      <span id="status">Memuat Mushaf...</span>
+    </div>
+
+ <div class="page-container">
+  <canvas id="mushaf"></canvas>
+<div id="surahHeaders"></div>
+
+  <img
+    src="./assets/mushaf/page-frame-qalon.svg"
+    class="page-frame"
+    alt=""
+  >
+</div>
+
+    <div class="page-indicator">
+      <span id="pageNumber">1 / 604</span>
+    </div>
+  </main>
+
+<script type="module">
+import {
+  QvpEngine,
+  CanvasRenderer,
+  wasmUrl
+} from "./node_modules/@quran.ws/engine/web/index.mjs";
+
+const canvas = document.getElementById("mushaf");
+const status = document.getElementById("status");
+
+const PAGE_URL =
+  "https://cdn.quran.ws/qvp/v0.5.0/";
+
+const ORNAMENT_URL =
+  PAGE_URL + "ornaments.qvo";
+
+let engine;
+let renderer;
+let ornaments;
+let page;
+let pageNumber = 1;
+let view = { scale: 1, offsetX: 0, offsetY: 0 };
+let busy = false;
+
+const ctx = canvas.getContext("2d");
+
+async function fetchBytes(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Gagal memuat: " + url);
+  }
+
+  return response.arrayBuffer();
+}
+
+async function initialize() {
+  status.textContent = "Menyiapkan Mushaf...";
+
+  const wasmBytes = await fetchBytes(wasmUrl);
+  engine = await QvpEngine.init(wasmBytes);
+
+  renderer = new CanvasRenderer(canvas);
+
+ const ornamentBytes = new Uint8Array(
+  await fetchBytes(ORNAMENT_URL)
+);
+ornaments = engine.loadOrnaments(ornamentBytes);
+window.mushafOrnaments = ornaments;
+console.log(
+  "Semua jenis ornamen:",
+  [...new Set(ornaments.list.map(o => o.kind))]
+);
+
+console.log(
+  "Semua gaya:",
+  [...new Set(ornaments.list.map(o => o.style))]
+);
+  await loadMushafPage(1);
+}
+
+async function loadMushafPage(number) {
+  if (busy || number < 1 || number > 604) return;
+
+  busy = true;
+  status.textContent = "Memuat halaman " + number + "...";
+
+  try {
+   const bytes = new Uint8Array(
+  await fetchBytes(
+    PAGE_URL + String(number).padStart(3,"0") + ".qvp"
+  )
+);
+const newPage = engine.loadPage(bytes);
+
+    if (!newPage) {
+      throw new Error("Data halaman tidak valid.");
+    }
+
+   const ayahMarker = ornaments.find(
+  "ayah_mark",
+  "font-003-regular"
+);
+
+if (!ayahMarker) {
+  throw new Error("Ornamen penanda ayat tidak ditemukan.");
+}
+
+const dressResult = newPage.dress(ornaments, {
+  ayahMark: ayahMarker
+});
+
+if (!dressResult) {
+  throw new Error("Penanda ayat tidak dapat dipasang.");
+}
+
+    if (page) page.free();
+    page = newPage;
+    pageNumber = number;
+
+    renderPage();
+
+    status.textContent = "Halaman " + pageNumber;
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Error: " + error.message;
+  } finally {
+    busy = false;
+  }
+}
+
+function renderSurahHeaders() {
+  const container = document.getElementById("surahHeaders");
+  container.innerHTML = "";
+
+  if (!page) return;
+
+  const headers = page.surahHeadersView();
+
+  headers.forEach(header => {
+    const image = document.createElement("img");
+
+    image.src = "./assets/mushaf/surah-header-qalon.svg";
+    image.className = "surah-header-auto";
+
+    const width = container.clientWidth;
+    const height = width * 100 / 863.429;
+
+    const titleCenterY = (header.titleY0 + header.titleY1) / 2;
+
+    image.style.left = "0px";
+    image.style.top = `${titleCenterY - (50.1429 / 100) * height}px`;
+    image.style.width = `${width}px`;
+    image.style.height = `${height}px`;
+
+    container.appendChild(image);
+  });
+}
+function renderPage() {
+  if (!page) return;
+
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const dpr = Math.max(2, window.devicePixelRatio || 1);
+
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+
+  page.layout({
+    viewportW: width,
+    viewportH: height,
+    fillHeight: true
+  });
+
+  const fitted = page.dressView(0, width);
+
+ view = fitted.view;
+
+renderer.draw(page, view, dpr);
+
+renderSurahHeaders();
+}
+
+let startX = 0;
+let startY = 0;
+let startTime = 0;
+
+canvas.addEventListener("touchstart", event => {
+  const touch = event.changedTouches[0];
+
+  startX = touch.clientX;
+  startY = touch.clientY;
+  startTime = performance.now();
+}, { passive: true });
+
+canvas.addEventListener("touchend", event => {
+  const touch = event.changedTouches[0];
+
+  const dx = touch.clientX - startX;
+  const dy = touch.clientY - startY;
+  const duration = Math.max(1, performance.now() - startTime);
+
+  const vx = dx / duration;
+  const vy = dy / duration;
+
+  const turns = engine.swipePages(dx, dy, vx, vy);
+
+  if (turns !== 0) {
+    loadMushafPage(
+      Math.max(1, Math.min(604, pageNumber + turns))
+    );
+  }
+}, { passive: true });
+
+window.addEventListener("resize", () => {
+  if (page) renderPage();
+});
+
+initialize().catch(error => {
+  console.error(error);
+  status.textContent = "Gagal memuat Mushaf: " + error.message;
+});
+</script>
+</body>
+</html>
