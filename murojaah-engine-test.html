@@ -306,13 +306,18 @@ function renderPage() {
 
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
+const layoutSpec = {
+  viewportW: width,
+  viewportH: height,
+  fillHeight: true
+};
 
-  page.layout({
-    viewportW: width,
-    viewportH: height,
-    fillHeight: true
-  });
-
+console.log("ANALISIS LAYOUT:", {
+  grid: page.grid,
+  printedHeight: page.layoutPrintedHeight(layoutSpec),
+  wastedFraction: page.layoutWastedFraction(layoutSpec)
+});
+page.layout(layoutSpec);
   const fitted = page.dressView(0, width);
 console.log("DIAGNOSTIK MUSHAF:", {
   layar: {
