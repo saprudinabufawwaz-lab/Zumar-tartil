@@ -133,7 +133,36 @@ body {
     max-height: calc(100dvh - 76px);
   }
 }
+.page-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 12px 20px;
+  flex-shrink: 0;
+}
 
+.page-navigation button {
+  border: 1px solid #c9b98f;
+  background: #14243d;
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.page-navigation button:hover {
+  background: #243d60;
+}
+
+.page-navigation button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
   </style>
 </head>
 <body>
@@ -153,7 +182,15 @@ body {
     alt=""
   >
 </div>
+<div class="page-navigation">
+  <button id="prevPageBtn" type="button">
+    &#8592; Sebelumnya
+  </button>
 
+  <button id="nextPageBtn" type="button">
+    Berikutnya &#8594;
+  </button>
+</div>
 
   </main>
 
@@ -256,6 +293,8 @@ if (!dressResult) {
     if (page) page.free();
     page = newPage;
     pageNumber = number;
+    prevPageBtn.disabled = pageNumber <= 1;
+nextPageBtn.disabled = pageNumber >= 604;
 
     renderPage();
 
@@ -396,6 +435,18 @@ canvas.addEventListener("touchstart", event => {
 }, { passive: true });
 
 canvas.addEventListener("touchend", event => {
+  const prevPageBtn = document.getElementById("prevPageBtn");
+const nextPageBtn = document.getElementById("nextPageBtn");
+
+prevPageBtn.addEventListener("click", () => {
+  if (busy || pageNumber <= 1) return;
+  loadMushafPage(pageNumber - 1);
+});
+
+nextPageBtn.addEventListener("click", () => {
+  if (busy || pageNumber >= 604) return;
+  loadMushafPage(pageNumber + 1);
+});
   const touch = event.changedTouches[0];
 
   const dx = touch.clientX - startX;
@@ -411,6 +462,7 @@ canvas.addEventListener("touchend", event => {
     loadMushafPage(
       Math.max(1, Math.min(604, pageNumber + turns))
     );
+    
   }
 }, { passive: true });
 
