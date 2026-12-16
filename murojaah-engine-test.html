@@ -50,9 +50,9 @@ body {
 
 .page-container {
   position: relative;
-  width: min(100%, calc((100dvh - 44px) * 0.707));
-  aspect-ratio: 0.707 / 1;
-  max-height: calc(100dvh - 44px);
+  width: min(480px, calc((100dvh - 76px) * 0.707));
+  height: auto;
+  aspect-ratio: auto;
   flex: 0 0 auto;
   overflow: hidden;
   background: #fff;
@@ -128,11 +128,12 @@ body {
     max-width: 480px;
   }
 
-  .page-container {
-    width: min(480px, calc((100dvh - 76px) * 0.707));
-    max-height: calc(100dvh - 76px);
-  }
+.page-container {
+  width: min(480px, calc((100dvh - 76px) * 0.707));
+  height: calc(min(480px, calc((100dvh - 76px) * 0.707)) / 0.707);
+  max-height: none;
 }
+
 .page-navigation {
   display: flex;
   justify-content: center;
