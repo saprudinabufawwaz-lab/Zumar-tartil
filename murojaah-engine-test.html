@@ -312,7 +312,12 @@ function renderPage() {
   });
 
   const fitted = page.dressView(0, width);
-
+console.log("UKURAN CANVAS:", {
+  canvasWidth: width,
+  canvasHeight: height,
+  qvpWidth: fitted.width,
+  qvpHeight: fitted.height
+});
  view = fitted.view;
 
 renderer.draw(page, view, dpr);
