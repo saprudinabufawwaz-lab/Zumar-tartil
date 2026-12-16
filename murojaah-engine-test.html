@@ -317,7 +317,16 @@ console.log("ANALISIS LAYOUT:", {
   printedHeight: page.layoutPrintedHeight(layoutSpec),
   wastedFraction: page.layoutWastedFraction(layoutSpec)
 });
-page.layout(layoutSpec);
+const layoutResult = page.layout(layoutSpec);
+
+console.log("HASIL LAYOUT QVP:", {
+  contentH: layoutResult.contentH,
+  lineDy: Array.from(layoutResult.lineDy || []),
+  fitScale: layoutResult.fitScale,
+  fitX: layoutResult.fitX,
+  fitY: layoutResult.fitY,
+  viewBox: layoutResult.viewBox
+});
   const fitted = page.dressView(0, width);
 console.log("DIAGNOSTIK MUSHAF:", {
   layar: {
