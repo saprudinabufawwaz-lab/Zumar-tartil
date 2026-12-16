@@ -254,62 +254,7 @@ console.log(
   await loadMushafPage(1);
 }
 
-  function createLayer(frame) {
-    const layer = document.createElement("canvas");
-    layer.width = frame.width;
-    layer.height = frame.height;
-
-    layer.getContext("2d").drawImage(frame, 0, 0);
-
-    Object.assign(layer.style, {
-      position: "absolute",
-      inset: "0",
-      width: "100%",
-      height: "100%",
-      zIndex: "3",
-      pointerEvents: "none"
-    });
-
-    return layer;
-  }
-
-  const oldLayer = createLayer(oldFrame);
-  const newLayer = createLayer(newFrame);
-
-  container.append(oldLayer, newLayer);
-
-  // Halaman baru mulai dari sisi berlawanan.
-  newLayer.style.transform = `translateX(${-direction * 100}%)`;
-
-  const options = {
-    duration: 300,
-    easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
-    fill: "forwards"
-  };
-
-  try {
-    await Promise.all([
-      oldLayer.animate(
-        [
-          { transform: "translateX(0)" },
-          { transform: `translateX(${direction * 100}%)` }
-        ],
-        options
-      ).finished,
-
-      newLayer.animate(
-        [
-          { transform: `translateX(${-direction * 100}%)` },
-          { transform: "translateX(0)" }
-        ],
-        options
-      ).finished
-    ]);
-  } finally {
-    oldLayer.remove();
-    newLayer.remove();
-  }
-
+  
 async function playMushafTransition(direction) {
   const container = canvas.parentElement;
 
