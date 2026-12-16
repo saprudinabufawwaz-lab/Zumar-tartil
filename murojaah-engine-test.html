@@ -339,22 +339,21 @@ function renderPage() {
   if (!page) return;
 
   const width = canvas.clientWidth;
-  const dpr = Math.max(2, window.devicePixelRatio || 1);
-  const pageContainer = canvas.parentElement;
+const dpr = Math.max(2, window.devicePixelRatio || 1);
 
-  // Hitung kebutuhan ukuran halaman berdasarkan lebar
-  const initialFit = page.dressView(0, width);
+const pageContainer = canvas.parentElement;
 
-  // Perpanjang wadah mengikuti tinggi halaman QVP
-  pageContainer.style.height = `${initialFit.height}px`;
+// Pertahankan lebar, tambahkan ruang vertikal
+const targetHeight = width / 0.707;
 
-  // Ambil tinggi aktual setelah wadah diperpanjang
-  const height = pageContainer.clientHeight;
+pageContainer.style.height = `${targetHeight}px`;
 
-  // Sesuaikan resolusi canvas
-  canvas.width = Math.round(width * dpr);
-  canvas.height = Math.round(height * dpr);
+canvas.style.height = `${targetHeight}px`;
 
+const height = targetHeight;
+
+canvas.width = Math.round(width * dpr);
+canvas.height = Math.round(height * dpr);
   // Hitung ulang layout berdasarkan ukuran aktual
   const layoutSpec = {
     viewportW: width,
