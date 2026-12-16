@@ -360,6 +360,29 @@ console.log("DIAGNOSTIK MUSHAF:", {
  view = fitted.view;
 
 renderer.draw(page, view, dpr);
+  const reader = document.querySelector(".reader");
+const pageContainer = document.querySelector(".page-container");
+
+console.log("UKURAN AREA MUSHAF:", {
+  window: {
+    width: window.innerWidth,
+    height: window.innerHeight
+  },
+  visualViewport: {
+    width: window.visualViewport?.width,
+    height: window.visualViewport?.height
+  },
+  reader: reader.getBoundingClientRect().toJSON(),
+  pageContainer: pageContainer.getBoundingClientRect().toJSON(),
+  canvas: canvas.getBoundingClientRect().toJSON(),
+  pageContainerStyle: {
+    width: getComputedStyle(pageContainer).width,
+    height: getComputedStyle(pageContainer).height,
+    maxWidth: getComputedStyle(pageContainer).maxWidth,
+    maxHeight: getComputedStyle(pageContainer).maxHeight,
+    aspectRatio: getComputedStyle(pageContainer).aspectRatio
+  }
+});
 
 renderSurahHeaders();
 }
