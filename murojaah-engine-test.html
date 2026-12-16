@@ -295,10 +295,11 @@ function createPageSnapshot() {
     overflow: "hidden",
     pointerEvents: "none",
     zIndex: "20",
+    background: "#fff",
     transform: "translateX(0)"
   });
 
-  // Salin tampilan canvas halaman saat ini
+  // Salin seluruh tampilan canvas
   const copy = document.createElement("canvas");
 
   copy.width = canvas.width;
@@ -315,7 +316,7 @@ function createPageSnapshot() {
 
   overlay.appendChild(copy);
 
-  // Salin header surah agar ikut bergerak
+  // Salin header surah
   const headers = document.getElementById("surahHeaders");
 
   if (headers) {
@@ -326,9 +327,15 @@ function createPageSnapshot() {
 
   container.appendChild(overlay);
 
-  return overlay;
-}  
+  // Sembunyikan halaman asli agar tidak terlihat diam di belakang
+  canvas.style.visibility = "hidden";
 
+  if (headers) {
+    headers.style.visibility = "hidden";
+  }
+
+  return overlay;
+}
 async function loadMushafPage(number, fromSwipe = false) {
   if (busy || number < 1 || number > 604) return;
 
@@ -474,6 +481,36 @@ let startTime = 0;
 let dragLayer = null;
 let isHorizontalSwipe = false;
 
+
+function restorePageVisibility() {
+  canvas.style.visibility = "visible";
+
+  const headers = document.getElementById("surahHeaders");
+
+  if (headers) {
+    headers.style.visibility = "visible";
+  }
+}
+
+
+async function returnPage(layer, dx) {
+  const animation = layer.animate(
+    [
+      { transform: `translateX(${dx}px)` },
+      { transform: "translateX(0)" }
+    ],
+    {
+      duration: 180,
+      easing: "ease-out"
+    }
+  );
+
+  await animation.finished.catch(() => {});
+
+  layer.remove();
+}
+
+
 canvas.addEventListener("touchstart", event => {
   if (busy) return;
 
@@ -485,6 +522,7 @@ canvas.addEventListener("touchstart", event => {
 
   dragLayer = null;
   isHorizontalSwipe = false;
+
 }, { passive: true });
 
 
@@ -496,14 +534,14 @@ canvas.addEventListener("touchmove", event => {
   const dx = touch.clientX - startX;
   const dy = touch.clientY - startY;
 
-  // Pastikan gerakan memang horizontal
   if (!isHorizontalSwipe) {
     if (Math.abs(dx) < 8) return;
     if (Math.abs(dx) <= Math.abs(dy)) return;
 
-    // Jangan mulai swipe jika sudah di batas halaman
-    if (dx < 0 && pageNumber >= 604) return;
-    if (dx > 0 && pageNumber <= 1) return;
+    // Mushaf dibaca dari kanan ke kiri:
+    // geser kanan = halaman berikutnya
+    if (dx > 0 && pageNumber >= 604) return;
+    if (dx < 0 && pageNumber <= 1) return;
 
     isHorizontalSwipe = true;
     dragLayer = createPageSnapshot();
@@ -521,6 +559,7 @@ canvas.addEventListener("touchmove", event => {
     dragLayer.style.transform =
       `translateX(${limitedDx}px)`;
   }
+
 }, { passive: true });
 
 
@@ -530,6 +569,7 @@ canvas.addEventListener("touchend", async event => {
   const touch = event.changedTouches[0];
 
   const dx = touch.clientX - startX;
+
   const duration = Math.max(
     1,
     performance.now() - startTime
@@ -537,17 +577,16 @@ canvas.addEventListener("touchend", async event => {
 
   const velocity = dx / duration;
 
-  const container = canvas.parentElement;
-  const width = container.clientWidth;
+  const width = canvas.parentElement.clientWidth;
 
-  const direction = dx < 0 ? 1 : -1;
+  // Arah halaman Mushaf
+  const direction = dx > 0 ? 1 : -1;
+
+  const nextPage = pageNumber + direction;
 
   const validPage =
-    direction === 1
-      ? pageNumber < 604
-      : pageNumber > 1;
+    nextPage >= 1 && nextPage <= 604;
 
-  // Tentukan apakah halaman dilanjutkan atau dikembalikan
   const shouldTurn =
     Math.abs(dx) > width * 0.22 ||
     Math.abs(velocity) > 0.45;
@@ -557,51 +596,28 @@ canvas.addEventListener("touchend", async event => {
   dragLayer = null;
   isHorizontalSwipe = false;
 
-  // Jika gerakan terlalu pendek, kembalikan halaman
+  // Jika tidak cukup jauh, kembalikan halaman
   if (!shouldTurn || !validPage) {
-    const animation = layer.animate(
-      [
-        { transform: `translateX(${dx}px)` },
-        { transform: "translateX(0)" }
-      ],
-      {
-        duration: 180,
-        easing: "ease-out"
-      }
-    );
-
-    await animation.finished.catch(() => {});
-    layer.remove();
-
+    restorePageVisibility();
+    await returnPage(layer, dx);
     return;
   }
 
-  const nextPage = pageNumber + direction;
-
-  // Muat halaman baru di belakang salinan halaman lama
+  // Muat halaman berikutnya di belakang salinan
   await loadMushafPage(nextPage, true);
 
-  // Pastikan halaman baru berhasil dimuat
+  // Jika gagal, kembalikan halaman lama
   if (pageNumber !== nextPage) {
-    const animation = layer.animate(
-      [
-        { transform: `translateX(${dx}px)` },
-        { transform: "translateX(0)" }
-      ],
-      {
-        duration: 180,
-        easing: "ease-out"
-      }
-    );
-
-    await animation.finished.catch(() => {});
-    layer.remove();
-
+    restorePageVisibility();
+    await returnPage(layer, dx);
     return;
   }
 
-  // Geser halaman lama keluar
-  const targetX = direction === 1 ? -width : width;
+  // Tampilkan halaman baru di belakang salinan
+  restorePageVisibility();
+
+  // Geser halaman lama mengikuti arah jari
+  const targetX = direction === 1 ? width : -width;
 
   const animation = layer.animate(
     [
@@ -615,6 +631,7 @@ canvas.addEventListener("touchend", async event => {
   );
 
   await animation.finished.catch(() => {});
+
   layer.remove();
 
 }, { passive: true });
@@ -624,22 +641,17 @@ canvas.addEventListener("touchcancel", async () => {
   if (!dragLayer) return;
 
   const layer = dragLayer;
+  const currentTransform = layer.style.transform;
+
+  const match = currentTransform.match(/translateX\((-?[\d.]+)px\)/);
+  const dx = match ? Number(match[1]) : 0;
+
   dragLayer = null;
   isHorizontalSwipe = false;
 
-  const animation = layer.animate(
-    [
-      { transform: layer.style.transform },
-      { transform: "translateX(0)" }
-    ],
-    {
-      duration: 180,
-      easing: "ease-out"
-    }
-  );
+  restorePageVisibility();
 
-  await animation.finished.catch(() => {});
-  layer.remove();
+  await returnPage(layer, dx);
 
 }, { passive: true }); 
   // NAVIGASI HALAMAN MUSHAF
