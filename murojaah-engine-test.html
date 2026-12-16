@@ -344,7 +344,7 @@ const dpr = Math.max(2, window.devicePixelRatio || 1);
 const pageContainer = canvas.parentElement;
 
 // Pertahankan lebar, tambahkan ruang vertikal
-const targetHeight = width * 1.595;
+const targetHeight = width * 1.70;
 
 pageContainer.style.height = `${targetHeight}px`;
 
@@ -356,10 +356,10 @@ canvas.width = Math.round(width * dpr);
 canvas.height = Math.round(height * dpr);
   // Hitung ulang layout berdasarkan ukuran aktual
   const layoutSpec = {
-    viewportW: width,
-    viewportH: height
-  };
-
+  viewportW: width,
+  viewportH: height,
+  lineSpacing: 1.03
+};
   const layoutResult = page.layout(layoutSpec);
   const fitted = page.dressView(0, width);
 
