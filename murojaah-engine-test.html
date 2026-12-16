@@ -58,6 +58,10 @@ body {
   background: #fff;
   box-shadow: 0 4px 24px #0002;
 }
+.page-container {
+  transform: translateX(0);
+  will-change: transform;
+}    
 #mushaf {
   position: absolute;
   inset: 0;
@@ -255,23 +259,6 @@ console.log(
 );
   await loadMushafPage(1);
 }
-function captureMushafFrame() {
-  const frame = document.createElement("canvas");
-
-  frame.width = canvas.width;
-  frame.height = canvas.height;
-
-  const ctx = frame.getContext("2d");
-  ctx.drawImage(canvas, 0, 0);
-
-  return frame;
-}
-
-async function playMushafTransition(oldFrame, direction) {
-  const container = canvas.parentElement;
-
-  // Ambil gambar halaman baru tanpa mengubah canvas utama.
-  const newFrame = captureMushafFrame();
 
   function createLayer(frame) {
     const layer = document.createElement("canvas");
@@ -329,14 +316,46 @@ async function playMushafTransition(oldFrame, direction) {
     newLayer.remove();
   }
 }
+
+async function playMushafTransition(direction) {
+  const container = canvas.parentElement;
+
+  const distance = direction * 100;
+
+  container.style.transition = "none";
+  container.style.transform = `translateX(${-distance}%)`;
+
+  void container.offsetWidth;
+
+  const animation = container.animate(
+    [
+      { transform: `translateX(${-distance}%)` },
+      { transform: "translateX(0)" }
+    ],
+    {
+      duration: 320,
+      easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+      fill: "forwards"
+    }
+  );
+
+  try {
+    await animation.finished;
+  } finally {
+    container.style.transform = "translateX(0)";
+    animation.cancel();
+  }
+}
+  
+
 async function loadMushafPage(number) {
   if (busy || number < 1 || number > 604) return;
 
   busy = true;
   status.textContent = "Memuat halaman " + number + "...";
 
-  let oldFrame = null;
   const direction = number > pageNumber ? 1 : -1;
+  const hasPreviousPage = !!page;
 
   try {
     const bytes = new Uint8Array(
@@ -370,11 +389,7 @@ async function loadMushafPage(number) {
       throw new Error("Penanda ayat tidak dapat dipasang.");
     }
 
-    // Simpan tampilan halaman lama sebelum canvas digambar ulang.
-    if (page) {
-      oldFrame = captureMushafFrame();
-      page.free();
-    }
+    if (page) page.free();
 
     page = newPage;
     pageNumber = number;
@@ -384,9 +399,8 @@ async function loadMushafPage(number) {
 
     renderPage();
 
-    // Jalankan animasi hanya jika sebelumnya sudah ada halaman.
-    if (oldFrame) {
-      await playMushafTransition(oldFrame, direction);
+    if (hasPreviousPage) {
+      await playMushafTransition(direction);
     }
 
     status.textContent = "Halaman " + pageNumber;
