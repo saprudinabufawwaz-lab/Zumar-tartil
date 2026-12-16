@@ -306,10 +306,8 @@ function renderPage() {
   canvas.height = Math.round(height * dpr);
 const layoutSpec = {
   viewportW: width,
-  viewportH: height,
-  fillHeight: true
+  viewportH: height
 };
-
 console.log("ANALISIS LAYOUT:", {
   grid: page.grid,
   printedHeight: page.layoutPrintedHeight(layoutSpec),
