@@ -435,18 +435,7 @@ canvas.addEventListener("touchstart", event => {
 }, { passive: true });
 
 canvas.addEventListener("touchend", event => {
-  const prevPageBtn = document.getElementById("prevPageBtn");
-const nextPageBtn = document.getElementById("nextPageBtn");
-
-prevPageBtn.addEventListener("click", () => {
-  if (busy || pageNumber <= 1) return;
-  loadMushafPage(pageNumber - 1);
-});
-
-nextPageBtn.addEventListener("click", () => {
-  if (busy || pageNumber >= 604) return;
-  loadMushafPage(pageNumber + 1);
-});
+  
   const touch = event.changedTouches[0];
 
   const dx = touch.clientX - startX;
@@ -463,8 +452,22 @@ nextPageBtn.addEventListener("click", () => {
       Math.max(1, Math.min(604, pageNumber + turns))
     );
     
+    
   }
 }, { passive: true });
+  // NAVIGASI HALAMAN MUSHAF
+const prevPageBtn = document.getElementById("prevPageBtn");
+const nextPageBtn = document.getElementById("nextPageBtn");
+
+prevPageBtn.addEventListener("click", () => {
+  if (busy || pageNumber <= 1) return;
+  loadMushafPage(pageNumber - 1);
+});
+
+nextPageBtn.addEventListener("click", () => {
+  if (busy || pageNumber >= 604) return;
+  loadMushafPage(pageNumber + 1);
+});
 
 window.addEventListener("resize", () => {
   if (page) renderPage();
