@@ -339,89 +339,46 @@ function renderPage() {
   if (!page) return;
 
   const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
   const dpr = Math.max(2, window.devicePixelRatio || 1);
+  const pageContainer = canvas.parentElement;
 
+  // Hitung kebutuhan ukuran halaman berdasarkan lebar
+  const initialFit = page.dressView(0, width);
+
+  // Perpanjang wadah mengikuti tinggi halaman QVP
+  pageContainer.style.height = `${initialFit.height}px`;
+
+  // Ambil tinggi aktual setelah wadah diperpanjang
+  const height = pageContainer.clientHeight;
+
+  // Sesuaikan resolusi canvas
   canvas.width = Math.round(width * dpr);
   canvas.height = Math.round(height * dpr);
-const layoutSpec = {
-  viewportW: width,
-  viewportH: height
-};
-console.log("ANALISIS LAYOUT:", {
-  grid: page.grid,
-  printedHeight: page.layoutPrintedHeight(layoutSpec),
-  wastedFraction: page.layoutWastedFraction(layoutSpec)
-});
-const layoutResult = page.layout(layoutSpec);
-console.log("DETAIL LAYOUT QVP:", {
-  grid: page.grid,
-  reflowed: layoutResult.reflowed,
-  rows: layoutResult.rows,
-  scale: layoutResult.scale,
-  lineSpacing: layoutResult.lineSpacing,
-  contentW: layoutResult.contentW,
-  contentH: layoutResult.contentH,
-  lineDyLength: layoutResult.lineDy.length,
-  slotsLength: layoutResult.slots.length,
-  fitScale: layoutResult.fitScale,
-  fitX: layoutResult.fitX,
-  fitY: layoutResult.fitY,
-  dressInfo: page.dressInfo()
-});
+
+  // Hitung ulang layout berdasarkan ukuran aktual
+  const layoutSpec = {
+    viewportW: width,
+    viewportH: height
+  };
+
+  const layoutResult = page.layout(layoutSpec);
   const fitted = page.dressView(0, width);
-console.log("DIAGNOSTIK MUSHAF:", {
-  layar: {
-    width: window.innerWidth,
-    height: window.innerHeight,
-    dpr: window.devicePixelRatio
-  },
-  reader: {
-    width: document.querySelector(".reader").clientWidth,
-    height: document.querySelector(".reader").clientHeight
-  },
-  container: {
-    width: canvas.parentElement.clientWidth,
-    height: canvas.parentElement.clientHeight
-  },
-  canvas: {
-    width: canvas.clientWidth,
-    height: canvas.clientHeight
-  },
-  qvp: {
-    width: fitted.width,
-    height: fitted.height
-  }
-});
- view = fitted.view;
 
-renderer.draw(page, view, dpr);
-  const reader = document.querySelector(".reader");
-const pageContainer = document.querySelector(".page-container");
+  console.log("HASIL PERBAIKAN CANVAS:", {
+    lebarCanvas: width,
+    tinggiCanvas: height,
+    tinggiQVP: fitted.height,
+    jumlahBaris: layoutResult.rows,
+    skala: layoutResult.scale
+  });
 
-console.log("UKURAN AREA MUSHAF:", {
-  window: {
-    width: window.innerWidth,
-    height: window.innerHeight
-  },
-  visualViewport: {
-    width: window.visualViewport?.width,
-    height: window.visualViewport?.height
-  },
-  reader: reader.getBoundingClientRect().toJSON(),
-  pageContainer: pageContainer.getBoundingClientRect().toJSON(),
-  canvas: canvas.getBoundingClientRect().toJSON(),
-  pageContainerStyle: {
-    width: getComputedStyle(pageContainer).width,
-    height: getComputedStyle(pageContainer).height,
-    maxWidth: getComputedStyle(pageContainer).maxWidth,
-    maxHeight: getComputedStyle(pageContainer).maxHeight,
-    aspectRatio: getComputedStyle(pageContainer).aspectRatio
-  }
-});
+  view = fitted.view;
 
-renderSurahHeaders();
+  renderer.draw(page, view, dpr);
+
+  renderSurahHeaders();
 }
+
 
 let startX = 0;
 let startY = 0;
