@@ -255,6 +255,78 @@ console.log(
 );
   await loadMushafPage(1);
 }
+function captureMushafFrame() {
+  const frame = document.createElement("canvas");
+
+  frame.width = canvas.width;
+  frame.height = canvas.height;
+
+  const ctx = frame.getContext("2d");
+  ctx.drawImage(canvas, 0, 0);
+
+  return frame;
+}
+
+async function playMushafTransition(oldFrame, direction) {
+  const container = canvas.parentElement;
+
+  const oldLayer = document.createElement("canvas");
+  oldLayer.width = oldFrame.width;
+  oldLayer.height = oldFrame.height;
+
+  oldLayer.getContext("2d").drawImage(oldFrame, 0, 0);
+
+  Object.assign(oldLayer.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    zIndex: "2",
+    pointerEvents: "none"
+  });
+
+  container.appendChild(oldLayer);
+
+  const distance = direction * 100;
+
+  canvas.style.transition = "none";
+  canvas.style.transform = `translateX(${-distance}%)`;
+
+  void canvas.offsetWidth;
+
+  const animationOptions = {
+    duration: 300,
+    easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+    fill: "forwards"
+  };
+
+  const oldAnimation = oldLayer.animate(
+    [
+      { transform: "translateX(0)" },
+      { transform: `translateX(${distance}%)` }
+    ],
+    animationOptions
+  );
+
+  const newAnimation = canvas.animate(
+    [
+      { transform: `translateX(${-distance}%)` },
+      { transform: "translateX(0)" }
+    ],
+    animationOptions
+  );
+
+  try {
+    await Promise.all([
+      oldAnimation.finished,
+      newAnimation.finished
+    ]);
+  } finally {
+    oldLayer.remove();
+    canvas.style.transform = "";
+    canvas.style.transition = "";
+  }
+}
 
 async function loadMushafPage(number) {
   if (busy || number < 1 || number > 604) return;
@@ -262,51 +334,71 @@ async function loadMushafPage(number) {
   busy = true;
   status.textContent = "Memuat halaman " + number + "...";
 
+  let oldFrame = null;
+  const direction = number > pageNumber ? 1 : -1;
+
   try {
-   const bytes = new Uint8Array(
-  await fetchBytes(
-    PAGE_URL + String(number).padStart(3,"0") + ".qvp"
-  )
-);
-const newPage = engine.loadPage(bytes);
+    const bytes = new Uint8Array(
+      await fetchBytes(
+        PAGE_URL + String(number).padStart(3, "0") + ".qvp"
+      )
+    );
+
+    const newPage = engine.loadPage(bytes);
 
     if (!newPage) {
       throw new Error("Data halaman tidak valid.");
     }
 
-   const ayahMarker = ornaments.find(
-  "ayah_mark",
-  "font-003-regular"
-);
+    const ayahMarker = ornaments.find(
+      "ayah_mark",
+      "font-003-regular"
+    );
 
-if (!ayahMarker) {
-  throw new Error("Ornamen penanda ayat tidak ditemukan.");
-}
+    if (!ayahMarker) {
+      newPage.free();
+      throw new Error("Ornamen penanda ayat tidak ditemukan.");
+    }
 
-const dressResult = newPage.dress(ornaments, {
-  ayahMark: ayahMarker
-});
+    const dressResult = newPage.dress(ornaments, {
+      ayahMark: ayahMarker
+    });
 
-if (!dressResult) {
-  throw new Error("Penanda ayat tidak dapat dipasang.");
-}
+    if (!dressResult) {
+      newPage.free();
+      throw new Error("Penanda ayat tidak dapat dipasang.");
+    }
 
-    if (page) page.free();
+    // Simpan tampilan halaman lama sebelum canvas digambar ulang.
+    if (page) {
+      oldFrame = captureMushafFrame();
+      page.free();
+    }
+
     page = newPage;
     pageNumber = number;
+
     prevPageBtn.disabled = pageNumber <= 1;
-nextPageBtn.disabled = pageNumber >= 604;
+    nextPageBtn.disabled = pageNumber >= 604;
 
     renderPage();
 
+    // Jalankan animasi hanya jika sebelumnya sudah ada halaman.
+    if (oldFrame) {
+      await playMushafTransition(oldFrame, direction);
+    }
+
     status.textContent = "Halaman " + pageNumber;
+
   } catch (error) {
     console.error(error);
     status.textContent = "Error: " + error.message;
+
   } finally {
     busy = false;
   }
 }
+
 
 function renderSurahHeaders() {
   const container = document.getElementById("surahHeaders");
