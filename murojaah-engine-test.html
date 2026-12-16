@@ -311,11 +311,28 @@ function renderPage() {
   });
 
   const fitted = page.dressView(0, width);
-console.log("UKURAN CANVAS:", {
-  canvasWidth: width,
-  canvasHeight: height,
-  qvpWidth: fitted.width,
-  qvpHeight: fitted.height
+console.log("DIAGNOSTIK MUSHAF:", {
+  layar: {
+    width: window.innerWidth,
+    height: window.innerHeight,
+    dpr: window.devicePixelRatio
+  },
+  reader: {
+    width: document.querySelector(".reader").clientWidth,
+    height: document.querySelector(".reader").clientHeight
+  },
+  container: {
+    width: canvas.parentElement.clientWidth,
+    height: canvas.parentElement.clientHeight
+  },
+  canvas: {
+    width: canvas.clientWidth,
+    height: canvas.clientHeight
+  },
+  qvp: {
+    width: fitted.width,
+    height: fitted.height
+  }
 });
  view = fitted.view;
 
