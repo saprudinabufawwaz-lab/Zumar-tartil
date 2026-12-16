@@ -282,9 +282,54 @@ async function playMushafTransition(direction) {
     animation.cancel();
   }
 }
-  
+function createPageSnapshot() {
+  const container = canvas.parentElement;
 
-async function loadMushafPage(number) {
+  const overlay = document.createElement("div");
+
+  Object.assign(overlay.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    overflow: "hidden",
+    pointerEvents: "none",
+    zIndex: "20",
+    transform: "translateX(0)"
+  });
+
+  // Salin tampilan canvas halaman saat ini
+  const copy = document.createElement("canvas");
+
+  copy.width = canvas.width;
+  copy.height = canvas.height;
+
+  Object.assign(copy.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%"
+  });
+
+  copy.getContext("2d").drawImage(canvas, 0, 0);
+
+  overlay.appendChild(copy);
+
+  // Salin header surah agar ikut bergerak
+  const headers = document.getElementById("surahHeaders");
+
+  if (headers) {
+    const headerCopy = headers.cloneNode(true);
+    headerCopy.removeAttribute("id");
+    overlay.appendChild(headerCopy);
+  }
+
+  container.appendChild(overlay);
+
+  return overlay;
+}  
+
+async function loadMushafPage(number, fromSwipe = false) {
   if (busy || number < 1 || number > 604) return;
 
   busy = true;
@@ -335,9 +380,9 @@ async function loadMushafPage(number) {
 
     renderPage();
 
-    if (hasPreviousPage) {
-      await playMushafTransition(direction);
-    }
+  if (hasPreviousPage && !fromSwipe) {
+  await playMushafTransition(direction);
+}
 
     status.textContent = "Halaman " + pageNumber;
 
@@ -426,35 +471,177 @@ let startX = 0;
 let startY = 0;
 let startTime = 0;
 
+let dragLayer = null;
+let isHorizontalSwipe = false;
+
 canvas.addEventListener("touchstart", event => {
-  const touch = event.changedTouches[0];
+  if (busy) return;
+
+  const touch = event.touches[0];
 
   startX = touch.clientX;
   startY = touch.clientY;
   startTime = performance.now();
+
+  dragLayer = null;
+  isHorizontalSwipe = false;
 }, { passive: true });
 
-canvas.addEventListener("touchend", event => {
-  
-  const touch = event.changedTouches[0];
+
+canvas.addEventListener("touchmove", event => {
+  if (busy || !event.touches.length) return;
+
+  const touch = event.touches[0];
 
   const dx = touch.clientX - startX;
   const dy = touch.clientY - startY;
-  const duration = Math.max(1, performance.now() - startTime);
 
-  const vx = dx / duration;
-  const vy = dy / duration;
+  // Pastikan gerakan memang horizontal
+  if (!isHorizontalSwipe) {
+    if (Math.abs(dx) < 8) return;
+    if (Math.abs(dx) <= Math.abs(dy)) return;
 
-  const turns = engine.swipePages(dx, dy, vx, vy);
+    // Jangan mulai swipe jika sudah di batas halaman
+    if (dx < 0 && pageNumber >= 604) return;
+    if (dx > 0 && pageNumber <= 1) return;
 
-  if (turns !== 0) {
-    loadMushafPage(
-      Math.max(1, Math.min(604, pageNumber + turns))
+    isHorizontalSwipe = true;
+    dragLayer = createPageSnapshot();
+  }
+
+  if (dragLayer) {
+    const width = canvas.parentElement.clientWidth;
+
+    const limitedDx = Math.max(
+      -width,
+      Math.min(width, dx)
     );
-    
-    
+
+    // Halaman mengikuti posisi jari
+    dragLayer.style.transform =
+      `translateX(${limitedDx}px)`;
   }
 }, { passive: true });
+
+
+canvas.addEventListener("touchend", async event => {
+  if (!isHorizontalSwipe || !dragLayer) return;
+
+  const touch = event.changedTouches[0];
+
+  const dx = touch.clientX - startX;
+  const duration = Math.max(
+    1,
+    performance.now() - startTime
+  );
+
+  const velocity = dx / duration;
+
+  const container = canvas.parentElement;
+  const width = container.clientWidth;
+
+  const direction = dx < 0 ? 1 : -1;
+
+  const validPage =
+    direction === 1
+      ? pageNumber < 604
+      : pageNumber > 1;
+
+  // Tentukan apakah halaman dilanjutkan atau dikembalikan
+  const shouldTurn =
+    Math.abs(dx) > width * 0.22 ||
+    Math.abs(velocity) > 0.45;
+
+  const layer = dragLayer;
+
+  dragLayer = null;
+  isHorizontalSwipe = false;
+
+  // Jika gerakan terlalu pendek, kembalikan halaman
+  if (!shouldTurn || !validPage) {
+    const animation = layer.animate(
+      [
+        { transform: `translateX(${dx}px)` },
+        { transform: "translateX(0)" }
+      ],
+      {
+        duration: 180,
+        easing: "ease-out"
+      }
+    );
+
+    await animation.finished.catch(() => {});
+    layer.remove();
+
+    return;
+  }
+
+  const nextPage = pageNumber + direction;
+
+  // Muat halaman baru di belakang salinan halaman lama
+  await loadMushafPage(nextPage, true);
+
+  // Pastikan halaman baru berhasil dimuat
+  if (pageNumber !== nextPage) {
+    const animation = layer.animate(
+      [
+        { transform: `translateX(${dx}px)` },
+        { transform: "translateX(0)" }
+      ],
+      {
+        duration: 180,
+        easing: "ease-out"
+      }
+    );
+
+    await animation.finished.catch(() => {});
+    layer.remove();
+
+    return;
+  }
+
+  // Geser halaman lama keluar
+  const targetX = direction === 1 ? -width : width;
+
+  const animation = layer.animate(
+    [
+      { transform: `translateX(${dx}px)` },
+      { transform: `translateX(${targetX}px)` }
+    ],
+    {
+      duration: 180,
+      easing: "ease-out"
+    }
+  );
+
+  await animation.finished.catch(() => {});
+  layer.remove();
+
+}, { passive: true });
+
+
+canvas.addEventListener("touchcancel", async () => {
+  if (!dragLayer) return;
+
+  const layer = dragLayer;
+  dragLayer = null;
+  isHorizontalSwipe = false;
+
+  const animation = layer.animate(
+    [
+      { transform: layer.style.transform },
+      { transform: "translateX(0)" }
+    ],
+    {
+      duration: 180,
+      easing: "ease-out"
+    }
+  );
+
+  await animation.finished.catch(() => {});
+  layer.remove();
+
+}, { passive: true }); 
   // NAVIGASI HALAMAN MUSHAF
 const prevPageBtn = document.getElementById("prevPageBtn");
 const nextPageBtn = document.getElementById("nextPageBtn");
