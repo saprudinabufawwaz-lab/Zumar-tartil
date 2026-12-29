@@ -1,0 +1,4984 @@
+/* ============================================================
+   ZUMAR SMART TARTIL V2 — RESPONSIVE STYLESHEET
+   File terpisah: zst-v2-responsive-labeled.css
+
+   Panduan: setiap selector CSS dan setiap blok kondisi responsif
+   diberi komentar ATURAN/KONDISI tepat sebelum bloknya.
+   Urutan aturan asli dipertahankan; lapisan responsif tetap di akhir.
+   ============================================================ */
+
+/* ATURAN: *, *::before, *::after */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ATURAN: html, body */
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Arial, sans-serif;
+  background: #087c83;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.reader {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #35b9b1 0%,
+      #299f9b 45%,
+      #218e8e 75%,
+      #187f83 100%
+    );
+}
+
+/* ATURAN: .reader-info */
+.reader-info {
+  width: 100%;
+  max-width: 480px;
+  min-height: 28px;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  color: #14243d;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* ATURAN: .page-container */
+.page-container {
+  position: relative;
+  width: min(480px, calc((100dvh - 76px) * 0.707));
+  height: auto;
+  aspect-ratio: auto;
+  flex: 0 0 auto;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      #f1fffc 0%,
+      #e8fcf7 55%,
+      #d8f5ee 100%
+    );
+
+  box-shadow: 0 8px 25px rgba(0, 55, 65, .12);
+}
+/* ATURAN: .page-container */
+.page-container {
+  transform: translateX(0);
+  will-change: transform;
+}    
+/* ATURAN: #mushaf */
+#mushaf {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  touch-action: pan-y;
+  z-index: 1;
+}
+
+
+/* ATURAN: #surahHeaders */
+#surahHeaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ATURAN: .surah-header-auto */
+.surah-header-auto {
+  position: absolute;
+  display: block;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* ATURAN: .page-indicator */
+.page-indicator {
+  padding: 8px;
+  color: #526070;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+
+/* =================================
+   TAMPILAN HP
+================================= */
+
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+  /* ATURAN: .reader */
+.reader {
+    padding: 5px 8px;
+  }
+
+  /* ATURAN: .reader-info */
+.reader-info {
+    max-width: 100%;
+    min-height: 26px;
+  }
+
+  /* ATURAN: .page-container */
+.page-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: none;
+    flex: 0 0 auto;
+  }
+
+  /* ATURAN: .page-indicator */
+.page-indicator {
+    padding: 6px;
+  }
+
+  /* Navigasi halaman disembunyikan di HP */
+  /* ATURAN: .page-navigation */
+.page-navigation {
+    display: none;
+  }
+}
+
+/* =================================
+   TAMPILAN DESKTOP
+================================= */
+
+/* KONDISI: @media (min-width: 901px) */
+@media (min-width: 901px) {
+  /* ATURAN: .reader */
+.reader {
+    padding: 10px;
+  }
+
+  /* ATURAN: .reader-info */
+.reader-info {
+    max-width: 480px;
+  }
+
+  /* ATURAN: .page-container */
+.page-container {
+    width: min(480px, calc((100dvh - 76px) * 0.707));
+    height: calc(min(480px, calc((100dvh - 76px) * 0.707)) / 0.707);
+    max-height: none;
+  }
+
+  /* ATURAN: .page-navigation */
+.page-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 14px 12px 20px;
+    flex-shrink: 0;
+  }
+
+  /* ATURAN: .page-navigation button */
+.page-navigation button {
+    border: 1px solid #c9b98f;
+    background: #14243d;
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* ATURAN: .page-navigation button:hover */
+.page-navigation button:hover {
+    background: #243d60;
+  }
+
+  /* ATURAN: .page-navigation button:disabled */
+.page-navigation button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+/* =================================
+   FLOATING MENU MUSHAF
+================================= */
+
+/* Latar gelap */
+/* ATURAN: .quick-menu-overlay */
+.quick-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+  z-index: 1003;
+}
+
+/* ATURAN: .quick-menu-overlay.active */
+.quick-menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Tombol utama */
+/* ATURAN: .floating-menu-btn */
+.floating-menu-btn {
+  display: none;
+}
+
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+   
+
+/* ATURAN: .floating-menu-btn */
+.floating-menu-btn {
+  display: flex;
+  position: fixed;
+  right: 20px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+
+  width: 64px;
+  height: 64px;
+
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    #a8f5a2 0%,
+    #65e6b2 40%,
+    #42a5f5 100%
+  );
+
+  color: white;
+  font-size: 30px;
+  line-height: 1;
+
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+  z-index: 1003;
+  isolation: isolate;
+
+  overflow: visible;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+
+/* =========================================
+   FLOATING PLAY - ROTATING LUMINOUS RING
+========================================= */
+
+/* ATURAN: #floatingMenuBtn */
+#floatingMenuBtn {
+  overflow: visible !important;
+}
+
+/* Dua lengkungan bercahaya */
+/* ATURAN: #floatingMenuBtn::before, #floatingMenuBtn::after */
+#floatingMenuBtn::before,
+#floatingMenuBtn::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2px)
+  );
+}
+
+/* Lengkungan pertama */
+/* ATURAN: #floatingMenuBtn::before */
+#floatingMenuBtn::before {
+  inset: -10px;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 35deg,
+    #8af7e8 50deg,
+    #31baff 135deg,
+    transparent 155deg 215deg,
+    #8af7e8 235deg,
+    #31baff 315deg,
+    transparent 335deg 360deg
+  );
+}
+
+/* Lengkungan kedua */
+/* ATURAN: #floatingMenuBtn::after */
+#floatingMenuBtn::after {
+  inset: -16px;
+
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg 45deg,
+    #b5fff0 65deg,
+    #43baff 145deg,
+    transparent 165deg 230deg,
+    #72f2dc 250deg,
+    #42a5f5 325deg,
+    transparent 345deg 360deg
+  );
+}
+
+/* Aktif ketika audio diputar */
+/* ATURAN: #floatingMenuBtn.orbit-active::before, #floatingMenuBtn.orbit-active::after */
+#floatingMenuBtn.orbit-active::before,
+#floatingMenuBtn.orbit-active::after {
+  opacity: 1;
+}
+
+/* ATURAN: #floatingMenuBtn.orbit-active::before */
+#floatingMenuBtn.orbit-active::before {
+  animation: playRingRotate 9s linear infinite;
+}
+
+/* ATURAN: #floatingMenuBtn.orbit-active::after */
+#floatingMenuBtn.orbit-active::after {
+  animation: playRingReverse 13s linear infinite;
+}
+
+/* KONDISI: @keyframes playRingRotate */
+@keyframes playRingRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* KONDISI: @keyframes playRingReverse */
+@keyframes playRingReverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Sembunyikan animasi saat menu/Murojaah aktif */
+/* ATURAN: #floatingMenuBtn.menu-open::before, #floatingMenuBtn.menu-open::after, #floatingMenuBtn.recitation-mode::before,... */
+#floatingMenuBtn.menu-open::before,
+#floatingMenuBtn.menu-open::after,
+#floatingMenuBtn.recitation-mode::before,
+#floatingMenuBtn.recitation-mode::after {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Elemen orbit lama tidak digunakan lagi */
+/* ATURAN: #floatingMenuBtn .orbit-moon */
+#floatingMenuBtn .orbit-moon {
+  display: none !important;
+}
+
+
+
+
+/* ATURAN: #floatingMenuIcon */
+#floatingMenuIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+  margin: 0;
+
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+  text-align: center;
+}
+/* Play mode biasa */
+/* ATURAN: #floatingMenuIcon.is-play */
+#floatingMenuIcon.is-play {
+  transform: translate(3px, -2px);
+}
+
+/* Play mode menyimak */
+/* ATURAN: .floating-menu-btn.listening-mode #floatingMenuIcon.is-play */
+.floating-menu-btn.listening-mode #floatingMenuIcon.is-play {
+  transform: translate(3px, -2px);
+}
+
+/* Pause kedua mode */
+/* ATURAN: #floatingMenuIcon.is-pause */
+#floatingMenuIcon.is-pause {
+  transform: translate(0, 0);
+}
+
+/* Posisi khusus ikon Pause */
+/* ATURAN: #floatingMenuIcon.is-pause */
+#floatingMenuIcon.is-pause {
+  transform: translate(0, 0);
+}
+/* Ikon X saat menu terbuka */
+/* ATURAN: #floatingMenuBtn.menu-open #floatingMenuIcon */
+#floatingMenuBtn.menu-open #floatingMenuIcon {
+  font-size: 40px;
+  transform: translate(0, 0);
+  line-height: 1;
+}
+/* ATURAN: .floating-menu-btn */
+.floating-menu-btn {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+/* ATURAN: .floating-menu-btn.menu-open */
+.floating-menu-btn.menu-open {
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.65)
+  ), radial-gradient(
+    circle at center,
+    #a8f5a2 0%,
+    #65e6b2 40%,
+    #42a5f5 100%
+  );
+
+  box-shadow: none;
+}
+/* ATURAN: .floating-menu-btn.menu-open #floatingMenuIcon */
+.floating-menu-btn.menu-open #floatingMenuIcon {
+  opacity: 0.3;
+}
+  /* Panel tiga menu */
+  /* ATURAN: .quick-menu */
+.quick-menu {
+    position: fixed;
+    right: 24px;
+    bottom: calc(105px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 1004;
+    pointer-events: none;
+  }
+
+  /* ATURAN: .quick-menu.active */
+.quick-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* ATURAN: .quick-action */
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* ATURAN: .quick-label */
+.quick-label {
+    background: white;
+    color: #24344d;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  }
+
+  /* ATURAN: .quick-icon */
+.quick-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    color: #2196f3;
+    font-size: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+  }
+}
+/* =====================================================
+   TOOLBAR BAWAH MUSHAF
+   ZUMAR SMART TARTIL
+   ===================================================== */
+
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+
+  /* KERANGKA TOOLBAR */
+  /* ATURAN: .mushaf-bottom-toolbar */
+.mushaf-bottom-toolbar {
+    position: fixed;
+    left: 12px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+
+    width: calc(100% - 112px);
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 4px 6px;
+
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 24px;
+    z-index: 1001;
+    box-sizing: border-box;
+  }
+
+  /* =================================================
+     TOMBOL SURAH + INFORMASI
+     ================================================= */
+
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-btn */
+.mushaf-bottom-toolbar .surah-toolbar-btn {
+    display: flex;
+    flex: 1 1 auto;
+
+    width: auto;
+    min-width: 0;
+    height: 48px;
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 11px;
+    padding: 0 13px;
+
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 999px;
+
+    background: linear-gradient(
+      145deg,
+      #FFFFFF 0%,
+      #E9F5F4 48%,
+      #D8ECEB 100%
+    );
+
+    color: #168D91;
+
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.95),
+      0 3px 0 #B8DFDA,
+      0 5px 9px rgba(30,100,100,.13);
+
+    cursor: pointer;
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* IKON BUKU */
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-icon */
+.mushaf-bottom-toolbar .surah-toolbar-icon {
+    display: flex;
+    flex: 0 0 26px;
+
+    width: 26px;
+    height: 26px;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ATURAN: .surah-toolbar-icon svg */
+.surah-toolbar-icon svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+  }
+
+  /* INFORMASI SURAH */
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-details */
+.mushaf-bottom-toolbar .surah-toolbar-details {
+    display: flex;
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 2px;
+    text-align: left;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-name */
+.mushaf-bottom-toolbar .surah-toolbar-name {
+    display: block;
+
+    width: 100%;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.25;
+
+    color: #263C49;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-info */
+.mushaf-bottom-toolbar .surah-toolbar-info {
+    display: block;
+
+    width: 100%;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    color: #71828B;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* =================================================
+     TOMBOL MATA - BULAT
+     ================================================= */
+
+  /* ATURAN: .mushaf-bottom-toolbar .visibility-toolbar-btn */
+.mushaf-bottom-toolbar .visibility-toolbar-btn {
+    display: flex;
+
+    flex: 0 0 48px;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 50%;
+
+    background: linear-gradient(
+      145deg,
+      #FFFFFF 0%,
+      #E9F5F4 48%,
+      #D8ECEB 100%
+    );
+
+    color: #168D91;
+
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.95),
+      0 3px 0 #B8DFDA,
+      0 5px 9px rgba(30,100,100,.13);
+
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  /* =================================================
+     MODE MUROJAAH
+     Toolbar mengikuti bentuk Mode Menyimak
+     ================================================= */
+
+  /* ATURAN: .mushaf-bottom-toolbar.recitation-active */
+.mushaf-bottom-toolbar.recitation-active {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+ /* Poin dan timer - kelompok tengah */
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active .recitation-toolbar */
+.mushaf-bottom-toolbar.recitation-active .recitation-toolbar {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+  /* ATURAN: .mushaf-bottom-toolbar.recitation-active .recitation-errors-btn, .mushaf-bottom-toolbar.recitation-active .recit... */
+.mushaf-bottom-toolbar.recitation-active .recitation-errors-btn,
+.mushaf-bottom-toolbar.recitation-active .recitation-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Timer tetap 48px */
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active .recitation-timer */
+.mushaf-bottom-toolbar.recitation-active .recitation-timer {
+  height: 48px;
+  min-height: 48px;
+}
+
+  /* Tombol pilihan lokasi: ikon buku saja pada Mode Murojaah */
+  /* ATURAN: .mushaf-bottom-toolbar.recitation-active .surah-toolbar-btn */
+.mushaf-bottom-toolbar.recitation-active 
+  .surah-toolbar-btn {
+    display: flex;
+    flex: 0 0 48px;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    padding: 0;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  /* Sembunyikan nama Surah, Halaman, Juz, dan Hizb hanya di Murojaah */
+  /* ATURAN: .mushaf-bottom-toolbar.recitation-active .surah-toolbar-details */
+.mushaf-bottom-toolbar.recitation-active .surah-toolbar-details {
+    display: none !important;
+  }
+
+  /* Tombol mata bulat di kanan informasi lokasi */
+  /* ATURAN: .mushaf-bottom-toolbar.recitation-active .visibility-toolbar-btn */
+.mushaf-bottom-toolbar.recitation-active .visibility-toolbar-btn {
+    display: flex;
+    flex: 0 0 48px;
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    border-radius: 50%;
+  }
+
+ /* =================================================
+   PANEL MELAFALKAN
+   ================================================= */
+
+/* ATURAN: .recitation-toolbar */
+.recitation-toolbar {
+  display: none;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+/* ATURAN: .recitation-toolbar.active */
+.recitation-toolbar.active {
+  display: flex;
+}
+
+/* =========================================
+   MUROJAAH - EMPAT TOMBOL DI TENGAH
+========================================= */
+
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active */
+.mushaf-bottom-toolbar.recitation-active {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* Kelompok Poin dan Timer */
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active .recitation-toolbar */
+.mushaf-bottom-toolbar.recitation-active
+.recitation-toolbar {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+/* Timer */
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active .recitation-timer */
+.mushaf-bottom-toolbar.recitation-active
+.recitation-timer {
+  flex: 0 0 42px !important;
+  margin: 0 !important;
+}
+
+/* Tombol Poin */
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active .recitation-errors-btn */
+.mushaf-bottom-toolbar.recitation-active
+.recitation-errors-btn {
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+}
+
+/* Tombol Buku */
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active .surah-toolbar-btn */
+.mushaf-bottom-toolbar.recitation-active
+.surah-toolbar-btn {
+  flex: 0 0 42px !important;
+  margin: 0 !important;
+}
+
+/* Tombol Mata */
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active .visibility-toolbar-btn */
+.mushaf-bottom-toolbar.recitation-active
+.visibility-toolbar-btn {
+  flex: 0 0 42px !important;
+  margin: 0 !important;
+}
+  /* TIMER */
+  /* ATURAN: .recitation-timer */
+.recitation-timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #B4E4DF;
+    border-radius: 20px;
+
+    background: linear-gradient(
+      145deg,
+      #FFFFFF,
+      #E4F8F5
+    );
+
+    color: #263445;
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.95),
+      0 3px 0 #B8DFDA,
+      0 5px 8px rgba(30,100,100,.13);
+  }
+
+  /* ATURAN: .recitation-dot */
+.recitation-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #EF4444;
+
+    box-shadow: 0 0 0 3px rgba(249,115,22,.15);
+  }
+
+  /* ATURAN: .recitation-toolbar.recording .recitation-dot */
+.recitation-toolbar.recording .recitation-dot {
+    animation: recitationBlink .8s infinite alternate;
+  }
+
+  /* KONDISI: @keyframes recitationBlink */
+@keyframes recitationBlink {
+    from {
+      background: #EF4444;
+      box-shadow: 0 0 0 2px rgba(249,115,22,.15);
+    }
+
+    to {
+      background: #F97316;
+      box-shadow: 0 0 0 5px rgba(249,115,22,.2);
+    }
+  }
+
+ /* TOMBOL POIN MUROJAAH */
+/* ATURAN: .recitation-errors-btn */
+.recitation-errors-btn {
+  flex: 0 0 42px;
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  margin: 0;
+
+  border: 1px solid #cce9e2;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #f4fbf9 55%,
+    #e4f5f0 100%
+  );
+
+  box-shadow:
+    0 3px 0 #c5e4dc,
+    0 4px 8px rgba(30, 90, 80, .13),
+    inset 0 2px 3px rgba(255,255,255,.95);
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* IKON BINTANG EMAS */
+/* ATURAN: .recitation-points-icon */
+.recitation-points-icon {
+  display: block;
+  width: 25px;
+  height: 25px;
+
+  filter:
+    drop-shadow(0 1px 0 #a87512)
+    drop-shadow(0 2px 1px rgba(120, 80, 0, .25));
+}
+/* TEMA LAILAN - TOMBOL POIN */
+/* ATURAN: html[data-theme="lailan"] .recitation-errors-btn */
+html[data-theme="lailan"] .recitation-errors-btn {
+  background: linear-gradient(
+    145deg,
+    #24475B 0%,
+    #19384D 55%,
+    #142D40 100%
+  );
+
+  border: 1px solid rgba(125,211,225,.25);
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.09),
+    0 3px 0 rgba(5,20,35,.45),
+    0 5px 9px rgba(0,0,0,.20);
+}
+
+/* Bintang tetap kuning keemasan */
+/* ATURAN: html[data-theme="lailan"] .recitation-points-icon */
+html[data-theme="lailan"] .recitation-points-icon {
+  filter:
+    drop-shadow(0 1px 0 #A87512)
+    drop-shadow(0 2px 2px rgba(0,0,0,.4));
+}
+
+/* Timer tetap menggunakan warna Lailan */
+/* ATURAN: html[data-theme="lailan"] .recitation-timer */
+html[data-theme="lailan"] .recitation-timer {
+  background: linear-gradient(145deg, #24475B, #19384D);
+  border-color: rgba(125,211,225,.25);
+  color: #EDF7FA;
+}
+
+ /* EFEK TEKAN */
+/* ATURAN: .recitation-errors-btn:active */
+.recitation-errors-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #c5e4dc,
+    inset 0 2px 3px rgba(255,255,255,.8);
+}
+}
+/* OVERLAY */
+/* ATURAN: .mushaf-menu-overlay */
+.mushaf-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 2000;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 380ms ease;
+}
+
+/* BOTTOM SHEET */
+/* ATURAN: .mushaf-bottom-sheet */
+.mushaf-bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 88dvh;
+  max-height: 900px;
+
+  background: #fff;
+  color: #263445;
+
+  border-radius: 30px 30px 0 0;
+  z-index: 2001;
+
+  transform: translateY(100%);
+    transition:
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 900ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform, translate;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ATURAN: .mushaf-menu-overlay.active */
+.mushaf-menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ATURAN: .mushaf-bottom-sheet.active */
+.mushaf-bottom-sheet.active {
+  transform: translateY(0);
+}
+
+/* HANDLE */
+/* ATURAN: .mushaf-sheet-handle */
+.mushaf-sheet-handle {
+  flex: 0 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ATURAN: .mushaf-sheet-handle span */
+.mushaf-sheet-handle span {
+  width: 48px;
+  height: 5px;
+  border-radius: 10px;
+  background: #aaa;
+}
+
+/* ISI MENU */
+/* ATURAN: .mushaf-sheet-content */
+.mushaf-sheet-content {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 27px 30px;
+}
+
+/* ATURAN: .last-reading-section h3, .surah-list-section h3 */
+.last-reading-section h3,
+.surah-list-section h3 {
+  font-size: 23px;
+  font-weight: 600;
+  color: #777;
+  margin: 4px 0 18px;
+}
+
+/* TAB */
+/* ATURAN: .surah-tabs */
+.surah-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+/* ATURAN: .surah-tab */
+.surah-tab {
+  flex: 1;
+  height: 55px;
+  border: none;
+  border-radius: 30px;
+  background: #f5f5f5;
+  color: #777;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ATURAN: .surah-tab.active */
+.surah-tab.active {
+  background: #fff;
+  border: 1px solid #aaa;
+  color: #222;
+}
+
+/* OPSI DAFTAR */
+/* ATURAN: .surah-list-options */
+.surah-list-options {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+/* ATURAN: .surah-list-options button */
+.surah-list-options button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  color: #888;
+  text-align: left;
+}
+
+/* ATURAN: .surah-list-options small, .surah-list-options strong */
+.surah-list-options small,
+.surah-list-options strong {
+  display: block;
+}
+
+/* ATURAN: .surah-list-options small */
+.surah-list-options small {
+  font-size: 11px;
+}
+
+/* ATURAN: .surah-list-options strong */
+.surah-list-options strong {
+  font-size: 14px;
+  color: #555;
+}
+/* ATURAN: .surah-loading */
+.surah-loading {
+  padding: 25px 12px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}
+/* ATURAN: .surah-list */
+.surah-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0 24px;
+}
+
+/* ATURAN: .surah-item */
+.surah-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e8e3d8;
+  border-radius: 12px;
+  background: #fff;
+  color: #24344d;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ATURAN: .surah-item:active */
+.surah-item:active {
+  background: #f2f6f4;
+}
+
+/* ATURAN: .surah-number */
+.surah-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #edf4ef;
+  color: #28634b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ATURAN: .surah-item-main */
+.surah-item-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ATURAN: .surah-item-name */
+.surah-item-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ATURAN: .surah-item-meta */
+.surah-item-meta {
+  margin-top: 4px;
+  color: #7b8490;
+  font-size: 11px;
+}
+
+/* ATURAN: .surah-item-arabic */
+.surah-item-arabic {
+  font-size: 20px;
+  color: #24344d;
+  direction: rtl;
+}
+
+/* ATURAN: .surah-item-page */
+.surah-item-page {
+  color: #7b8490;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* ATURAN: .surah-loading */
+.surah-loading {
+  padding: 25px;
+  color: #7b8490;
+  text-align: center;
+  font-size: 13px;
+}
+/* ATURAN: .surah-item-arabic */
+.surah-item-arabic {
+  font-family: "Noto Naskh Arabic", serif;
+  font-size: 22px;
+  line-height: 1.8;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+/* Area atas bottom sheet tetap */
+/* ATURAN: #mushafBottomSheet */
+#mushafBottomSheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Area daftar surah menjadi area scroll */
+/* ATURAN: #surahTabContent */
+#surahTabContent {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Daftar surah */
+/* ATURAN: .surah-list */
+.surah-list {
+  padding-bottom: 24px;
+}
+
+/* =================================
+   PEMBAGIAN AREA BOTTOM SHEET
+================================= */
+
+/* ATURAN: .mushaf-bottom-sheet */
+.mushaf-bottom-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ATURAN: .mushaf-sheet-content */
+.mushaf-sheet-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Bagian atas tetap diam */
+/* ATURAN: .last-reading-section, .surah-list-section */
+.last-reading-section,
+.surah-list-section {
+  flex-shrink: 0;
+}
+
+/* Area mulai dari Urut Berdasarkan */
+/* ATURAN: .surah-list-scroll */
+.surah-list-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Konten daftar */
+/* ATURAN: #surahTabContent */
+#surahTabContent {
+  overflow: visible;
+  min-height: 0;
+}
+
+/* ATURAN: .surah-list */
+.surah-list {
+  padding-bottom: 24px;
+}
+/* DAFTAR JUZ */
+
+/* ATURAN: .juz-item */
+.juz-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 8px;
+  border: 1px solid #e8e3d8;
+  border-radius: 12px;
+  background: #fff;
+  color: #24344d;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ATURAN: .juz-item:active */
+.juz-item:active {
+  background: #f0f6ff;
+}
+
+/* ATURAN: .juz-number */
+.juz-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #eaf2ff;
+  color: #2463a6;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ATURAN: .juz-details */
+.juz-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+}
+
+/* ATURAN: .juz-details strong */
+.juz-details strong {
+  color: #26364a;
+  font-size: 14px;
+}
+
+/* ATURAN: .juz-details small */
+.juz-details small {
+  color: #8792a1;
+  font-size: 12px;
+}
+
+/* ATURAN: .juz-page */
+.juz-page {
+  color: #718096;
+  font-size: 12px;
+  white-space: nowrap;
+}
+/* ATURAN: .last-reading-list */
+.last-reading-list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scrollbar-width: none;
+}
+
+/* ATURAN: .last-reading-list::-webkit-scrollbar */
+.last-reading-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* ATURAN: .last-reading-card */
+.last-reading-card {
+  flex: 0 0 250px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #e5e5e5;
+  border-radius: 13px;
+  background: #fff;
+  color: #24344d;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ATURAN: .last-reading-card.active */
+.last-reading-card.active {
+  border-color: #70c9a8;
+  background: #f0fff8;
+}
+
+/* ATURAN: .last-reading-verse */
+.last-reading-verse {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border: 1px solid #70c9a8;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+/* ATURAN: .last-reading-details */
+.last-reading-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+/* ATURAN: .last-reading-details strong */
+.last-reading-details strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ATURAN: .last-reading-details small */
+.last-reading-details small {
+  color: #858585;
+  font-size: 12px;
+}
+
+/* ATURAN: .last-reading-arrow */
+.last-reading-arrow {
+  margin-left: auto;
+  color: #70c9a8;
+  font-size: 30px;
+}
+/* KONDISI: @font-face */
+@font-face {
+  font-family: "surahnames";
+  src: url("/assets/fonts/sura_names.woff2") format("woff2");
+  font-display: block;
+}
+/* ATURAN: .surah-item-arabic */
+.surah-item-arabic {
+  font-family: "surahnames", serif;
+  direction: rtl;
+  font-size: 30px;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #24344d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  margin-right: -5px;
+}
+
+/* =================================
+   PANEL PENGATURAN MENYIMAK
+================================= */
+
+/* ATURAN: .listening-overlay */
+.listening-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+/* ATURAN: .listening-overlay.active */
+.listening-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ATURAN: .listening-panel */
+.listening-panel {
+  width: 100%;
+  max-width: 600px;
+  height: 94dvh;
+  background: #fff;
+  color: #222;
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform .3s ease;
+  overflow: hidden;
+}
+
+/* ATURAN: .listening-overlay.active .listening-panel */
+.listening-overlay.active .listening-panel {
+  transform: translateY(0);
+}
+
+/* ATURAN: .listening-header */
+.listening-header {
+  flex-shrink: 0;
+  min-height: 58px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ATURAN: .listening-header button */
+.listening-header button {
+  border: none;
+  background: transparent;
+  color: #888;
+  font-size: 36px;
+  line-height: 1;
+}
+
+/* ATURAN: .listening-content */
+.listening-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+  overscroll-behavior: contain;
+}
+
+/* ATURAN: .listening-content h3 */
+.listening-content h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 4px 0 20px;
+}
+
+/* ATURAN: .listening-label */
+.listening-label {
+  display: block;
+  color: #777;
+  font-size: 15px;
+  margin: 18px 0 8px;
+}
+
+/* ATURAN: .listening-select */
+.listening-select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  margin-bottom: 10px;
+  border: 1px solid #bbb;
+  border-radius: 12px;
+  background: #fff;
+  color: #333;
+  font-size: 15px;
+}
+
+/* ATURAN: .listening-download */
+.listening-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+/* ATURAN: .listening-options */
+.listening-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* ATURAN: .listening-options button, .listening-presets button */
+.listening-options button,
+.listening-presets button {
+  min-height: 42px;
+  padding: 6px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #fff;
+  color: #777;
+  font-size: 14px;
+}
+
+/* ATURAN: .listening-options button.selected */
+.listening-options button.selected {
+  background: #171717;
+  color: #fff;
+  font-weight: 700;
+}
+/* ATURAN: .listening-presets button.selected */
+.listening-presets button.selected {
+  background: #171717;
+  color: #fff;
+  font-weight: 700;
+  border-color: #171717;
+}
+/* ATURAN: .repeat-options */
+.repeat-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ATURAN: .listening-divider */
+.listening-divider {
+  height: 1px;
+  background: #ddd;
+  margin: 22px 0;
+}
+
+/* ATURAN: .listening-presets */
+.listening-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* ATURAN: .listening-footer */
+.listening-footer {
+  flex-shrink: 0;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
+  background: #fff;
+}
+
+/* ATURAN: .listening-footer button */
+.listening-footer button {
+  width: 100%;
+  min-height: 62px;
+  border: none;
+  border-radius: 40px;
+  background: #151515;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* KONDISI: @media (min-width: 901px) */
+@media (min-width: 901px) {
+  /* ATURAN: .listening-overlay */
+.listening-overlay {
+    align-items: center;
+  }
+
+  /* ATURAN: .listening-panel */
+.listening-panel {
+    height: min(850px, 90vh);
+    border-radius: 20px;
+  }
+}
+/* ATURAN: .range-picker-trigger */
+.range-picker-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ATURAN: .range-picker-trigger span:last-child */
+.range-picker-trigger span:last-child {
+  font-weight: 500;
+}
+
+/* ATURAN: .ayah-picker-overlay */
+.ayah-picker-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  background: rgba(0,0,0,.4);
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ATURAN: .ayah-picker-overlay.active */
+.ayah-picker-overlay.active {
+  display: flex;
+}
+
+/* ATURAN: .ayah-picker-panel */
+.ayah-picker-panel {
+  width: 100%;
+  max-width: 600px;
+  height: 430px;
+  background: white;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ATURAN: .ayah-picker-header */
+.ayah-picker-header {
+  height: 55px;
+  padding: 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+/* ATURAN: .ayah-picker-header button */
+.ayah-picker-header button {
+  border: 0;
+  background: none;
+  color: #2563eb;
+  font-size: 15px;
+}
+
+/* ATURAN: .ayah-picker-columns */
+.ayah-picker-columns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+
+/* ATURAN: .ayah-picker-list */
+.ayah-picker-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+}
+
+/* ATURAN: .ayah-picker-option */
+.ayah-picker-option {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #222;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ATURAN: .ayah-picker-option.selected */
+.ayah-picker-option.selected {
+  background: #eee;
+  font-weight: 600;
+}
+
+/* ATURAN: .ayah-picker-option:active */
+.ayah-picker-option:active {
+  background: #e5e5e5;
+}
+
+/* TOOLBAR MENYIMAK */
+/* ATURAN: .listening-toolbar */
+.listening-toolbar {
+  display: none;
+}
+
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+  /* ATURAN: .listening-toolbar.active */
+.listening-toolbar.active {
+  position: fixed;
+  left: 12px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  width: calc(100% - 166px);
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+
+  padding: 0;
+
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+
+  z-index: 1002;
+}
+
+  /* ATURAN: .listening-toolbar button */
+.listening-toolbar button {
+    flex: 1;
+    height: 38px;
+    border: 0;
+    border-radius: 11px;
+    background: rgba(30,45,65,.08);
+    color: #263445;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* ATURAN: .listening-toolbar #stopListeningBtn */
+.listening-toolbar #stopListeningBtn {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+}
+/* ATURAN: .mushaf-bottom-toolbar.hidden */
+.mushaf-bottom-toolbar.hidden {
+  display: none !important;
+}
+/* ATURAN: .mushaf-bottom-toolbar.recitation-active ~ #listeningToolbar */
+.mushaf-bottom-toolbar.recitation-active
+~ #listeningToolbar {
+  display: none !important;
+  pointer-events: none !important;
+}
+/* Toolbar Menyimak: area tombol Surah */
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+  /* ATURAN: .mushaf-bottom-toolbar.listening-active .surah-toolbar-btn */
+.mushaf-bottom-toolbar.listening-active .surah-toolbar-btn {
+    visibility: hidden;
+  }
+
+  /* ATURAN: .listening-toolbar.active */
+.listening-toolbar.active {
+  position: fixed;
+  left: 12px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  width: calc(100% - 166px);
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+
+  padding: 0;
+
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+
+  z-index: 1002;
+}
+
+  /* ATURAN: .listening-toolbar button */
+.listening-toolbar button {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 3px;
+    border: 0;
+    border-radius: 11px;
+    background: rgba(30,45,65,.08);
+    color: #263445;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ATURAN: .listening-toolbar #stopListeningBtn */
+.listening-toolbar #stopListeningBtn {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+}
+
+/* Tombol putar ulang menggantikan seluruh kontrol menyimak */
+/* ATURAN: .listening-toolbar #resumeListeningBtn */
+.listening-toolbar #resumeListeningBtn {
+  display: none;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 11px;
+  background: #dbeafe;
+  color: #1d4ed8 !important;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ATURAN: .listening-toolbar.resume-mode #resumeListeningBtn */
+.listening-toolbar.resume-mode #resumeListeningBtn {
+  display: flex;
+}
+/* ATURAN: .listening-toolbar.resume-mode #prevListeningAyah, .listening-toolbar.resume-mode #nextListeningAyah, .listening... */
+.listening-toolbar.resume-mode #prevListeningAyah,
+.listening-toolbar.resume-mode #nextListeningAyah,
+.listening-toolbar.resume-mode #listeningSpeedBtn,
+.listening-toolbar.resume-mode #stopListeningBtn {
+  display: none;
+}
+
+/* ATURAN: .listening-toolbar.resume-mode #resumeListeningBtn */
+.listening-toolbar.resume-mode #resumeListeningBtn {
+  display: flex;
+}
+/* ATURAN: .quick-menu button */
+.quick-menu button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+
+/* ATURAN: .quick-menu button:focus, .quick-menu button:active */
+.quick-menu button:focus,
+.quick-menu button:active {
+  -webkit-tap-highlight-color: transparent;
+}
+/* Ikon khusus Melafalkan */
+/* ATURAN: .recitation-floating-icon */
+.recitation-floating-icon {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  color: white;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* ATURAN: .floating-menu-btn.recitation-mode #floatingMenuIcon */
+.floating-menu-btn.recitation-mode #floatingMenuIcon {
+  display: none;
+}
+
+/* ATURAN: .floating-menu-btn.recitation-mode .recitation-floating-icon */
+.floating-menu-btn.recitation-mode .recitation-floating-icon {
+  display: block;
+}
+/* Ikon mikrofon tampil saat belum merekam */
+/* ATURAN: .floating-menu-btn.recitation-mode #recitationMicIcon */
+.floating-menu-btn.recitation-mode
+#recitationMicIcon {
+  display: block;
+}
+
+/* ATURAN: .floating-menu-btn.recitation-mode.recording #recitationMicIcon */
+.floating-menu-btn.recitation-mode.recording
+#recitationMicIcon {
+  display: none;
+}
+
+/* Ikon Stop tampil saat sedang merekam */
+/* ATURAN: .floating-menu-btn.recitation-mode #recitationStopIcon */
+.floating-menu-btn.recitation-mode
+#recitationStopIcon {
+  display: none;
+}
+
+/* ATURAN: .floating-menu-btn.recitation-mode.recording #recitationStopIcon */
+.floating-menu-btn.recitation-mode.recording
+#recitationStopIcon {
+  display: block;
+}
+/* =========================================
+   DETEKSI KESALAHAN - FULLSCREEN BOTTOM SHEET
+========================================= */
+
+/* OVERLAY MEMENUHI VIEWPORT */
+/* ATURAN: #recitationErrorsSheet, #recitationHistorySheet */
+#recitationErrorsSheet,
+#recitationHistorySheet {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100vw !important;
+  height: 100dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  z-index: 2147483000 !important;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity .25s ease,
+    visibility .25s ease;
+
+  isolation: isolate;
+  box-sizing: border-box;
+}
+/* ATURAN: #recitationErrorsSheet.active, #recitationHistorySheet.active */
+#recitationErrorsSheet.active,
+#recitationHistorySheet.active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* LATAR GELAP TRANSPARAN */
+/* ATURAN: #recitationErrorsSheet .recitation-errors-backdrop, #recitationHistorySheet .recitation-errors-backdrop */
+#recitationErrorsSheet .recitation-errors-backdrop,
+#recitationHistorySheet .recitation-errors-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  background: rgba(0, 0, 0, .62) !important;
+
+  z-index: 0;
+}
+
+/* PANEL */
+/* ATURAN: #recitationErrorsSheet .recitation-errors-sheet, #recitationHistorySheet .recitation-errors-sheet */
+#recitationErrorsSheet .recitation-errors-sheet,
+#recitationHistorySheet .recitation-errors-sheet {
+  --error-bg: #ffffff;
+  --error-text: #171717;
+  --error-muted: #777777;
+  --error-green: #55d19d;
+
+  position: absolute !important;
+
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+
+  width: 100vw !important;
+  max-width: none !important;
+  min-width: 0 !important;
+
+  height: 94dvh !important;
+  max-height: 94dvh !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--error-bg) !important;
+  color: var(--error-text) !important;
+
+  border-radius: 30px 30px 0 0;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  z-index: 1;
+
+  transform: translateY(100%);
+  transition: transform .3s ease;
+
+  touch-action: pan-y;
+}
+
+/* ATURAN: #recitationErrorsSheet.active .recitation-errors-sheet, #recitationHistorySheet.active .recitation-errors-sheet */
+#recitationErrorsSheet.active .recitation-errors-sheet,
+#recitationHistorySheet.active .recitation-errors-sheet {
+  transform: translateY(0);
+}
+
+/* TEMA GELAP */
+/* ATURAN: [data-theme="lailan"] #recitationErrorsSheet .recitation-errors-sheet, [data-theme="dark"] #recitationErrorsShee... */
+[data-theme="lailan"] #recitationErrorsSheet .recitation-errors-sheet,
+[data-theme="dark"] #recitationErrorsSheet .recitation-errors-sheet,
+[data-theme="lailan"] #recitationHistorySheet .recitation-errors-sheet,
+[data-theme="dark"] #recitationHistorySheet .recitation-errors-sheet {
+  --error-bg: #171c2b;
+  --error-text: #f4f5f8;
+  --error-muted: #a4aab8;
+  --error-green: #55d19d;
+}
+
+/* HANDLE */
+/* ATURAN: .recitation-errors-drag-area */
+.recitation-errors-drag-area {
+  flex: 0 0 34px;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: grab;
+  touch-action: none;
+}
+
+/* ATURAN: .recitation-errors-handle */
+.recitation-errors-handle {
+  width: 48px;
+  height: 5px;
+
+  border-radius: 20px;
+  background: #aaaaaa;
+}
+
+/* INTRO */
+/* ATURAN: .recitation-errors-intro */
+.recitation-errors-intro {
+  flex: 0 0 auto;
+
+  width: 100%;
+  padding: 38px 24px 18px;
+
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* ATURAN: .recitation-errors-icon */
+.recitation-errors-icon {
+  width: 120px;
+  height: 120px;
+
+  margin: 0 auto 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #62e7a5,
+    #b3ef54
+  );
+
+  color: white;
+  font-size: 48px;
+  font-weight: 800;
+
+  box-shadow:
+    0 0 15px rgba(75, 220, 145, .55),
+    0 0 35px rgba(75, 220, 145, .35);
+}
+
+/* ATURAN: .recitation-errors-intro h2 */
+.recitation-errors-intro h2 {
+  margin: 0;
+
+  color: var(--error-text);
+
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* ATURAN: .recitation-errors-subtitle */
+.recitation-errors-subtitle {
+  margin: 32px 0 0;
+
+  color: var(--error-muted);
+
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+/* ISI YANG BISA DI-SCROLL */
+/* ATURAN: .recitation-errors-scroll */
+.recitation-errors-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  width: 100%;
+  padding: 0 28px 28px;
+
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ATURAN: .recitation-errors-scroll h3 */
+.recitation-errors-scroll h3 {
+  margin: 0 0 24px;
+
+  color: var(--error-text);
+
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ATURAN: .recitation-errors-scroll .errors-section-title */
+.recitation-errors-scroll .errors-section-title {
+  margin-top: 44px;
+}
+
+/* ATURAN: .recitation-errors-feature */
+.recitation-errors-feature {
+  display: flex;
+  align-items: center;
+
+  gap: 20px;
+  margin: 18px 0;
+
+  color: var(--error-muted);
+
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* ATURAN: .feature-check, .feature-icon */
+.feature-check,
+.feature-icon {
+  flex: 0 0 34px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ATURAN: .feature-check */
+.feature-check {
+  border-radius: 50%;
+
+  background: var(--error-green);
+  color: white;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* ATURAN: .feature-icon */
+.feature-icon {
+  color: var(--error-green);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* ATURAN: .recitation-errors-note */
+.recitation-errors-note {
+  margin: 42px 0 24px;
+
+  color: var(--error-muted);
+
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* FOOTER DAN TOMBOL */
+/* ATURAN: .recitation-errors-footer */
+.recitation-errors-footer {
+  flex: 0 0 auto;
+
+  width: 100%;
+  padding: 18px 27px;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+
+  box-sizing: border-box;
+
+  background: var(--error-bg);
+}
+
+/* ATURAN: .recitation-errors-start-btn */
+.recitation-errors-start-btn {
+  display: block;
+
+  width: 100%;
+  min-height: 76px;
+
+  border: none;
+  border-radius: 50px;
+
+  background: var(--error-green);
+  color: white;
+
+  font-size: 25px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+/* ATURAN: .recitation-errors-start-btn:active */
+.recitation-errors-start-btn:active {
+  transform: scale(.98);
+}
+
+/* LAYAR PENDEK */
+/* KONDISI: @media (max-height: 750px) */
+@media (max-height: 750px) {
+  /* ATURAN: #recitationErrorsSheet .recitation-errors-sheet, #recitationHistorySheet .recitation-errors-sheet */
+#recitationErrorsSheet .recitation-errors-sheet,
+#recitationHistorySheet .recitation-errors-sheet {
+    height: 96dvh !important;
+    max-height: 96dvh !important;
+  }
+
+  /* ATURAN: .recitation-errors-intro */
+.recitation-errors-intro {
+    padding-top: 20px;
+  }
+
+  /* ATURAN: .recitation-errors-icon */
+.recitation-errors-icon {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 20px;
+  }
+
+  /* ATURAN: .recitation-errors-subtitle */
+.recitation-errors-subtitle {
+    margin-top: 18px;
+  }
+}
+/* ATURAN: .tilawa-word-display */
+.tilawa-word-display {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding-left: 10px;
+  direction: rtl;
+}
+
+/* ATURAN: .tilawa-word-display.active */
+.tilawa-word-display.active {
+  display: flex;
+}
+
+/* ATURAN: .tilawa-word-label */
+.tilawa-word-label {
+  font-size: 8px;
+  color: #999;
+  direction: ltr;
+}
+
+/* ATURAN: #tilawaWordText */
+#tilawaWordText {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999;
+  line-height: 1.4;
+}
+/* ATURAN: .murojaah-summary-grid */
+.murojaah-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* ATURAN: .murojaah-summary-card */
+.murojaah-summary-card {
+  padding: 18px 14px;
+  border-radius: 14px;
+  background: var(--error-bg);
+  border: 1px solid rgba(128, 128, 128, .2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ATURAN: .murojaah-summary-card strong */
+.murojaah-summary-card strong {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--error-green);
+}
+
+/* ATURAN: .murojaah-summary-card span */
+.murojaah-summary-card span {
+  font-size: 12px;
+  color: var(--error-muted);
+}
+
+/* ATURAN: .murojaah-history-heading */
+.murojaah-history-heading {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 20px 0 12px;
+}
+/* ======================================
+   ANIMASI PEROLEHAN POIN MUROJAAH
+====================================== */
+
+/* ATURAN: .murojaah-flying-point */
+.murojaah-flying-point {
+  position: fixed;
+  z-index: 999999;
+  pointer-events: none;
+  color: #16a34a;
+  font-size: 23px;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(22, 163, 74, .35);
+  will-change: transform, opacity;
+}
+
+/* ATURAN: .murojaah-point-star */
+.murojaah-point-star {
+  position: fixed;
+  z-index: 999999;
+  pointer-events: none;
+  font-size: 27px;
+  color: #facc15;
+  text-shadow: 0 0 12px rgba(250, 204, 21, .9);
+  will-change: transform, opacity;
+}
+
+/* ATURAN: #recitationErrorsBtn.point-arrived */
+#recitationErrorsBtn.point-arrived {
+  animation: murojaahPointBounce .38s cubic-bezier(.22, 1, .36, 1);
+  transform-origin: center;
+}
+
+/* KONDISI: @keyframes murojaahPointBounce */
+@keyframes murojaahPointBounce {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.16);
+  }
+
+  65% {
+    transform: scale(.94);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   MUROJAAH PICKER - PANEL UTAMA
+========================================= */
+
+.murojaah-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  padding: 0;
+
+  background: rgba(5, 15, 25, .55);
+  backdrop-filter: blur(8px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 600ms ease,
+    visibility 600ms ease;
+}
+
+.murojaah-picker-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.murojaah-picker-panel {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 92dvh;
+  max-height: 900px;
+  min-height: 0;
+
+  margin: 0 auto;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    clamp(14px, 4vw, 48px)
+    max(12px, env(safe-area-inset-bottom));
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 28px 28px 0 0;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 45%,
+      rgba(90, 225, 207, .13),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 90% 10%,
+      rgba(75, 190, 235, .13),
+      transparent 38%
+    ),
+    linear-gradient(145deg, #f8fffd, #eafaf8 55%, #f5fcff);
+
+  color: #111827;
+
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, .15);
+
+  transform: translateY(100%);
+
+  transition:
+    transform 600ms cubic-bezier(.22, 1, .36, 1);
+
+  will-change: transform;
+}
+
+.murojaah-picker-overlay.active .murojaah-picker-panel {
+  transform: translateY(0);
+}
+
+/* ATURAN: .murojaah-picker-panel::before */
+.murojaah-picker-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .10;
+  background-image:
+    radial-gradient(circle at center,
+      transparent 0 20px,
+      #46cfc2 21px 22px,
+      transparent 23px 38px);
+  background-size: 76px 76px;
+}
+
+.murojaah-picker-panel::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 46px;
+  height: 5px;
+
+  border-radius: 10px;
+  background: rgba(100, 116, 139, .4);
+
+  z-index: 10;
+}
+
+/* ATURAN: .murojaah-picker-header */
+.murojaah-picker-header {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+padding-top: 12px;
+}
+
+
+/* ATURAN: .murojaah-picker-header h2 */
+.murojaah-picker-header h2 {
+  margin: 0;
+  color: #111827;
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 900;
+}
+
+/* ATURAN: .murojaah-picker-header p */
+.murojaah-picker-header p {
+  margin: 7px 0 0;
+  color: #374151;
+  font-size: 13px;
+}
+
+/* ATURAN: .murojaah-picker-header button */
+.murojaah-picker-header button {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #d9f5f1;
+  color: #173f46;
+  font-size: 23px;
+  cursor: pointer;
+}
+/* ATURAN: .murojaah-picker-header > div:first-child */
+.murojaah-picker-header > div:first-child {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+/* ATURAN: .murojaah-tilawa-intro */
+.murojaah-tilawa-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+   width: calc(100% + 50px);
+  max-width: none;
+  box-sizing: border-box;
+  box-sizing: border-box;
+
+  margin-top: 13px;
+  padding: 11px 14px;
+  border: 1px solid rgba(65, 210, 196, .3);
+  border-radius: 13px;
+  background: linear-gradient(110deg, #effffb, #e5f9ff);
+  color: #111827;
+}
+
+/* ATURAN: .murojaah-tilawa-icon */
+.murojaah-tilawa-icon {
+  flex-shrink: 0;
+  font-size: 26px;
+}
+
+/* ATURAN: .murojaah-tilawa-intro span:last-child */
+.murojaah-tilawa-intro span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ATURAN: .murojaah-tilawa-intro strong */
+.murojaah-tilawa-intro strong {
+  font-size: 14px;
+  font-weight: 900;
+  color: #111827;
+}
+
+/* ATURAN: .murojaah-tilawa-intro small */
+.murojaah-tilawa-intro small {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #333;
+}
+/* TAB SURAH / JUZ / HALAMAN */
+
+/* ATURAN: .murojaah-location-tabs */
+.murojaah-location-tabs {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 16px auto 8px;
+}
+
+/* ATURAN: .murojaah-location-tab */
+.murojaah-location-tab {
+  min-width: 0;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 5px;
+  border: 1px solid rgba(60, 180, 175, .18);
+  border-radius: 16px;
+  background: rgba(255,255,255,.72);
+  color: #263238;
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+/* ATURAN: .murojaah-location-tab .tab-svg-icon */
+.murojaah-location-tab .tab-svg-icon {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+}
+
+/* ATURAN: .murojaah-location-tab .tab-svg-icon svg */
+.murojaah-location-tab .tab-svg-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* ATURAN: .murojaah-location-tab strong */
+.murojaah-location-tab strong {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* ATURAN: .murojaah-location-tab small */
+.murojaah-location-tab small {
+  color: #52666a;
+  font-size: 10px;
+}
+
+/* ATURAN: .murojaah-location-tab.active */
+.murojaah-location-tab.active {
+  border: 2px solid #43cfc5;
+  background: linear-gradient(135deg, #d9fff7, #c8f1f8);
+  color: #102f36;
+  box-shadow: 0 5px 18px rgba(55, 190, 184, .16);
+  transform: translateY(-2px);
+}
+
+/* AREA RODA */
+
+/* ATURAN: .murojaah-wheel-area */
+.murojaah-wheel-area {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 180px;
+  margin: 8px auto 14px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+
+/* ATURAN: .murojaah-wheel-area:active */
+.murojaah-wheel-area:active {
+  cursor: grabbing;
+}
+
+/* ATURAN: .murojaah-wheel */
+.murojaah-wheel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* PUSAT RODA */
+
+/* ATURAN: .murojaah-wheel-center */
+.murojaah-wheel-center {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 116px;
+  height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(62, 205, 193, .65);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e9fffa, #c8f5f2, #d8f5ff);
+  color: #176f76;
+ transform: translate(3mm, -50%);
+  z-index: 2;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 8px rgba(73, 211, 197, .08),
+    0 0 28px rgba(57, 204, 195, .25);
+  overflow: visible;
+}
+/* ATURAN: .murojaah-center-content */
+.murojaah-center-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+/* ATURAN: .murojaah-center-symbol */
+.murojaah-center-symbol {
+  display: block;
+  width: 100%;
+  font-size: 23px;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ATURAN: .murojaah-center-content small */
+.murojaah-center-content small {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ORBIT LAMA - PERTAHANKAN ANIMASI DAN TITIKNYA */
+/* ATURAN: .murojaah-center-orbit */
+.murojaah-center-orbit {
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(57, 196, 190, .55);
+  border-radius: 50%;
+  animation: murojaahOrbit 14s linear infinite;
+}
+
+/* ATURAN: .murojaah-center-orbit::before, .murojaah-center-orbit::after */
+.murojaah-center-orbit::before,
+.murojaah-center-orbit::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38cfc1;
+  box-shadow: 0 0 12px #38cfc1;
+}
+
+/* ATURAN: .murojaah-center-orbit::before */
+.murojaah-center-orbit::before {
+  top: 10%;
+  left: 20%;
+}
+
+/* ATURAN: .murojaah-center-orbit::after */
+.murojaah-center-orbit::after {
+  right: 8%;
+  bottom: 22%;
+}
+
+/* ATURAN: .murojaah-center-orbit.orbit-two */
+.murojaah-center-orbit.orbit-two {
+  inset: -16px;
+  border-style: dashed;
+  opacity: .55;
+  animation-duration: 24s;
+  animation-direction: reverse;
+}
+
+/* KONDISI: @keyframes murojaahOrbit */
+@keyframes murojaahOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ITEM RODA */
+
+/* ATURAN: .murojaah-wheel-item */
+.murojaah-wheel-item {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 160px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: #24344d;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    left .22s ease,
+    top .22s ease,
+    opacity .2s ease,
+    scale .2s ease,
+    color .2s ease;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+/* ATURAN: .murojaah-wheel-item.visible */
+.murojaah-wheel-item.visible {
+  opacity: .8;
+  pointer-events: auto;
+}
+
+/* ATURAN: .murojaah-wheel-item.selected */
+.murojaah-wheel-item.selected {
+  opacity: 1 !important;
+  z-index: 10;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+
+  color: #102f36;
+  font-size: inherit !important;
+  font-weight: 900;
+
+  /* Jangan memperbesar seluruh elemen */
+  scale: 1;
+}
+/* Teks pilihan Surah, Juz, dan Halaman */
+/* ATURAN: .murojaah-wheel-item.selected span */
+.murojaah-wheel-item.selected span {
+  font-size: 19px !important;
+  font-weight: 900;
+  white-space: nowrap;
+  translate: -50px 0;
+}
+
+/* SVG Arab pilihan Surah, Juz, dan Halaman */
+/* ATURAN: .murojaah-wheel-item.selected img */
+.murojaah-wheel-item.selected img {
+  width: 80px !important;
+  height: auto !important;
+  max-height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  translate: -60px 0;
+}
+
+/* ATURAN: .murojaah-wheel-item img */
+.murojaah-wheel-item img {
+  width: 44px;
+  height: 36px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* ATURAN: .murojaah-wheel-item span */
+.murojaah-wheel-item span {
+  color: #111827;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+  line-height: 1.3;
+}
+
+/* ATURAN: .murojaah-wheel-number, .murojaah-location-number */
+.murojaah-wheel-number,
+.murojaah-location-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d9fff7, #c8f1f8);
+  color: #111827;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* ATURAN: .murojaah-location-number */
+.murojaah-location-number {
+  width: 54px;
+  height: 54px;
+  font-size: 23px;
+}
+
+/* KARTU LOKASI TERPILIH */
+
+/* ATURAN: .murojaah-selected-info */
+.murojaah-selected-info {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 82px;
+  margin: 0 auto;
+  padding: 12px;
+  border: 2px solid rgba(55, 190, 184, .42);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #effffb, #e1f8fb);
+  color: #111827;
+}
+/* ATURAN: .murojaah-selected-info */
+.murojaah-selected-info {
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+/* ATURAN: .murojaah-selected-info:active */
+.murojaah-selected-info:active {
+  transform: scale(.985);
+  box-shadow: 0 4px 15px rgba(55, 190, 184, .2);
+}
+
+/* ATURAN: .murojaah-selected-info:focus-visible */
+.murojaah-selected-info:focus-visible {
+  outline: 3px solid #39c9bd;
+  outline-offset: 3px;
+}
+
+/* ATURAN: #murojaahSelectedSvg img */
+#murojaahSelectedSvg img {
+  display: block;
+  width: 105px;
+  height: 54px;
+  object-fit: contain;
+}
+
+/* ATURAN: .murojaah-selected-text */
+.murojaah-selected-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ATURAN: .murojaah-selected-text strong */
+.murojaah-selected-text strong {
+  color: #111827;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* ATURAN: .murojaah-selected-text span */
+.murojaah-selected-text span {
+  color: #374151;
+  font-size: 12px;
+}
+
+/* FOOTER DAN TOMBOL */
+
+/* ATURAN: .murojaah-picker-footer */
+.murojaah-picker-footer {
+  position: relative;
+  z-index: 5;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 1100px;
+  margin: 12px auto 0;
+}
+
+/* ATURAN: .murojaah-picker-footer button */
+.murojaah-picker-footer button {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    #53e2ce 0%,
+    #36c9c9 48%,
+    #42b8e9 100%
+  );
+  color: #102f36;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(51, 198, 194, .25);
+}
+
+/* ATURAN: .murojaah-picker-footer button:active */
+.murojaah-picker-footer button:active {
+  transform: scale(.985);
+}
+
+/* TEMA LAILAN */
+
+/* ATURAN: html[data-theme="lailan"] .murojaah-picker-panel */
+html[data-theme="lailan"] .murojaah-picker-panel {
+  background:
+    radial-gradient(ellipse at 15% 45%,
+      rgba(90, 225, 207, .12), transparent 42%),
+    linear-gradient(145deg, #e8f8f5, #dff3f4);
+  color: #111827;
+}
+
+/* RESPONSIVE */
+
+/* KONDISI: @media (max-width: 600px) */
+@media (max-width: 600px) {
+  /* ATURAN: .murojaah-picker-panel */
+.murojaah-picker-panel {
+    padding:
+      max(16px, env(safe-area-inset-top))
+      14px
+      max(10px, env(safe-area-inset-bottom));
+  }
+
+  /* ATURAN: .murojaah-picker-header */
+.murojaah-picker-header {
+    gap: 8px;
+  }
+
+  /* ATURAN: .murojaah-picker-header h2 */
+.murojaah-picker-header h2 {
+    font-size: 21px;
+  }
+
+  /* ATURAN: .murojaah-tilawa-intro */
+.murojaah-tilawa-intro {
+  padding: 12px 14px;
+  gap: 11px;
+  border-radius: 15px;
+}
+
+/* ATURAN: .murojaah-tilawa-icon */
+.murojaah-tilawa-icon {
+  font-size: 23px;
+}
+
+/* ATURAN: .murojaah-tilawa-intro strong */
+.murojaah-tilawa-intro strong {
+  font-size: 13px;
+}
+
+/* ATURAN: .murojaah-tilawa-intro small */
+.murojaah-tilawa-intro small {
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+  /* ATURAN: .murojaah-location-tabs */
+.murojaah-location-tabs {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  /* ATURAN: .murojaah-location-tab */
+.murojaah-location-tab {
+    min-height: 62px;
+    border-radius: 13px;
+  }
+
+  /* ATURAN: .murojaah-location-tab strong */
+.murojaah-location-tab strong {
+    font-size: 12px;
+  }
+
+  /* ATURAN: .murojaah-location-tab small */
+.murojaah-location-tab small {
+    font-size: 9px;
+  }
+
+  /* ATURAN: .murojaah-wheel-area */
+.murojaah-wheel-area {
+    min-height: 180px;
+    margin: 5px auto 10px;
+  }
+
+  /* ATURAN: .murojaah-wheel-center */
+.murojaah-wheel-center {
+    left: 8px;
+    width: 82px;
+    height: 82px;
+  }
+
+  /* ATURAN: .murojaah-wheel-item */
+.murojaah-wheel-item {
+    width: 145px;
+    min-height: 46px;
+    padding: 5px 7px;
+    gap: 5px;
+  }
+
+  /* ATURAN: .murojaah-wheel-item img */
+.murojaah-wheel-item img {
+    width: 38px;
+    height: 34px;
+  }
+
+  /* ATURAN: .murojaah-wheel-item span */
+.murojaah-wheel-item span {
+    font-size: 10px;
+  }
+
+  /* ATURAN: .murojaah-selected-info */
+.murojaah-selected-info {
+    min-height: 72px;
+    gap: 10px;
+    padding: 9px;
+  }
+
+  /* ATURAN: #murojaahSelectedSvg img */
+#murojaahSelectedSvg img {
+    width: 82px;
+    height: 48px;
+  }
+
+  /* ATURAN: .murojaah-selected-text strong */
+.murojaah-selected-text strong {
+    font-size: 16px;
+  }
+
+  /* ATURAN: .murojaah-picker-footer */
+.murojaah-picker-footer {
+    margin-top: 9px;
+  }
+
+  /* ATURAN: .murojaah-picker-footer button */
+.murojaah-picker-footer button {
+    min-height: 52px;
+  }
+}
+
+/* KONDISI: @media (max-height: 740px) */
+@media (max-height: 740px) {
+  /* ATURAN: .murojaah-tilawa-intro */
+.murojaah-tilawa-intro {
+    margin-top: 7px;
+    padding: 7px 10px;
+  }
+
+  /* ATURAN: .murojaah-location-tabs */
+.murojaah-location-tabs {
+    margin-top: 9px;
+  }
+
+  /* ATURAN: .murojaah-wheel-area */
+.murojaah-wheel-area {
+    min-height: 145px;
+  }
+
+  /* ATURAN: .murojaah-selected-info */
+.murojaah-selected-info {
+    min-height: 64px;
+  }
+
+  /* ATURAN: .murojaah-picker-footer button */
+.murojaah-picker-footer button {
+    min-height: 48px;
+  }
+}
+
+/* KONDISI: @media (prefers-reduced-motion: reduce) */
+@media (prefers-reduced-motion: reduce) {
+  /* ATURAN: .murojaah-center-orbit */
+.murojaah-center-orbit {
+    animation: none;
+  }
+}
+
+/* =========================================
+   MUROJAAH NAVIGATOR - TAB DAN ANIMASI
+========================================= */
+
+/* ATURAN: .murojaah-picker-panel */
+.murojaah-picker-panel {
+  background:
+    radial-gradient(ellipse at 15% 45%,
+      rgba(90, 225, 207, .13), transparent 42%),
+    radial-gradient(ellipse at 90% 10%,
+      rgba(75, 190, 235, .13), transparent 38%),
+    linear-gradient(145deg, #f8fffd, #eafaf8 55%, #f5fcff);
+  color: #111827;
+}
+
+/* ATURAN: .murojaah-picker-header, .murojaah-location-tabs, .murojaah-wheel-area, .murojaah-selected-info, .murojaah-picke... */
+.murojaah-picker-header,
+.murojaah-location-tabs,
+.murojaah-wheel-area,
+.murojaah-selected-info,
+.murojaah-picker-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tab Surah / Juz / Halaman */
+/* ATURAN: .murojaah-location-tabs */
+.murojaah-location-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto 4px;
+}
+
+/* ATURAN: .murojaah-location-tab */
+.murojaah-location-tab {
+  min-width: 0;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 5px;
+  border: 1px solid rgba(60, 180, 175, .18);
+  border-radius: 16px;
+  background: rgba(255,255,255,.66);
+  color: #263238;
+  cursor: pointer;
+  transition: .22s ease;
+}
+
+/* ATURAN: .murojaah-location-tab .tab-svg-icon */
+.murojaah-location-tab .tab-svg-icon {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+}
+
+/* ATURAN: .murojaah-location-tab .tab-svg-icon svg */
+.murojaah-location-tab .tab-svg-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* ATURAN: .murojaah-location-tab strong */
+.murojaah-location-tab strong {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* ATURAN: .murojaah-location-tab small */
+.murojaah-location-tab small {
+  font-size: 10px;
+  color: #52666a;
+}
+
+/* ATURAN: .murojaah-location-tab.active */
+.murojaah-location-tab.active {
+  border: 2px solid #43cfc5;
+  background: linear-gradient(135deg, #d9fff7, #c8f1f8);
+  color: #102f36;
+  box-shadow: 0 5px 18px rgba(55, 190, 184, .16);
+  transform: translateY(-2px);
+}
+
+/* Pusat roda */
+/* ATURAN: .murojaah-wheel-center */
+.murojaah-wheel-center {
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(62, 205, 193, .65);
+  background: linear-gradient(145deg, #e9fffa, #c8f5f2, #d8f5ff);
+  box-shadow:
+    0 0 0 7px rgba(73, 211, 197, .08),
+    0 0 28px rgba(57, 204, 195, .25);
+}
+
+/* Bingkai pilihan */
+/* ATURAN: .murojaah-wheel-item.selected */
+.murojaah-wheel-item.selected {
+  border: 2px solid #39c9bd;
+  background: linear-gradient(120deg, #dffff7, #d5f4fa);
+  color: #111827;
+  box-shadow: 0 8px 25px rgba(45, 190, 183, .22);
+}
+
+/* Informasi pilihan */
+/* ATURAN: .murojaah-selected-info */
+.murojaah-selected-info {
+  border: 2px solid rgba(55, 190, 184, .4);
+  background: linear-gradient(115deg, #effffb, #e1f8fb);
+  color: #111827;
+}
+
+/* Nomor lokasi */
+/* ATURAN: .murojaah-location-number */
+.murojaah-location-number {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d9fff7, #c8f1f8);
+  color: #111827;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+/* ATURAN: .murojaah-wheel-number */
+.murojaah-wheel-number {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d8f8f2;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* KONDISI: @media (max-width: 600px) */
+@media (max-width: 600px) {
+  /* ATURAN: .murojaah-location-tabs */
+.murojaah-location-tabs {
+    gap: 6px;
+    margin-top: 15px;
+  }
+
+  /* ATURAN: .murojaah-location-tab */
+.murojaah-location-tab {
+    min-height: 63px;
+    border-radius: 13px;
+  }
+
+  /* ATURAN: .murojaah-location-tab strong */
+.murojaah-location-tab strong {
+    font-size: 12px;
+  }
+
+  /* ATURAN: .murojaah-location-tab small */
+.murojaah-location-tab small {
+    font-size: 9px;
+  }
+
+  /* ATURAN: .murojaah-wheel-center */
+.murojaah-wheel-center {
+  width: 106px;
+  height: 106px;
+}
+}
+
+/* ATURAN: .murojaah-wheel-number */
+.murojaah-wheel-number {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #d8f8f2;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 900;
+}
+/* =========================================
+   TOOLBAR MUSHAF MENGAMBANG
+   MENYIMAK DAN MUROJAAH
+========================================= */
+
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+
+  /* Hilangkan latar wadah toolbar Mushaf */
+  /* ATURAN: .mushaf-bottom-toolbar.listening-active, .mushaf-bottom-toolbar.recitation-active */
+.mushaf-bottom-toolbar.listening-active,
+  .mushaf-bottom-toolbar.recitation-active {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+  }
+
+}
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+
+  /* Toolbar dalam kondisi awal setelah refresh */
+  /* ATURAN: .mushaf-bottom-toolbar:not(.listening-active):not(.recitation-active) */
+.mushaf-bottom-toolbar:not(.listening-active):not(.recitation-active) {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+}
+/* =========================================
+   TOMBOL AUDIO MENYIMAK - BULAT 3D
+   ========================================= */
+
+/* ATURAN: .listening-toolbar button */
+.listening-toolbar button {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+
+  flex: 0 0 48px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border: 1px solid #B4E4DF !important;
+  border-radius: 50% !important;
+
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F4FBF9 55%,
+    #E4F5F0 100%
+  ) !important;
+
+  color: #238F8B !important;
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.95),
+    0 3px 0 #B8DFDA,
+    0 5px 8px rgba(30,100,100,.13) !important;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* IKON TOMBOL AUDIO */
+/* ATURAN: .listening-toolbar button svg */
+.listening-toolbar button svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+}
+
+/* TOMBOL KECEPATAN */
+/* ATURAN: .listening-toolbar #listeningSpeedBtn */
+.listening-toolbar #listeningSpeedBtn {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+/* TOMBOL STOP */
+/* ATURAN: .listening-toolbar #stopListeningBtn */
+.listening-toolbar #stopListeningBtn {
+  color: #E45B5B !important;
+}
+
+/* EFEK TEKAN */
+/* ATURAN: .listening-toolbar button:active */
+.listening-toolbar button:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.8),
+    0 1px 0 #B8DFDA !important;
+}
+
+/* TEMA LAILAN */
+/* ATURAN: html[data-theme="lailan"] .listening-toolbar button */
+html[data-theme="lailan"] .listening-toolbar button {
+  background: linear-gradient(
+    145deg,
+    #24475B 0%,
+    #19384D 55%,
+    #142D40 100%
+  ) !important;
+
+  border-color: rgba(125,211,225,.25) !important;
+  color: #75DDE0 !important;
+
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.09),
+    0 3px 0 rgba(5,20,35,.45),
+    0 5px 9px rgba(0,0,0,.20) !important;
+}
+
+/* ATURAN: html[data-theme="lailan"] .listening-toolbar #stopListeningBtn */
+html[data-theme="lailan"]
+.listening-toolbar #stopListeningBtn {
+  color: #FF8585 !important;
+}
+
+/* FIX TOMBOL PUTAR RENTANG AYAT */
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+
+  /* ATURAN: #listeningToolbar.resume-mode */
+#listeningToolbar.resume-mode {
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode #resumeListeningBtn */
+#listeningToolbar.resume-mode #resumeListeningBtn {
+    display: flex !important;
+
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+
+    padding: 0 14px !important;
+    margin: 0 !important;
+
+    border-radius: 12px !important;
+    aspect-ratio: auto !important;
+
+    font-size: 13px !important;
+    white-space: nowrap !important;
+
+    position: static !important;
+    transform: none !important;
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode #prevListeningAyah, #listeningToolbar.resume-mode #nextListeningAyah, #listeningTo... */
+#listeningToolbar.resume-mode #prevListeningAyah,
+  #listeningToolbar.resume-mode #nextListeningAyah,
+  #listeningToolbar.resume-mode #listeningSpeedBtn,
+  #listeningToolbar.resume-mode #stopListeningBtn {
+    display: none !important;
+  }
+}
+
+/* FIX: TOMBOL PUTAR ULANG HANYA MUNCUL SAAT STOP */
+
+/* ATURAN: #listeningToolbar:not(.resume-mode) #resumeListeningBtn */
+#listeningToolbar:not(.resume-mode) #resumeListeningBtn {
+  display: none !important;
+}
+
+/* ATURAN: #listeningToolbar.resume-mode #resumeListeningBtn */
+#listeningToolbar.resume-mode #resumeListeningBtn {
+  display: flex !important;
+}
+
+/* ATURAN: #listeningToolbar:not(.resume-mode) #prevListeningAyah, #listeningToolbar:not(.resume-mode) #nextListeningAyah, ... */
+#listeningToolbar:not(.resume-mode) #prevListeningAyah,
+#listeningToolbar:not(.resume-mode) #nextListeningAyah,
+#listeningToolbar:not(.resume-mode) #listeningSpeedBtn,
+#listeningToolbar:not(.resume-mode) #stopListeningBtn {
+  display: flex;
+}
+
+/* PENYELARASAN TOOLBAR MENYIMAK DAN IKON MATA */
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+
+  /* Area empat tombol audio */
+  /* ATURAN: .listening-toolbar.active */
+.listening-toolbar.active {
+    height: 56px !important;
+    padding: 0 4px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 6px !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Empat tombol audio */
+  /* ATURAN: .listening-toolbar.active button:not(#resumeListeningBtn) */
+.listening-toolbar.active button:not(#resumeListeningBtn) {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+
+    height: 48px !important;
+    min-height: 48px !important;
+
+    padding: 0 !important;
+    border-radius: 50% !important;
+    align-self: center !important;
+  }
+
+  /* Ikon mata */
+  /* ATURAN: .mushaf-bottom-toolbar.recitation-active .visibility-toolbar-btn */
+.mushaf-bottom-toolbar.recitation-active
+  .visibility-toolbar-btn {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+
+    height: 48px !important;
+    min-height: 48px !important;
+
+    padding: 0 !important;
+    border-radius: 50% !important;
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Tombol putar rentang tetap horizontal */
+  /* ATURAN: .listening-toolbar.resume-mode #resumeListeningBtn */
+.listening-toolbar.resume-mode #resumeListeningBtn {
+    height: 48px !important;
+    border-radius: 14px !important;
+  }
+}
+
+/* GESER IKON MATA MENDEKATI TOMBOL STOP */
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+  /* ATURAN: .mushaf-bottom-toolbar.listening-active .visibility-toolbar-btn */
+.mushaf-bottom-toolbar.listening-active
+  .visibility-toolbar-btn {
+    transform: translateX(-20px) !important;
+  }
+}
+
+/* SAMAKAN UKURAN TOMBOL PUTAR RENTANG AYAT */
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+
+  /* ATURAN: .mushaf-bottom-toolbar.listening-active ~ #listeningToolbar.resume-mode */
+.mushaf-bottom-toolbar.listening-active
+  ~ #listeningToolbar.resume-mode {
+    height: 56px !important;
+    align-items: center !important;
+    padding: 4px 6px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode #resumeListeningBtn */
+#listeningToolbar.resume-mode #resumeListeningBtn {
+    display: flex !important;
+    flex: 1 1 auto !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+
+    padding: 0 12px !important;
+    margin: 0 !important;
+
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+    align-self: center !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* BATASI LEBAR TOMBOL PUTAR RENTANG AYAT */
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+  /* ATURAN: #listeningToolbar.resume-mode #resumeListeningBtn */
+#listeningToolbar.resume-mode #resumeListeningBtn {
+    width: calc(100% - 20px) !important;
+    max-width: calc(100% - 20px) !important;
+    flex: 0 1 calc(100% - 20px) !important;
+
+    height: 48px !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+  }
+}
+/* =====================================================
+   TOMBOL PUTAR RENTANG DAN AKHIRI SESI
+===================================================== */
+
+/* ATURAN: #listeningToolbar.resume-mode */
+#listeningToolbar.resume-mode {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+/* ATURAN: #listeningToolbar.resume-mode #resumeListeningBtn, #listeningToolbar.resume-mode #endListeningSessionBtn */
+#listeningToolbar.resume-mode #resumeListeningBtn,
+#listeningToolbar.resume-mode #endListeningSessionBtn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex: 1 1 0 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+
+  padding: 0 10px !important;
+  margin: 0 !important;
+
+  border-radius: 14px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+}
+
+/* ATURAN: #listeningToolbar:not(.resume-mode) #endListeningSessionBtn */
+#listeningToolbar:not(.resume-mode) #endListeningSessionBtn {
+  display: none !important;
+}
+
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+  /* ATURAN: #listeningToolbar.resume-mode */
+#listeningToolbar.resume-mode {
+    height: 56px !important;
+    padding: 4px 10px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+}
+/* =================================================
+   RAPKAN TOOLBAR RESUME MODE
+================================================= */
+
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+
+  /* ATURAN: #listeningToolbar.resume-mode */
+#listeningToolbar.resume-mode {
+    height: 56px !important;
+    padding: 4px 6px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode #resumeListeningBtn, #listeningToolbar.resume-mode #endListeningSessionBtn */
+#listeningToolbar.resume-mode #resumeListeningBtn,
+  #listeningToolbar.resume-mode #endListeningSessionBtn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: 48px !important;
+    min-height: 48px !important;
+
+    padding: 0 14px !important;
+    margin: 0 !important;
+
+    border-radius: 14px !important;
+    white-space: nowrap !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode #endListeningSessionBtn */
+#listeningToolbar.resume-mode #endListeningSessionBtn {
+    display: flex !important;
+  }
+}
+/* KONDISI: @media (max-width: 900px) */
+@media (max-width: 900px) {
+  /* ATURAN: .mushaf-bottom-toolbar.listening-active .visibility-toolbar-btn */
+.mushaf-bottom-toolbar.listening-active
+  .visibility-toolbar-btn {
+    transform: translateX(-10px) !important;
+  }
+}
+/* ATURAN: #listeningToolbar #endListeningSessionBtn */
+#listeningToolbar #endListeningSessionBtn {
+  color: #dc5252 !important;
+}
+/* Aksesibilitas */
+/* KONDISI: @media (prefers-reduced-motion: reduce) */
+@media (prefers-reduced-motion: reduce) {
+  /* ATURAN: #floatingMenuBtn.orbit-active::before, #floatingMenuBtn.orbit-active::after */
+#floatingMenuBtn.orbit-active::before,
+  #floatingMenuBtn.orbit-active::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   ZST V2 — RESPONSIVE FOUNDATION
+   Lapisan penyesuaian lintas perangkat.
+   Tidak mengubah logika komponen atau status JavaScript.
+   ========================================================= */
+
+/* ATURAN: html */
+html {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* ATURAN: body */
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* ATURAN: button, input, select, textarea */
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+  font: inherit;
+}
+
+/* ATURAN: button */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ATURAN: img, svg, canvas, video */
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+/* Area baca: tetap proporsional dan tidak melewati tinggi layar. */
+/* ATURAN: .reader */
+.reader {
+  width: 100%;
+  min-height: 100dvh;
+  min-width: 0;
+}
+
+/* ATURAN: .page-container */
+.page-container {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+/* ATURAN: #mushaf */
+#mushaf {
+  max-width: 100%;
+}
+
+/* Tablet dan layar sedang. */
+/* KONDISI: @media (min-width: 601px) and (max-width: 1100px) */
+@media (min-width: 601px) and (max-width: 1100px) {
+  /* ATURAN: .reader */
+.reader {
+    padding-left: clamp(10px, 2vw, 22px);
+    padding-right: clamp(10px, 2vw, 22px);
+  }
+
+  /* ATURAN: .mushaf-bottom-sheet */
+.mushaf-bottom-sheet {
+    left: 50%;
+    right: auto;
+    width: min(760px, 100%);
+    transform: translate(-50%, 100%);
+  }
+
+  /* ATURAN: .mushaf-bottom-sheet.active */
+.mushaf-bottom-sheet.active {
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Ponsel. */
+/* KONDISI: @media (max-width: 600px) */
+@media (max-width: 600px) {
+  /* ATURAN: .reader */
+.reader {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* ATURAN: .page-container */
+.page-container {
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  /* ATURAN: .mushaf-bottom-sheet */
+ .mushaf-bottom-sheet {
+    width: 100%;
+    max-width: 100vw;
+
+    height: 94dvh;
+    max-height: 94dvh;
+
+    border-radius: 30px 30px 0 0;
+  }
+
+  /* ATURAN: .mushaf-sheet-content */
+.mushaf-sheet-content {
+    min-width: 0;
+    padding-left: clamp(14px, 4vw, 24px);
+    padding-right: clamp(14px, 4vw, 24px);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    overscroll-behavior-y: contain;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar */
+.mushaf-bottom-toolbar {
+    max-width: calc(100vw - 24px);
+  }
+
+  /* ATURAN: .listening-toolbar.active */
+.listening-toolbar.active {
+    max-width: calc(100vw - 150px);
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode */
+#listeningToolbar.resume-mode {
+    max-width: calc(100vw - 150px);
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode button */
+#listeningToolbar.resume-mode button {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ATURAN: .quick-menu */
+.quick-menu {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* Ponsel kecil: cegah tombol toolbar saling berhimpitan. */
+/* KONDISI: @media (max-width: 380px) */
+@media (max-width: 380px) {
+  /* ATURAN: .mushaf-bottom-toolbar */
+.mushaf-bottom-toolbar {
+    gap: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-btn */
+.mushaf-bottom-toolbar .surah-toolbar-btn {
+    gap: 7px;
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-name */
+.mushaf-bottom-toolbar .surah-toolbar-name {
+    font-size: 12px;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar .surah-toolbar-info */
+.mushaf-bottom-toolbar .surah-toolbar-info {
+    font-size: 9px;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar .visibility-toolbar-btn */
+.mushaf-bottom-toolbar .visibility-toolbar-btn {
+    flex-basis: 44px;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode */
+#listeningToolbar.resume-mode {
+    gap: 5px !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+  }
+
+  /* ATURAN: #listeningToolbar.resume-mode #resumeListeningBtn, #listeningToolbar.resume-mode #endListeningSessionBtn */
+#listeningToolbar.resume-mode #resumeListeningBtn,
+  #listeningToolbar.resume-mode #endListeningSessionBtn {
+    padding-left: 7px !important;
+    padding-right: 7px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* Ponsel posisi landscape: sisakan ruang baca dan hindari sheet terlalu tinggi. */
+/* KONDISI: @media (max-width: 900px) and (orientation: landscape) */
+@media (max-width: 900px) and (orientation: landscape) {
+  /* ATURAN: .mushaf-bottom-sheet */
+.mushaf-bottom-sheet {
+    height: 94dvh;
+    max-height: 94dvh;
+  }
+
+  /* ATURAN: .mushaf-sheet-content */
+.mushaf-sheet-content {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Hormati pengaturan pengurangan gerakan perangkat. */
+/* KONDISI: @media (prefers-reduced-motion: reduce) */
+@media (prefers-reduced-motion: reduce) {
+  /* ATURAN: html */
+html {
+    scroll-behavior: auto;
+  }
+
+  /* ATURAN: *, *::before, *::after */
+*,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   PERBAIKAN TAMPILAN MOBILE — RUANG AMAN DI BAWAH MUSHAF
+   Tujuan: tombol kontrol tidak menutupi baris ayat terakhir.
+   ========================================================= */
+
+/* ATURAN: .page-container pada ponsel */
+@media (max-width: 900px) {
+  .page-container {
+    /*
+      Sisakan ruang di bawah halaman untuk toolbar kontrol.
+      Rasio halaman mushaf tetap dipertahankan.
+    */
+    width: min(480px, calc((100dvh - 150px) * 0.707));
+    margin-bottom: 0;
+  }
+
+  /* ATURAN: .mushaf-bottom-toolbar pada ponsel */
+  .mushaf-bottom-toolbar {
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    left: 10px !important;
+    width: calc(100vw - 112px) !important;
+    max-width: none !important;
+    min-height: 56px;
+    z-index: 1002;
+  }
+
+  /* ATURAN: .listening-toolbar.active pada ponsel */
+  .listening-toolbar.active {
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    left: 10px !important;
+    width: calc(100vw - 112px) !important;
+    max-width: none !important;
+    min-height: 56px;
+    justify-content: flex-start !important;
+    gap: clamp(5px, 1.5vw, 10px) !important;
+    z-index: 1002;
+  }
+
+  /* ATURAN: tombol kontrol audio agar tidak meluber */
+  .listening-toolbar.active button {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+  }
+
+  /* ATURAN: tombol floating Play/Pause */
+  #floatingMenuBtn {
+    right: 16px !important;
+    bottom: calc(6px + env(safe-area-inset-bottom)) !important;
+    z-index: 1004 !important;
+  }
+}
+
+/* ATURAN: halaman pada ponsel sangat kecil */
+@media (max-width: 380px) {
+  .page-container {
+    width: min(480px, calc((100dvh - 142px) * 0.707));
+  }
+
+  .listening-toolbar.active {
+    gap: 4px !important;
+  }
+
+  .listening-toolbar.active button {
+    flex-basis: 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+  }
+}
+
+/* =========================================================
+   PERBAIKAN ANIMASI DUA ORBIT TOMBOL PLAY/PAUSE
+   Menggunakan pseudo-element dan orbit-moon dari HTML.
+   ========================================================= */
+
+/* ATURAN: tombol utama menjadi konteks orbit */
+#floatingMenuBtn {
+  position: fixed;
+  isolation: isolate;
+  overflow: visible !important;
+}
+
+/* ATURAN: lapisan orbit harus tampil di atas latar tombol */
+#floatingMenuBtn::before,
+#floatingMenuBtn::after {
+  content: "";
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1 !important;
+  opacity: 0;
+  background: transparent;
+  border: 2px solid transparent;
+}
+
+/* ATURAN: orbit bagian dalam */
+#floatingMenuBtn::before {
+  inset: -9px !important;
+  border-top-color: rgba(190, 232, 255, 0.98) !important;
+  border-right-color: rgba(112, 194, 255, 0.72) !important;
+}
+
+/* ATURAN: orbit bagian luar */
+#floatingMenuBtn::after {
+  inset: -16px !important;
+  border-bottom-color: rgba(143, 211, 255, 0.95) !important;
+  border-left-color: rgba(190, 232, 255, 0.62) !important;
+}
+
+/* ATURAN: titik kecil yang mengorbit */
+#floatingMenuBtn .orbit-moon {
+  display: block !important;
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: #e8f7ff;
+  box-shadow:
+    0 0 5px rgba(215, 243, 255, .98),
+    0 0 11px rgba(105, 190, 255, .9);
+}
+
+/* ATURAN: posisi titik orbit dalam */
+#floatingMenuBtn .orbit-moon-inner {
+  top: -10px;
+  left: 50%;
+  margin-left: -3.5px;
+}
+
+/* ATURAN: posisi titik orbit luar */
+#floatingMenuBtn .orbit-moon-outer {
+  top: 50%;
+  right: -17px;
+  margin-top: -3px;
+}
+
+/* ATURAN: tampilkan orbit hanya ketika audio sedang diputar */
+#floatingMenuBtn.orbit-active::before,
+#floatingMenuBtn.orbit-active::after,
+#floatingMenuBtn.orbit-active .orbit-moon {
+  opacity: 1 !important;
+}
+
+/* ATURAN: gerakan orbit dalam */
+#floatingMenuBtn.orbit-active::before,
+#floatingMenuBtn.orbit-active .orbit-moon-inner {
+  animation: zstOrbitClockwise 8s linear infinite !important;
+}
+
+/* ATURAN: gerakan orbit luar */
+#floatingMenuBtn.orbit-active::after,
+#floatingMenuBtn.orbit-active .orbit-moon-outer {
+  animation: zstOrbitCounterClockwise 12s linear infinite !important;
+}
+
+/* KONDISI: @keyframes zstOrbitClockwise */
+@keyframes zstOrbitClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* KONDISI: @keyframes zstOrbitCounterClockwise */
+@keyframes zstOrbitCounterClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* ATURAN: ikon Play/Pause berada di atas orbit */
+#floatingMenuIcon {
+  position: relative;
+  z-index: 3;
+}
+
+/* ATURAN: matikan orbit saat menu terbuka atau mode Murojaah aktif */
+#floatingMenuBtn.menu-open::before,
+#floatingMenuBtn.menu-open::after,
+#floatingMenuBtn.recitation-mode::before,
+#floatingMenuBtn.recitation-mode::after,
+#floatingMenuBtn.menu-open .orbit-moon,
+#floatingMenuBtn.recitation-mode .orbit-moon {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* ATURAN: animasi orbit tetap berjalan saat audio diputar,
+   termasuk pada perangkat yang mengaktifkan reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  #floatingMenuBtn.orbit-active::before,
+  #floatingMenuBtn.orbit-active::after,
+  #floatingMenuBtn.orbit-active .orbit-moon {
+    animation-duration: 8s !important;
+  }
+}
+
+
+/* =========================================================
+   FINAL RESPONSIVE TUNING — RUANG AMAN TOOLBAR
+   ========================================================= */
+
+/* KONDISI: layar sentuh / mobile */
+@media (max-width: 900px) {
+  /* ATURAN: ukuran mushaf dikurangi agar tidak tertutup toolbar */
+  .page-container {
+    width: min(480px, calc((100dvh - 235px) * 0.707)) !important;
+    max-width: calc(100vw - 12px) !important;
+    margin-inline: auto !important;
+    margin-bottom: 4px !important;
+  }
+
+  /* ATURAN: toolbar bawah tetap di luar area halaman */
+  .mushaf-bottom-toolbar,
+  .listening-toolbar.active {
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* ATURAN: tombol Play/Pause floating */
+  #floatingMenuBtn {
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* KONDISI: layar ponsel pendek */
+@media (max-width: 900px) and (max-height: 720px) {
+  /* ATURAN: tinggi halaman untuk layar pendek */
+  .page-container {
+    width: min(480px, calc((100dvh - 205px) * 0.707)) !important;
+  }
+}
+
+/* =========================================================
+   ORBIT PLAY/PAUSE — ANIMASI DENGAN LINTASAN YANG TERLIHAT
+   Menggunakan nama keyframes baru agar tidak bentrok dengan
+   aturan orbit versi sebelumnya.
+   ========================================================= */
+
+/* ATURAN: tombol menjadi wadah orbit */
+#floatingMenuBtn {
+  position: fixed !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+/* ATURAN: cincin orbit bagian dalam dan luar */
+#floatingMenuBtn::before,
+#floatingMenuBtn::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  z-index: 4 !important;
+  transform-origin: center center !important;
+  transition: opacity .25s ease !important;
+}
+
+#floatingMenuBtn::before {
+  inset: -9px !important;
+  border: 2px solid transparent !important;
+  border-top-color: rgba(207, 241, 255, .98) !important;
+  border-right-color: rgba(111, 198, 255, .85) !important;
+}
+
+#floatingMenuBtn::after {
+  inset: -17px !important;
+  border: 2px solid transparent !important;
+  border-bottom-color: rgba(153, 220, 255, .98) !important;
+  border-left-color: rgba(190, 235, 255, .78) !important;
+}
+
+/* ATURAN: titik orbit diposisikan di pusat sebelum bergerak */
+#floatingMenuBtn .orbit-moon {
+  display: block !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  margin: 0 !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+  background: #effaff !important;
+  box-shadow:
+    0 0 6px rgba(239, 250, 255, 1),
+    0 0 14px rgba(91, 190, 255, .98) !important;
+}
+
+/* ATURAN: titik orbit dalam */
+#floatingMenuBtn .orbit-moon-inner {
+  --orbit-radius: 37px;
+}
+
+/* ATURAN: titik orbit luar */
+#floatingMenuBtn .orbit-moon-outer {
+  --orbit-radius: 45px;
+  width: 6px !important;
+  height: 6px !important;
+}
+
+/* ATURAN: orbit aktif hanya saat audio sedang diputar */
+#floatingMenuBtn.orbit-active::before,
+#floatingMenuBtn.orbit-active::after,
+#floatingMenuBtn.orbit-active .orbit-moon {
+  opacity: 1 !important;
+}
+
+/* ATURAN: rotasi cincin orbit */
+#floatingMenuBtn.orbit-active::before {
+  animation: zstRingSpinA 7s linear infinite !important;
+}
+
+#floatingMenuBtn.orbit-active::after {
+  animation: zstRingSpinB 10s linear infinite !important;
+}
+
+/* ATURAN: titik orbit dalam bergerak mengelilingi tombol */
+#floatingMenuBtn.orbit-active .orbit-moon-inner {
+  animation: zstMoonOrbitA 4.8s linear infinite !important;
+}
+
+/* ATURAN: titik orbit luar bergerak berlawanan arah */
+#floatingMenuBtn.orbit-active .orbit-moon-outer {
+  animation: zstMoonOrbitB 7s linear infinite !important;
+}
+
+/* KONDISI: animasi cincin pertama */
+@keyframes zstRingSpinA {
+  to { transform: rotate(360deg); }
+}
+
+/* KONDISI: animasi cincin kedua */
+@keyframes zstRingSpinB {
+  to { transform: rotate(-360deg); }
+}
+
+/* KONDISI: lintasan titik orbit dalam */
+@keyframes zstMoonOrbitA {
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(var(--orbit-radius)); }
+  to   { transform: translate(-50%, -50%) rotate(360deg) translateX(var(--orbit-radius)); }
+}
+
+/* KONDISI: lintasan titik orbit luar */
+@keyframes zstMoonOrbitB {
+  from { transform: translate(-50%, -50%) rotate(0deg) translateX(var(--orbit-radius)); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg) translateX(var(--orbit-radius)); }
+}
+
+/* ATURAN: ikon tombol tetap terbaca di atas lapisan orbit */
+#floatingMenuIcon,
+#recitationMicIcon {
+  position: relative !important;
+  z-index: 6 !important;
+}
+
+/* ATURAN: nonaktifkan orbit saat menu terbuka atau mode rekam */
+#floatingMenuBtn.menu-open::before,
+#floatingMenuBtn.menu-open::after,
+#floatingMenuBtn.recitation-mode::before,
+#floatingMenuBtn.recitation-mode::after,
+#floatingMenuBtn.menu-open .orbit-moon,
+#floatingMenuBtn.recitation-mode .orbit-moon {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+
+/* =========================================================
+   ZST V2 — FINAL FIX BERDASARKAN FILE HTML TERBARU
+   Fokus: resume toolbar, ikon mikrofon, dan skala mushaf.
+   ========================================================= */
+
+/* KONDISI: ponsel dan tablet kecil */
+@media (max-width: 900px) {
+  /* ATURAN: toolbar resume diposisikan sebelum tombol mata */
+  #listeningToolbar.resume-mode {
+    position: fixed !important;
+    left: 12px !important;
+    right: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+    width: min(350px, calc(100vw - 190px)) !important;
+    max-width: calc(100vw - 190px) !important;
+    min-width: 0 !important;
+    height: 56px !important;
+    padding: 4px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: stretch !important;
+    gap: 7px !important;
+    box-sizing: border-box !important;
+    z-index: 1003 !important;
+  }
+
+  /* ATURAN: dua tombol resume berbagi ruang secara seimbang */
+  #listeningToolbar.resume-mode #resumeListeningBtn,
+  #listeningToolbar.resume-mode #endListeningSessionBtn {
+    display: flex !important;
+    position: static !important;
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    padding: 0 5px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    font-size: clamp(10px, 2.6vw, 13px) !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    text-overflow: clip !important;
+    border-radius: 13px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ATURAN: tombol mata tetap berada di sisi kanan toolbar bawah */
+  .mushaf-bottom-toolbar.listening-active .visibility-toolbar-btn {
+    position: relative !important;
+    z-index: 1004 !important;
+    transform: none !important;
+    margin-left: 0 !important;
+  }
+
+  /* ATURAN: tombol mikrofon hanya digeser pada mode Murojaah */
+  #floatingMenuBtn.recitation-mode #recitationMicIcon {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: block !important;
+    width: 34px !important;
+    height: 34px !important;
+    transform: translate(-50%, -50%) translateY(-1px) !important;
+    margin: 0 !important;
+    z-index: 6 !important;
+  }
+
+  /* ATURAN: ikon stop Murojaah tetap tepat di tengah */
+  #floatingMenuBtn.recitation-mode #recitationStopIcon {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    z-index: 6 !important;
+  }
+
+  /* ATURAN: perbesar mushaf dengan batas lebar aman perangkat */
+  .page-container {
+    width: min(560px, calc((100dvh - 185px) * 0.707)) !important;
+    max-width: calc(100vw - 16px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
+/* KONDISI: layar ponsel pendek */
+@media (max-width: 900px) and (max-height: 720px) {
+  /* ATURAN: skala halaman untuk viewport pendek */
+  .page-container {
+    width: min(560px, calc((100dvh - 155px) * 0.707)) !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
+/* KONDISI: ponsel sangat sempit */
+@media (max-width: 390px) {
+  /* ATURAN: toolbar resume memberi ruang lebih untuk tombol mata */
+  #listeningToolbar.resume-mode {
+    width: calc(100vw - 178px) !important;
+    max-width: calc(100vw - 178px) !important;
+    gap: 4px !important;
+  }
+
+  /* ATURAN: teks tombol resume dipadatkan */
+  #listeningToolbar.resume-mode #resumeListeningBtn,
+  #listeningToolbar.resume-mode #endListeningSessionBtn {
+    font-size: 10px !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+  }
+}
+
+/* ATURAN: orbit hanya tampil ketika class orbit-active dipasang oleh JavaScript */
+#floatingMenuBtn.orbit-active::before,
+#floatingMenuBtn.orbit-active::after,
+#floatingMenuBtn.orbit-active .orbit-moon {
+  opacity: 1 !important;
+}
+
+/* ATURAN: titik orbit dalam dan luar tetap memiliki lintasan masing-masing */
+#floatingMenuBtn.orbit-active .orbit-moon-inner {
+  animation: zstMoonOrbitA 4.8s linear infinite !important;
+}
+#floatingMenuBtn.orbit-active .orbit-moon-outer {
+  animation: zstMoonOrbitB 7s linear infinite !important;
+}
+
+/* KONDISI: pengaturan aksesibilitas mengurangi gerakan */
+@media (prefers-reduced-motion: reduce) {
+  /* ATURAN: tetap izinkan orbit dekoratif bergerak perlahan */
+  #floatingMenuBtn.orbit-active::before,
+  #floatingMenuBtn.orbit-active::after,
+  #floatingMenuBtn.orbit-active .orbit-moon {
+    animation-duration: 14s !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .murojaah-picker-panel {
+    width: 100%;
+    height: 94dvh;
+    max-height: 94dvh;
+    border-radius: 26px 26px 0 0;
+  }
+}
+/* =========================================
+   MUROJAAH PICKER - PERCEPAT ANIMASI
+========================================= */
+
+/* Animasi panel */
+#murojaahSurahPicker .murojaah-picker-panel {
+  transition-duration: .38s !important;
+}
+
+/* Animasi backdrop */
+#murojaahSurahPicker {
+  transition-duration: .22s !important;
+}
+.murojaah-picker-drag-area {
+  position: relative;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  flex: 0 0 40px;
+
+  cursor: grab;
+  pointer-events: auto !important;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.murojaah-picker-handle {
+  display: block;
+  width: 48px;
+  height: 5px;
+  border-radius: 20px;
+  background: #a5adb5;
+  pointer-events: none;
+}
+.murojaah-picker-drag-area:active {
+  cursor: grabbing;
+}
+#murojaahSurahPicker .murojaah-picker-panel::after {
+  display: none !important;
+  content: none !important;
+}
+#murojaahSurahPicker .murojaah-picker-drag-area {
+  margin-top: -20px;
+  margin-bottom: 0;
+}
+
+/* =================================
+   MUTIARA HADITS - LAYOUT RAPI
+================================= */
+
+.murojaah-tilawa-intro {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+
+  margin: 13px 0 12px !important;
+  padding: 15px 16px !important;
+
+  border: 1px solid rgba(65, 210, 196, .3);
+  border-radius: 16px;
+  background: linear-gradient(110deg, #effffb, #e5f9ff);
+  color: #173f46;
+}
+
+/* JUDUL */
+.murojaah-hadith-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin: 0;
+}
+
+.murojaah-hadith-heading svg {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  color: #168f89;
+}
+
+.murojaah-hadith-heading strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #173f46;
+}
+
+/* ISI HADIS */
+.murojaah-hadith-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 9px;
+}
+
+/* TEKS ARAB */
+.murojaah-hadith-arabic {
+  width: 100%;
+  direction: rtl;
+  text-align: right;
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 2;
+  color: #173f46;
+}
+
+/* TERJEMAHAN */
+.murojaah-hadith-translation {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #333;
+  text-align: left;
+}
+
+/* SUMBER RIWAYAT */
+.murojaah-hadith-source {
+  display: block;
+  font-size: 10px !important;
+  line-height: 1.6 !important;
+  color: #647477 !important;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .murojaah-tilawa-intro {
+    padding: 13px 14px !important;
+    gap: 10px !important;
+  }
+
+  .murojaah-hadith-heading strong {
+    font-size: 15px;
+  }
+
+  .murojaah-hadith-arabic {
+    font-size: 20px;
+    line-height: 1.9;
+  }
+
+  .murojaah-hadith-translation {
+    font-size: 12px;
+  }
+
+  .murojaah-hadith-source {
+    font-size: 9px !important;
+  }
+}
+/* GESER NAMA SURAH TERPILIH KE KANAN */
+.murojaah-wheel-item.selected span {
+  translate: -15px 0 !important;
+}
+
+.murojaah-wheel-item.selected img {
+  translate: -25px 0 !important;
+}
+/* =========================================
+   MUROJAAH PICKER - SCROLL PANEL
+========================================= */
+
+#murojaahSurahPicker .murojaah-picker-panel {
+  height: auto !important;
+  max-height: 94dvh !important;
+  min-height: 0;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  display: flex;
+  flex-direction: column;
+
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+#murojaahSurahPicker .murojaah-picker-panel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hilangkan tombol X pada header */
+#murojaahSurahPicker .murojaah-picker-header button {
+  display: none !important;
+}
+
+/* Pastikan kartu nama surah tetap utuh */
+#murojaahSurahPicker .murojaah-selected-info {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* Area hadis dan elemen lain tidak terpotong */
+#murojaahSurahPicker .murojaah-tilawa-intro {
+  flex-shrink: 0;
+}
+
+#murojaahSurahPicker .murojaah-location-tabs,
+#murojaahSurahPicker .murojaah-wheel-area,
+#murojaahSurahPicker .murojaah-picker-footer {
+  flex-shrink: 0;
+}
+/* =========================================
+   PERBAIKAN FINAL MUROJAAH SURAH PICKER
+========================================= */
+
+/* 1. KEMBALIKAN TINGGI PANEL */
+.murojaah-picker-panel {
+  height: 96dvh !important;
+  max-height: none !important;
+}
+
+/* 2. PERTAHANKAN RUANG RODA */
+.murojaah-wheel-area {
+  flex: 1 0 220px !important;
+  min-height: 220px !important;
+}
+
+/* 3. GESER SEMUA ITEM SURAH KE KANAN */
+.murojaah-wheel-item {
+  margin-left: 65px !important;
+}
+
+/* 4. HILANGKAN PERGESERAN NEGATIF TEKS SURAH */
+.murojaah-wheel-item.selected span {
+  translate: 0 0 !important;
+}
+
+/* 5. HILANGKAN PERGESERAN NEGATIF GAMBAR ARAB */
+.murojaah-wheel-item.selected img {
+  translate: 0 0 !important;
+}
+
+/* 6. JAGA UKURAN TEKS SURAH TERPILIH */
+.murojaah-wheel-item.selected span {
+  font-size: 19px !important;
+  font-weight: 900;
+  white-space: nowrap;
+}
+/* GESER KHUSUS TULISAN ARAB SURAH TERPILIH */
+.murojaah-wheel-item.selected img {
+  translate: -10px 0 !important;
+}
+.murojaah-hadith-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: block;
+}
+/* Efek visual lembut pada area Mushaf */
+.mushaf-container canvas {
+  filter: saturate(1.08);
+}

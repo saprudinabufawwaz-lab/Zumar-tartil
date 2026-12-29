@@ -1,0 +1,6004 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uji Mushaf - Az Zumar</title>
+  <link
+  href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+>
+<link rel="stylesheet" href="./ZST-V2.css">
+</head>
+<body>
+  <main class="reader">
+    <div class="reader-info">
+      <span>AZ ZUMAR</span>
+      <span id="status">Memuat Mushaf...</span>
+    </div>
+
+ <div class="page-container">
+  <canvas id="mushaf"></canvas>
+<div id="surahHeaders"></div>
+</div>
+<div class="page-navigation">
+  <button id="prevPageBtn" type="button">
+    &#8592; Sebelumnya
+  </button>
+
+  <button id="nextPageBtn" type="button">
+    Berikutnya &#8594;
+  </button>
+</div>
+<!-- TOOLBAR BAWAH MUSHAF -->
+<div class="mushaf-bottom-toolbar">
+
+  <!-- PANEL POIN DAN TIMER -->
+  <div id="recitationToolbar" class="recitation-toolbar">
+
+   <button
+  type="button"
+  id="recitationErrorsBtn"
+  class="recitation-errors-btn"
+  aria-label="Poin Murojaah"
+  title="Poin Murojaah"
+>
+  <svg
+    class="recitation-points-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    aria-hidden="true"
+  >
+    <path
+      d="M24 3.5
+         L30.1 16.1
+         L44 18
+         L33.9 28
+         L36.3 42
+         L24 35.4
+         L11.7 42
+         L14.1 28
+         L4 18
+         L17.9 16.1 Z"
+      fill="#FFD43B"
+      stroke="#B98212"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M24 7 L29 17.7 L40.5 19.2
+         L32.2 27.3 L34.2 38.8
+         L24 33.4 L13.8 38.8
+         L15.8 27.3 L7.5 19.2
+         L19 17.7 Z"
+      fill="#FFE98A"
+      stroke="#FFF3C4"
+      stroke-width="0.8"
+      stroke-linejoin="round"
+    />
+  </svg>
+</button>
+
+    <div class="recitation-timer">
+      <span class="recitation-dot"></span>
+      <span id="recitationTimer">00:00</span>
+    </div>
+
+  </div>
+
+  <!-- TOMBOL PILIH SURAH -->
+  <button
+    type="button"
+    id="surahToolbarBtn"
+    class="surah-toolbar-btn"
+    aria-label="Pilih Surah, Juz, atau Halaman"
+    title="Pilih lokasi Mushaf"
+  >
+    <span class="surah-toolbar-icon">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="23"
+        height="23"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 7v14"/>
+        <path d="M3 18V5a1 1 0 0 1 1-1h4a4 4 0 0 1 4 4 4 4 0 0 1 4-4h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z"/>
+      </svg>
+    </span>
+
+    <span class="surah-toolbar-details">
+      <span class="surah-toolbar-name">Al-Fatihah</span>
+      <span class="surah-toolbar-info">
+        Hal. 1 · Juz 1 · Hizb 1
+      </span>
+    </span>
+  </button>
+
+  <!-- TOMBOL MATA -->
+  <button
+    type="button"
+    id="visibilityToggleBtn"
+    class="visibility-toolbar-btn"
+    aria-label="Sembunyikan atau tampilkan ayat"
+  >
+    <svg
+      id="visibilityIcon"
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+
+</div>
+
+<!-- BOTTOM SHEET DETEKSI KESALAHAN -->
+<div
+  id="recitationErrorsSheet"
+  class="recitation-errors-overlay"
+  aria-hidden="true"
+>
+  <div class="recitation-errors-backdrop"></div>
+
+  <section
+    class="recitation-errors-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recitationErrorsTitle"
+  >
+
+    <!-- HANDLE: AREA UNTUK MENYERET PANEL -->
+    <div class="recitation-errors-drag-area">
+      <div class="recitation-errors-handle"></div>
+    </div>
+
+
+<!-- BAGIAN ATAS -->
+<div class="recitation-errors-intro">
+
+  <div class="recitation-errors-icon">
+    <span>🏆</span>
+  </div>
+
+  <h2 id="recitationErrorsTitle">
+    Petualangan Murojaah!
+  </h2>
+
+  <p class="recitation-errors-subtitle">
+    Yuk, jadi anak hebat penghafal Al-Qur'an!
+    Ulangi hafalanmu, temukan kata demi kata,
+    dan kumpulkan poin sebanyak-banyaknya!
+  </p>
+
+</div>
+
+<!-- BAGIAN YANG BISA DI-SCROLL -->
+<div class="recitation-errors-scroll">
+
+  <h3>
+    🌟 Setiap Kata Adalah Prestasi!
+  </h3>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">✓</span>
+    <span>Baca hafalanmu dengan penuh semangat</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">✓</span>
+    <span>Tilawa membantu mengikuti kata yang sedang kamu baca</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">✓</span>
+    <span>Lihat kata yang berhasil dikenali terbuka di Mushaf</span>
+  </div>
+
+  <h3 class="errors-section-title">
+    🏆 Kumpulkan Poinmu!
+  </h3>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-icon">⭐</span>
+    <span>Setiap kata yang berhasil dikenali menambah progres poinmu</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-icon">🎯</span>
+    <span>Semakin rajin murojaah, semakin banyak kesempatan mengumpulkan poin</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-icon">📖</span>
+    <span>Lihat perkembangan latihanmu melalui riwayat murojaah</span>
+  </div>
+
+  <h3 class="errors-section-title">
+    💚 Terus Berlatih, Jangan Menyerah!
+  </h3>
+
+  <p class="recitation-errors-note">
+    Setiap pengulangan adalah langkah menuju
+    hafalan yang semakin kuat.
+    Ayo mulai murojaah hari ini!
+  </p>
+
+</div>
+    <!-- TOMBOL TETAP DI BAWAH -->
+    <div class="recitation-errors-footer">
+      <button
+        type="button"
+        id="recitationErrorsStartBtn"
+        class="recitation-errors-start-btn"
+      >
+        Mulai
+      </button>
+    </div>
+
+  </section>
+</div>
+<!-- PANEL POIN MUROJAAH -->
+<div id="recitationHistorySheet" class="recitation-errors-overlay" aria-hidden="true">
+
+  <div class="recitation-errors-backdrop"></div>
+
+  <section
+    class="recitation-errors-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recitationHistoryTitle"
+  >
+
+    <div class="recitation-errors-drag-area">
+      <div class="recitation-errors-handle"></div>
+    </div>
+
+    <div class="recitation-errors-intro">
+      <div class="recitation-errors-icon">
+       <span>📖</span>
+      </div>
+
+  <h2 id="recitationHistoryTitle">Poin Murojaah ⭐</h2>
+
+<p class="recitation-errors-subtitle">
+  Hebat! Terus semangat mengulang hafalan.
+  Kumpulkan poin dari setiap kata yang berhasil kamu baca!
+</p>
+    </div>
+
+    <div class="recitation-errors-scroll">
+
+<div id="recitationHistoryList">
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">📖</span>
+    <span>Belum ada aktivitas murojaah yang tercatat.</span>
+  </div>
+
+</div>
+</div>
+
+    <div class="recitation-errors-footer">
+      <button
+        type="button"
+        id="recitationHistoryCloseBtn"
+        class="recitation-errors-start-btn"
+      >
+        Tutup
+      </button>
+    </div>
+
+  </section>
+</div>
+
+
+<!-- TOOLBAR MENYIMAK -->
+<div id="listeningToolbar" class="listening-toolbar">
+
+  <button type="button" id="prevListeningAyah" aria-label="Ayat sebelumnya">
+    &#9198;
+  </button>
+
+  <button type="button" id="nextListeningAyah" aria-label="Ayat berikutnya">
+    &#9197;
+  </button>
+
+  <button type="button" id="listeningSpeedBtn">
+    1x
+  </button>
+
+  <button type="button" id="stopListeningBtn" aria-label="Stop audio">
+    &#9632;
+  </button>
+
+  <!-- TOMBOL PUTAR ULANG RENTANG -->
+ <button type="button" id="resumeListeningBtn">
+  &#9654; Putar Ulang
+</button>
+<!-- TOMBOL AKHIRI SESI -->
+<button type="button" id="endListeningSessionBtn">
+  &#10005; Akhiri Sesi
+</button>
+</div>
+
+<!-- OVERLAY MENU MUSHAF -->
+<div id="mushafMenuOverlay" class="mushaf-menu-overlay"></div>
+
+
+<!-- BOTTOM SHEET MENU MUSHAF -->
+<div id="mushafBottomSheet" class="mushaf-bottom-sheet">
+
+ <div class="mushaf-sheet-handle">
+    <span></span>
+  </div>
+
+  <div class="mushaf-sheet-content">
+
+    <!-- BACAAN TERAKHIR: TETAP -->
+    <section class="last-reading-section">
+      <h3>Bacaan Terakhir</h3>
+
+      <div class="last-reading-list" id="lastReadingList">
+        <!-- Data bacaan terakhir dimasukkan melalui JavaScript -->
+      </div>
+    </section>
+
+    <!-- JUDUL DAN TAB: TETAP -->
+    <section class="surah-list-section">
+
+      <h3>Daftar Surah dan Juz</h3>
+
+      <div class="surah-tabs">
+        <button class="surah-tab active" data-tab="surah">
+          Surah
+        </button>
+
+        <button class="surah-tab" data-tab="bagian">
+          Bagian
+        </button>
+
+        <button class="surah-tab" data-tab="penanda">
+          ⚑ Penanda
+        </button>
+      </div>
+
+    </section>
+
+ <!-- AREA SCROLL DIMULAI DARI SINI -->
+<div class="surah-list-scroll">
+
+  <!-- KONTEN TAB -->
+  <div id="surahTabContent" class="surah-tab-content">
+  </div>
+
+</div>
+<!-- AKHIR AREA SCROLL -->
+
+  </div>
+</div>
+<!-- OVERLAY MENU MUSHAF -->
+<div id="quickMenuOverlay" class="quick-menu-overlay"></div>
+
+<!-- MENU MENGAMBANG -->
+<div class="quick-menu" id="quickMenu">
+
+  <button class="quick-action" data-action="menyimak">
+    <span class="quick-label">Menyimak</span>
+    <span class="quick-icon">▶</span>
+  </button>
+
+ <button class="quick-action" data-action="melafalkan">
+  <span class="quick-label">Murojaah</span>
+  <span class="quick-icon">📖</span>
+</button>
+
+  <button class="quick-action" data-action="tes">
+    <span class="quick-label">Tes</span>
+    <span class="quick-icon">✎</span>
+  </button>
+
+</div>
+<!-- PANEL RODA PILIHAN SURAH MUROJAAH -->
+<div id="murojaahSurahPicker" class="murojaah-picker-overlay">
+
+  <section class="murojaah-picker-panel">
+    <div class="murojaah-picker-drag-area">
+  <div class="murojaah-picker-handle"></div>
+</div>
+
+    <header class="murojaah-picker-header">
+      <div>
+        <h2>Mau murojaah surah apa hari ini?</h2>
+        <p>Pilih surah untuk memulai murojaah</p>
+
+<div class="murojaah-tilawa-intro">
+
+  <div class="murojaah-hadith-heading">
+    <svg
+  class="murojaah-hadith-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="30"
+  height="30"
+  viewBox="0 0 32 32"
+  fill="none"
+  aria-hidden="true"
+>
+  <!-- Kilau utama -->
+  <path
+    d="M16 2.5L18.2 9.8L25.5 12L18.2 14.2L16 21.5L13.8 14.2L6.5 12L13.8 9.8L16 2.5Z"
+    fill="#42CFC0"
+    opacity=".25"
+  />
+
+  <!-- Mutiara -->
+  <circle
+    cx="16"
+    cy="17"
+    r="9"
+    fill="url(#pearlGradient)"
+    stroke="#239B91"
+    stroke-width="1.5"
+  />
+
+  <!-- Kilau mutiara -->
+  <ellipse
+    cx="12.8"
+    cy="13.5"
+    rx="2.2"
+    ry="3"
+    fill="white"
+    opacity=".85"
+    transform="rotate(-35 12.8 13.5)"
+  />
+  <circle cx="20" cy="20.5" r="1.2" fill="white" opacity=".7"/>
+
+  <!-- Kilau kecil -->
+  <path
+    d="M26 4V9M23.5 6.5H28.5"
+    stroke="#239B91"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+
+  <defs>
+    <radialGradient id="pearlGradient" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#C9F7EF"/>
+      <stop offset="100%" stop-color="#72D8CB"/>
+    </radialGradient>
+  </defs>
+</svg>
+    <strong>Mutiara Hadits</strong>
+  </div>
+
+  <div class="murojaah-hadith-content">
+
+    <div class="murojaah-hadith-translation">
+      “Jagalah (hafalan) Al-Qur’an. Demi Dzat yang jiwaku
+      berada di tangan-Nya, sesungguhnya Al-Qur’an itu
+      sangat cepat terlepas melebihi (lepasnya) unta
+      dari ikatannya.”
+    </div>
+    <small class="murojaah-hadith-source">
+      HR. Al-Bukhari
+    </small>
+  </span>
+</div>
+      </div>
+
+      <button type="button" id="closeMurojaahPicker" aria-label="Tutup">
+        &times;
+      </button>
+    </header>
+<div class="murojaah-location-tabs" role="tablist">
+
+  <button type="button"
+    class="murojaah-location-tab active"
+    data-location-mode="surah">
+
+    <span class="tab-svg-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 5.5C6.5 4 9.5 4.5 12 6.5V20c-2.5-2-5.5-2.5-9-1V5.5Z"/>
+        <path d="M21 5.5c-3.5-1.5-6.5-1-9 1V20c2.5-2 5.5-2.5 9-1V5.5Z"/>
+        <path d="M12 6.5V20"/>
+      </svg>
+    </span>
+
+    <strong>Surah</strong>
+    <small>114 surah</small>
+  </button>
+
+  <button type="button"
+    class="murojaah-location-tab"
+    data-location-mode="juz">
+
+    <span class="tab-svg-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.8 21.2 12 12 21.2 2.8 12 12 2.8Z"/>
+        <path d="M12 7.5 16.5 12 12 16.5 7.5 12 12 7.5Z"/>
+      </svg>
+    </span>
+
+    <strong>Juz</strong>
+    <small>30 juz</small>
+  </button>
+
+  <button type="button"
+    class="murojaah-location-tab"
+    data-location-mode="page">
+
+    <span class="tab-svg-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 3.5h16v17H4z"/>
+        <path d="M4 8.5h16M4 13.5h16M4 18.5h16"/>
+      </svg>
+    </span>
+
+    <strong>Halaman</strong>
+    <small>604 halaman</small>
+  </button>
+
+</div>
+
+<!-- AREA RODA -->
+<div class="murojaah-wheel-area">
+
+  <div id="murojaahSurahWheel" class="murojaah-wheel"></div>
+
+  <!-- PUSAT RODA -->
+  <div class="murojaah-wheel-center">
+    <div class="murojaah-center-orbit"></div>
+    <div class="murojaah-center-orbit orbit-two"></div>
+
+    <div class="murojaah-center-content">
+      <span class="murojaah-center-symbol">بِسْمِ اللَّهِ</span>
+      <small id="murojaahCenterLabel">PILIH SURAH</small>
+    </div>
+  </div>
+
+</div>
+    <div
+  class="murojaah-selected-info"
+  id="confirmMurojaahSurah"
+  role="button"
+  tabindex="0"
+  aria-label="Gunakan lokasi murojaah yang dipilih">
+      <div id="murojaahSelectedSvg"></div>
+
+      <div class="murojaah-selected-text">
+        <strong id="murojaahSelectedName">Al-Fatihah</strong>
+        <span id="murojaahSelectedMeta">Surah 1 · 7 Ayat</span>
+      </div>
+    </div>
+
+  </section>
+</div>
+<!-- PANEL PENGATURAN MENYIMAK -->
+<div id="listeningOverlay" class="listening-overlay">
+  <section class="listening-panel">
+
+    <header class="listening-header">
+      <span>Pengaturan Menyimak</span>
+      <button type="button" id="closeListeningBtn" aria-label="Tutup">×</button>
+    </header>
+
+    <div class="listening-content">
+
+      <h3>Pengaturan Pemutaran</h3>
+
+      <label class="listening-label">Pilih Rentang</label>
+
+      <button type="button" id="startAyahSelect" class="listening-select range-picker-trigger">
+  <span>Ayat Mulai</span>
+  <span id="startAyahValue">Pilih ayat</span>
+</button>
+
+<button type="button" id="endAyahSelect" class="listening-select range-picker-trigger">
+  <span>Ayat Selesai</span>
+  <span id="endAyahValue">Pilih ayat</span>
+</button>
+      <label class="listening-label">Qari</label>
+
+    
+<select id="qariSelect" class="listening-select">
+  <option value="abdul-basit">Abdul Basit Abd us-Samad</option>
+  <option value="sudais">Abdul-Rahman Al-Sudais</option>
+  <option value="abu-bakr-shatri">Abu Bakr Al-Shatri</option>
+  <option value="ahmad-alnufais">Ahmad Alnufais</option>
+  <option value="khalifa-tunaiji">Khalifa Al-Tunaiji</option>
+  <option value="maher-muaiqly">Maher Al-Muaiqly</option>
+  <option value="mahmoud-husary">Mahmoud Husary</option>
+  <option value="mansour-salimi">Mansour Al Salimi</option>
+  <option value="mishari-alafasy">Mishari Alafasy</option>
+  <option value="minshawy">Muhammad Siddiq Al Minshawy</option>
+  <option value="saad-ghamadi">Saad Ghamadi</option>
+  <option value="saud-shuraim">Saud Al-Shuraim</option>
+  <option value="yasser-dosari">Yasser Al-Dosari</option>
+</select>
+
+
+      <button type="button" id="manageAudioBtn" class="listening-select listening-download">
+        Kelola download <span>↓</span>
+      </button>
+
+      <label class="listening-label">Laju putar</label>
+      <div class="listening-options" id="speedOptions">
+        <button type="button" data-speed="0.5">0,5x</button>
+        <button type="button" data-speed="0.75">0,75x</button>
+        <button type="button" data-speed="1" class="selected">1x</button>
+        <button type="button" data-speed="1.25">1,25x</button>
+        <button type="button" data-speed="1.5">1,5x</button>
+        <button type="button" data-speed="1.75">1,75x</button>
+      </div>
+
+      <label class="listening-label">Putar setiap ayat</label>
+      <div class="listening-options repeat-options" id="ayahRepeatOptions">
+        <button type="button" data-repeat="1" class="selected">1 kali</button>
+        <button type="button" data-repeat="2">2 kali</button>
+        <button type="button" data-repeat="3">3 kali</button>
+        <button type="button" data-repeat="0">Tak terbatas</button>
+      </div>
+
+      <label class="listening-label">Putar rentang</label>
+      <div class="listening-options repeat-options" id="rangeRepeatOptions">
+        <button type="button" data-repeat="1" class="selected">1 kali</button>
+        <button type="button" data-repeat="2">2 kali</button>
+        <button type="button" data-repeat="3">3 kali</button>
+        <button type="button" data-repeat="0">Tak terbatas</button>
+      </div>
+
+      <div class="listening-divider"></div>
+
+      <h3>Pilih Cepat</h3>
+     <div class="listening-presets" id="listeningPresets">
+</div>
+
+    </div>
+
+    <footer class="listening-footer">
+      <button type="button" id="startListeningBtn">
+        ▶ &nbsp; Putar Audio
+      </button>
+    </footer>
+
+  </section>
+</div>
+<!-- PICKER RENTANG AYAT -->
+<div id="ayahRangePicker" class="ayah-picker-overlay">
+  <section class="ayah-picker-panel">
+
+    <header class="ayah-picker-header">
+      <button type="button" id="cancelAyahPicker">
+        Batal
+      </button>
+
+      <strong id="ayahPickerTitle">Pilih Ayat</strong>
+
+      <button type="button" id="confirmAyahPicker">
+        Selesai
+      </button>
+    </header>
+
+    <div class="ayah-picker-columns">
+
+      <!-- DAFTAR SURAH -->
+      <div
+        id="surahPickerList"
+        class="ayah-picker-list">
+      </div>
+
+      <!-- DAFTAR AYAT -->
+      <div
+        id="ayahPickerList"
+        class="ayah-picker-list">
+      </div>
+
+    </div>
+  </section>
+</div>
+<!-- TOMBOL UTAMA -->
+<button
+  type="button"
+  id="floatingMenuBtn"
+  class="floating-menu-btn"
+  aria-label="Buka menu Mushaf"
+>
+  <span class="orbit-moon orbit-moon-inner" aria-hidden="true"></span>
+  <span class="orbit-moon orbit-moon-outer" aria-hidden="true"></span>
+  <span id="floatingMenuIcon">▶</span>
+
+  <svg
+    id="recitationMicIcon"
+    class="recitation-floating-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width="34"
+    height="34"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="9" y="2" width="6" height="12" rx="3"/>
+    <path d="M5 10a7 7 0 0 0 14 0"/>
+    <path d="M12 17v5"/>
+    <path d="M8 22h8"/>
+  </svg>
+  <svg
+  id="recitationStopIcon"
+  class="recitation-floating-icon"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <rect x="6" y="6" width="12" height="12" rx="2"/>
+</svg>
+</button>
+  </main>
+
+<script type="module">
+// =========================================
+// PANEL DETEKSI KESALAHAN HAFALAN
+// =========================================
+
+const recitationErrorsSheet = document.getElementById(
+  "recitationErrorsSheet"
+);
+
+const recitationErrorsBtn = document.getElementById(
+  "recitationErrorsBtn"
+);
+
+const recitationErrorsStartBtn = document.getElementById(
+  "recitationErrorsStartBtn"
+);
+
+// Pindahkan overlay langsung ke BODY.
+// Ini menghindari pengaruh parent Mushaf,
+// transform, overflow, dan stacking context.
+if (
+  recitationErrorsSheet &&
+  recitationErrorsSheet.parentElement !== document.body
+) {
+  document.body.appendChild(recitationErrorsSheet);
+}
+
+const recitationErrorsPanel =
+  recitationErrorsSheet?.querySelector(
+    ".recitation-errors-sheet"
+  );
+
+const recitationErrorsBackdrop =
+  recitationErrorsSheet?.querySelector(
+    ".recitation-errors-backdrop"
+  );
+
+const recitationErrorsScroll =
+  recitationErrorsSheet?.querySelector(
+    ".recitation-errors-scroll"
+  );
+
+let errorsTouchStartY = 0;
+let errorsDragDistance = 0;
+let errorsIsDragging = false;
+let errorsDragStarted = false;
+// =========================================
+// PANEL RIWAYAT KESALAHAN
+// =========================================
+
+const recitationHistorySheet =
+  document.getElementById("recitationHistorySheet");
+
+const recitationHistoryList =
+  document.getElementById("recitationHistoryList");
+
+const recitationHistoryCloseBtn =
+  document.getElementById("recitationHistoryCloseBtn");
+
+const recitationHistoryPanel =
+  recitationHistorySheet?.querySelector(".recitation-errors-sheet");
+
+const recitationHistoryBackdrop =
+  recitationHistorySheet?.querySelector(".recitation-errors-backdrop");
+
+// Pindahkan panel langsung ke body
+if (
+  recitationHistorySheet &&
+  recitationHistorySheet.parentElement !== document.body
+) {
+  document.body.appendChild(recitationHistorySheet);
+}
+
+
+// Tombol tutup dan backdrop
+recitationHistoryCloseBtn?.addEventListener(
+  "click",
+  closeRecitationHistorySheet
+);
+
+recitationHistoryBackdrop?.addEventListener(
+  "click",
+  closeRecitationHistorySheet
+);
+
+
+// Tampilkan daftar kesalahan
+function renderRecitationHistory() {
+  if (!recitationHistoryList) return;
+
+  // Total kata yang berhasil dikenali.
+  const totalRekaman = murojaahReadWords.size;
+
+  // Total poin berdasarkan halaman yang selesai dibaca.
+  const totalPoin = murojaahTotalPoints;
+
+  // Halaman, surah, dan ayat yang pernah dibaca.
+  const halaman = new Set();
+  const surah = new Set();
+  const ayat = new Set();
+
+  murojaahReadWords.forEach(item => {
+    halaman.add(item.page);
+    surah.add(item.surah);
+    ayat.add(`${item.surah}:${item.ayah}`);
+  });
+
+  // Jumlah halaman yang mendapatkan poin.
+  const halamanSelesai = murojaahCompletedPages.size;
+
+  recitationHistoryList.innerHTML = `
+    <div class="murojaah-summary-grid">
+
+      <div class="murojaah-summary-card">
+        <strong>⭐ ${totalPoin}</strong>
+        <span>Total Poin</span>
+      </div>
+
+      <div class="murojaah-summary-card">
+        <strong>${halamanSelesai}</strong>
+        <span>Halaman Selesai</span>
+      </div>
+
+      <div class="murojaah-summary-card">
+        <strong>${ayat.size}</strong>
+        <span>Ayat Dibaca</span>
+      </div>
+
+      <div class="murojaah-summary-card">
+        <strong>${surah.size}</strong>
+        <span>Surah Dibaca</span>
+      </div>
+
+    </div>
+
+    <h3 class="murojaah-history-heading">
+      🌟 Perkembangan Murojaah
+    </h3>
+
+    <div class="recitation-errors-feature">
+      <span class="feature-check">✓</span>
+      <span>${halamanSelesai} halaman berhasil diselesaikan.</span>
+    </div>
+
+    <div class="recitation-errors-feature">
+      <span class="feature-check">⭐</span>
+      <span>${totalPoin} poin berhasil dikumpulkan.</span>
+    </div>
+
+    <p class="recitation-errors-note">
+      Terus berlatih! Setiap halaman yang berhasil
+      diselesaikan adalah prestasi dalam menjaga
+      hafalan Al-Qur'an.
+    </p>
+  `;
+}
+function openRecitationHistorySheet() {
+  if (!recitationHistorySheet) return;
+
+  // Perbarui daftar kesalahan
+  renderRecitationHistory();
+
+  recitationHistorySheet.classList.add("active");
+  recitationHistorySheet.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+
+  recitationHistoryPanel.style.transform = "";
+  recitationHistoryBackdrop.style.opacity = "";
+}
+
+
+function closeRecitationHistorySheet() {
+  if (!recitationHistorySheet) return;
+
+  recitationHistorySheet.classList.remove("active");
+  recitationHistorySheet.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+
+  recitationHistoryPanel.style.transform = "";
+  recitationHistoryBackdrop.style.opacity = "";
+
+  errorsIsDragging = false;
+  errorsDragStarted = false;
+}
+function openRecitationErrorsSheet() {
+  if (!recitationErrorsSheet) return;
+
+  recitationErrorsSheet.classList.add("active");
+  recitationErrorsSheet.setAttribute("aria-hidden", "false");
+
+  document.body.style.overflow = "hidden";
+
+  if (recitationErrorsPanel) {
+    recitationErrorsPanel.style.transform = "";
+  }
+
+  if (recitationErrorsBackdrop) {
+    recitationErrorsBackdrop.style.opacity = "";
+  }
+
+  errorsIsDragging = false;
+  errorsDragStarted = false;
+}
+function closeRecitationErrorsSheet() {
+  if (!recitationErrorsSheet) return;
+
+  recitationErrorsSheet.classList.remove("active");
+  recitationErrorsSheet.setAttribute("aria-hidden", "true");
+
+  document.body.style.overflow = "";
+
+  if (recitationErrorsPanel) {
+    recitationErrorsPanel.style.transform = "";
+  }
+
+  if (recitationErrorsBackdrop) {
+    recitationErrorsBackdrop.style.opacity = "";
+  }
+
+  errorsIsDragging = false;
+  errorsDragStarted = false;
+}
+
+// =========================================
+// TOMBOL POIN DAN MULAI MUROJAAH
+// =========================================
+
+// Tombol Poin hanya membuka panel poin.
+recitationErrorsBtn?.addEventListener("click", () => {
+  openRecitationHistorySheet();
+});
+
+// Tombol Mulai pada panel motivasi.
+recitationErrorsStartBtn?.addEventListener("click", async () => {
+
+  // Tutup panel motivasi.
+  closeRecitationErrorsSheet();
+
+  // Aktifkan mode Murojaah.
+  tilawaDetectionEnabled = true;
+
+  // Langsung mulai perekaman.
+  await startRecitationRecording();
+
+});
+recitationErrorsBackdrop?.addEventListener(
+  "click",
+  closeRecitationErrorsSheet
+);
+
+// =========================================
+// GESTURE TARIK DARI SELURUH PANEL
+// =========================================
+
+recitationErrorsPanel?.addEventListener(
+  "touchstart",
+  (event) => {
+    if (!event.touches.length) return;
+
+    errorsTouchStartY = event.touches[0].clientY;
+    errorsDragDistance = 0;
+
+    errorsIsDragging = true;
+    errorsDragStarted = false;
+
+    recitationErrorsPanel.style.transition = "none";
+  },
+  { passive: true }
+);
+
+recitationErrorsPanel?.addEventListener(
+  "touchmove",
+  (event) => {
+    if (!errorsIsDragging || !event.touches.length) return;
+
+    const currentY = event.touches[0].clientY;
+    const distance = currentY - errorsTouchStartY;
+
+    // Hanya tarik panel ketika arah gerakan ke bawah.
+    if (distance <= 0) return;
+
+    // Jika mulai dari area scroll yang masih memiliki
+    // isi di atas, biarkan scroll bekerja normal.
+    const startedInsideScroll =
+      recitationErrorsScroll?.contains(event.target);
+
+    if (
+      startedInsideScroll &&
+      recitationErrorsScroll.scrollTop > 0 &&
+      !errorsDragStarted
+    ) {
+      return;
+    }
+
+    if (distance > 8) {
+      errorsDragStarted = true;
+    }
+
+    if (!errorsDragStarted) return;
+
+    event.preventDefault();
+
+    errorsDragDistance = distance;
+
+    recitationErrorsPanel.style.transform =
+      `translateY(${distance}px)`;
+
+    const opacity = Math.max(
+      0,
+      1 - distance / 450
+    );
+
+    recitationErrorsBackdrop.style.opacity = opacity;
+  },
+  { passive: false }
+);
+// =========================================
+// GESTURE TARIK PANEL RIWAYAT
+// =========================================
+
+recitationHistoryPanel?.addEventListener(
+  "touchstart",
+  (event) => {
+    if (!event.touches.length) return;
+
+    errorsTouchStartY = event.touches[0].clientY;
+    errorsDragDistance = 0;
+
+    errorsIsDragging = true;
+    errorsDragStarted = false;
+
+    recitationHistoryPanel.style.transition = "none";
+  },
+  { passive: true }
+);
+
+recitationHistoryPanel?.addEventListener(
+  "touchmove",
+  (event) => {
+    if (!errorsIsDragging || !event.touches.length) return;
+
+    const currentY = event.touches[0].clientY;
+    const distance = currentY - errorsTouchStartY;
+
+    if (distance <= 0) return;
+
+    // Scroll riwayat tetap normal ketika belum di posisi atas.
+    const historyScroll =
+      recitationHistoryPanel.querySelector(
+        ".recitation-errors-scroll"
+      );
+
+    const startedInsideScroll =
+      historyScroll?.contains(event.target);
+
+    if (
+      startedInsideScroll &&
+      historyScroll.scrollTop > 0 &&
+      !errorsDragStarted
+    ) {
+      return;
+    }
+
+    if (distance > 8) {
+      errorsDragStarted = true;
+    }
+
+    if (!errorsDragStarted) return;
+
+    event.preventDefault();
+
+    errorsDragDistance = distance;
+
+    recitationHistoryPanel.style.transform =
+      `translateY(${distance}px)`;
+
+    const opacity = Math.max(
+      0,
+      1 - distance / 450
+    );
+
+    recitationHistoryBackdrop.style.opacity = opacity;
+  },
+  { passive: false }
+);
+
+function finishRecitationErrorsDrag() {
+  if (!errorsIsDragging) return;
+
+  errorsIsDragging = false;
+
+  const isHistoryPanel =
+    recitationHistorySheet?.classList.contains("active");
+
+  const activePanel = isHistoryPanel
+    ? recitationHistoryPanel
+    : recitationErrorsPanel;
+
+  const activeBackdrop = isHistoryPanel
+    ? recitationHistoryBackdrop
+    : recitationErrorsBackdrop;
+
+  if (!activePanel || !activeBackdrop) return;
+
+  activePanel.style.transition =
+    "transform .3s ease";
+
+  activeBackdrop.style.transition =
+    "opacity .3s ease";
+
+  if (errorsDragStarted && errorsDragDistance > 120) {
+
+    if (isHistoryPanel) {
+      closeRecitationHistorySheet();
+    } else {
+      closeRecitationErrorsSheet();
+    }
+
+  } else {
+
+    activePanel.style.transform = "translateY(0)";
+    activeBackdrop.style.opacity = "";
+
+  }
+
+  errorsDragDistance = 0;
+  errorsDragStarted = false;
+}
+recitationErrorsPanel?.addEventListener(
+  "touchend",
+  finishRecitationErrorsDrag
+);
+recitationHistoryPanel?.addEventListener(
+  "touchend",
+  finishRecitationErrorsDrag
+);
+
+recitationErrorsPanel?.addEventListener(
+  "touchcancel",
+  finishRecitationErrorsDrag
+);
+
+// ESCAPE
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeRecitationErrorsSheet();
+  }
+});
+import {
+  QvpEngine,
+  CanvasRenderer,
+  Sel,
+  wasmUrl
+} from "./node_modules/@quran.ws/engine/web/index.mjs";
+
+const canvas = document.getElementById("mushaf");
+const status = document.getElementById("status");
+
+const PAGE_URL = "/quran/pages/";
+const LETTER_URL = "/quran/letters/";
+
+const ORNAMENT_URL = "/quran/ornaments.qvo";
+  PAGE_URL + "ornaments.qvo";
+
+let engine;
+let renderer;
+let ornaments;
+let page;
+let pageNumber = 1;
+let view = { scale: 1, offsetX: 0, offsetY: 0 };
+let busy = false;
+
+const ctx = canvas.getContext("2d");
+// =================================
+// MODE SEMBUNYIKAN TULISAN AYAT
+// =================================
+
+const visibilityToggleBtn =
+  document.getElementById("visibilityToggleBtn");
+
+const visibilityIcon =
+  document.getElementById("visibilityIcon");
+
+let ayatHidden = false;
+const murojaahRevealedWords = new Set();
+// Mode tampilkan ayat mengikuti pengenalan suara
+let tilawaRevealHighlightHandle = null;
+let tilawaRevealLastWordKey = null;
+
+const eyeOpenIcon = `
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="22" height="22" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round"
+  stroke-linejoin="round">
+  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg>`;
+
+const eyeClosedIcon = `
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="22" height="22" viewBox="0 0 24 24"
+  fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round"
+  stroke-linejoin="round">
+  <path d="m3 3 18 18"/>
+  <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+  <path d="M9.9 5.2A11 11 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
+  <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/>
+</svg>`;
+// Pastikan ikon mata langsung tampil saat halaman dibuka
+if (visibilityToggleBtn) {
+  visibilityToggleBtn.innerHTML = eyeOpenIcon;
+}
+
+visibilityToggleBtn.addEventListener("click", () => {
+  if (!page) return;
+
+  ayatHidden = !ayatHidden;
+
+  tilawaRevealHighlightHandle = null;
+  tilawaRevealLastWordKey = null;
+
+  page.clearHighlights();
+  tilawaHighlightHandle = null;
+
+  applyMurojaahTargetMask();
+
+  if (ayatHidden) {
+    visibilityToggleBtn.innerHTML = eyeClosedIcon;
+    visibilityToggleBtn.setAttribute(
+      "aria-label",
+      "Tampilkan tulisan ayat"
+    );
+  } else {
+    visibilityToggleBtn.innerHTML = eyeOpenIcon;
+    visibilityToggleBtn.setAttribute(
+      "aria-label",
+      "Sembunyikan tulisan ayat"
+    );
+  }
+
+  renderPage();
+});
+async function fetchBytes(url) {
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error("Gagal memuat: " + url);
+  }
+
+  return response.arrayBuffer();
+}
+
+async function initialize() {
+  status.textContent = "Menyiapkan Mushaf...";
+
+  const wasmBytes = await fetchBytes(wasmUrl);
+  engine = await QvpEngine.init(wasmBytes);
+
+  renderer = new CanvasRenderer(canvas);
+  console.log("[QVP PAGE METHODS]", 
+  Object.getOwnPropertyNames(Object.getPrototypeOf(engine.loadPage))
+);
+
+console.log("[QVP RENDERER METHODS]",
+  Object.getOwnPropertyNames(Object.getPrototypeOf(renderer))
+);
+
+ const ornamentBytes = new Uint8Array(
+  await fetchBytes(ORNAMENT_URL)
+);
+ornaments = engine.loadOrnaments(ornamentBytes);
+window.mushafOrnaments = ornaments;
+console.log(
+  "Semua jenis ornamen:",
+  [...new Set(ornaments.list.map(o => o.kind))]
+);
+
+console.log(
+  "Semua gaya:",
+  [...new Set(ornaments.list.map(o => o.style))]
+);
+  await loadMushafPage(1);
+ window.surahIndexReady = buildSurahPageIndex().catch(error => {
+  console.error("Gagal membuat indeks surah:", error);
+  throw error;
+});
+}
+
+  
+async function playMushafTransition(direction) {
+  const container = canvas.parentElement;
+
+  const distance = direction * 100;
+
+  container.style.transition = "none";
+  container.style.transform = `translateX(${-distance}%)`;
+
+  void container.offsetWidth;
+
+  const animation = container.animate(
+    [
+      { transform: `translateX(${-distance}%)` },
+      { transform: "translateX(0)" }
+    ],
+    {
+      duration: 320,
+      easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+      fill: "forwards"
+    }
+  );
+
+  try {
+    await animation.finished;
+  } finally {
+    container.style.transform = "translateX(0)";
+    animation.cancel();
+  }
+}
+function createPageSnapshot() {
+  const container = canvas.parentElement;
+
+  const overlay = document.createElement("div");
+
+  Object.assign(overlay.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    overflow: "hidden",
+    pointerEvents: "none",
+    zIndex: "20",
+   background: "transparent",
+    transform: "translateX(0)"
+  });
+
+  // Salin seluruh tampilan canvas
+  const copy = document.createElement("canvas");
+
+  copy.width = canvas.width;
+  copy.height = canvas.height;
+
+  Object.assign(copy.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%"
+  });
+
+  copy.getContext("2d").drawImage(canvas, 0, 0);
+
+  overlay.appendChild(copy);
+
+  // Salin header surah
+  const headers = document.getElementById("surahHeaders");
+
+  if (headers) {
+    const headerCopy = headers.cloneNode(true);
+    headerCopy.removeAttribute("id");
+    overlay.appendChild(headerCopy);
+  }
+
+  container.appendChild(overlay);
+
+  // Sembunyikan halaman asli agar tidak terlihat diam di belakang
+  canvas.style.visibility = "hidden";
+
+  if (headers) {
+    headers.style.visibility = "hidden";
+  }
+
+  return overlay;
+}
+// ==========================================
+// FILTER TAMPILAN MUSHAF MUROJAAH
+// ==========================================
+
+function applyMurojaahTargetMask() {
+  if (!page?.words?.length) return;
+
+  const isMurojaahMode =
+    window.murojaahModeActive === true;
+
+  // Target Surah/Juz hanya berlaku di Murojaah.
+  const target = isMurojaahMode
+    ? window.selectedMurojaahLocation
+    : null;
+
+  const restrictTarget =
+    target &&
+    ["surah", "juz"].includes(target.mode);
+
+  const targetAyahs = new Set();
+
+  if (restrictTarget && target.mode === "juz") {
+    (window.listeningAyahs || []).forEach(ayah => {
+      if (Number(ayah.juz) === Number(target.number)) {
+        targetAyahs.add(
+          `${ayah.surahNumber}:${ayah.ayahNumber}`
+        );
+      }
+    });
+  }
+
+  if (restrictTarget || ayatHidden) {
+    page.mask("page", "hide");
+  } else {
+    page.unmask();
+    return;
+  }
+
+  page.words.forEach((word, index) => {
+    const wordKey =
+      `${word.surah}:${word.ayah}:${word.word}`;
+
+    let isTargetWord = true;
+
+    if (restrictTarget && target.mode === "surah") {
+      isTargetWord =
+        Number(word.surah) === Number(target.surah);
+    }
+
+    if (restrictTarget && target.mode === "juz") {
+      isTargetWord = targetAyahs.has(
+        `${word.surah}:${word.ayah}`
+      );
+    }
+
+    const canReveal =
+      isTargetWord &&
+      (
+        !ayatHidden ||
+        murojaahRevealedWords.has(wordKey)
+      );
+
+    if (canReveal) {
+      page.unmaskWord(index);
+    }
+  });
+}
+async function loadMushafPage(number, fromSwipe = false) {
+  if (busy || number < 1 || number > 604) return;
+
+  clearTimeout(tilawaPageSwitchTimer);
+  tilawaPageSwitchTimer = null;
+  tilawaLastWordKey = null;
+
+  busy = true;
+  status.textContent = "Memuat halaman " + number + "...";
+
+  const direction = number > pageNumber ? 1 : -1;
+  const hasPreviousPage = !!page;
+
+  try {
+const pageCode = String(number).padStart(3, "0");
+
+const [pageBytes, letterBytes] = await Promise.all([
+  fetchBytes(PAGE_URL + pageCode + ".qvp"),
+  fetchBytes(LETTER_URL + pageCode + ".qvl")
+]);
+
+const newPage = engine.loadPage(
+  new Uint8Array(pageBytes)
+);
+
+if (!newPage) {
+  throw new Error("Data halaman tidak valid.");
+}
+
+// Pasang data pemetaan huruf
+const lettersAttached = newPage.attachLetters(
+  new Uint8Array(letterBytes)
+);
+
+if (!lettersAttached) {
+  newPage.free();
+  throw new Error(
+    "Data huruf halaman " + number + " tidak cocok dengan QVP."
+  );
+}
+
+console.log("Data huruf berhasil dipasang:", newPage.hasLetters());
+    const ayahMarker = ornaments.find(
+      "ayah_mark",
+      "font-003-regular"
+    );
+
+    if (!ayahMarker) {
+      newPage.free();
+      throw new Error("Ornamen penanda ayat tidak ditemukan.");
+    }
+
+    const dressResult = newPage.dress(ornaments, {
+      ayahMark: ayahMarker
+    });
+
+    if (!dressResult) {
+      newPage.free();
+      throw new Error("Penanda ayat tidak dapat dipasang.");
+    }
+
+if (page) page.free();
+
+// Reset referensi highlight halaman sebelumnya
+tilawaRevealHighlightHandle = null;
+tilawaRevealLastWordKey = null;
+
+page = newPage;
+pageNumber = number;
+// Terapkan pembatas surah/juz dan mode sembunyikan ayat.
+applyMurojaahTargetMask();
+    prevPageBtn.disabled = pageNumber <= 1;
+    nextPageBtn.disabled = pageNumber >= 604;
+
+    renderPage();
+
+  if (hasPreviousPage && !fromSwipe) {
+  await playMushafTransition(direction);
+}
+
+    status.textContent = "Halaman " + pageNumber;
+saveLastReading(number);
+  } catch (error) {
+    console.error(error);
+    status.textContent = "Error: " + error.message;
+
+  } finally {
+    busy = false;
+  }
+}
+const LAST_READING_KEY = "zst_last_reading";
+
+
+async function saveLastReading(number) {
+  try {
+    const response = await fetch(
+      `https://api.alquran.cloud/v1/page/${number}/quran-uthmani`
+    );
+
+    if (!response.ok) return;
+
+    const result = await response.json();
+    const firstAyah = result.data?.ayahs?.[0];
+
+    if (!firstAyah) return;
+
+    // Nama surah menggunakan standar penulisan Indonesia
+    const surahName =
+      surahNamesIndonesia[firstAyah.surah.number - 1] ||
+      firstAyah.surah.englishName;
+
+    // Hitung nomor Hizb dari Hizb Quarter
+    const hizb = Math.ceil(firstAyah.hizbQuarter / 4);
+
+    // Perbarui informasi tombol toolbar
+    const toolbarName = document.querySelector(
+      ".surah-toolbar-name"
+    );
+
+    const toolbarInfo = document.querySelector(
+      ".surah-toolbar-info"
+    );
+
+    if (toolbarName) {
+      toolbarName.textContent = surahName;
+    }
+
+    if (toolbarInfo) {
+      toolbarInfo.textContent =
+        `Hal. ${number} · Juz ${firstAyah.juz} · Hizb ${hizb}`;
+    }
+
+    // Simpan bacaan terakhir
+    const reading = {
+      surah: firstAyah.surah.number,
+      ayah: firstAyah.numberInSurah,
+      surahName: surahName,
+      page: number
+    };
+
+    let history = JSON.parse(
+      localStorage.getItem(LAST_READING_KEY) || "[]"
+    );
+
+    history = history.filter(item => item.page !== number);
+    history.unshift(reading);
+    history = history.slice(0, 10);
+
+    localStorage.setItem(
+      LAST_READING_KEY,
+      JSON.stringify(history)
+    );
+
+    renderLastReading();
+
+  } catch (error) {
+    console.error("Gagal menyimpan bacaan terakhir:", error);
+  }
+}
+function renderLastReading() {
+  const container = document.getElementById("lastReadingList");
+  if (!container) return;
+
+  const history = JSON.parse(
+    localStorage.getItem(LAST_READING_KEY) || "[]"
+  );
+
+  container.innerHTML = "";
+
+  if (!history.length) {
+    container.innerHTML = `
+      <div class="surah-loading">
+        Belum ada riwayat bacaan.
+      </div>
+    `;
+    return;
+  }
+
+  history.forEach((item, index) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "last-reading-card";
+
+    if (index === 0) {
+      button.classList.add("active");
+    }
+
+    button.innerHTML = `
+      <span class="last-reading-verse">
+        ${item.surah}:${item.ayah}
+      </span>
+
+      <span class="last-reading-details">
+        <strong>${item.surahName}</strong>
+        <small>hlm. ${item.page}</small>
+      </span>
+
+      <span class="last-reading-arrow">›</span>
+    `;
+
+    button.addEventListener("click", async () => {
+      if (busy) return;
+
+      await loadMushafPage(item.page);
+      if (pageNumber === item.page) {
+        closeMushafMenu();
+      }
+    });
+
+    container.appendChild(button);
+  });
+}
+async function buildSurahPageIndex() {
+  const pages = [
+    1, 2, 50, 77, 106, 128, 151, 177, 187, 208,
+    221, 235, 249, 255, 262, 267, 282, 293, 305, 312,
+    322, 332, 342, 350, 359, 367, 377, 385, 396, 404,
+    411, 415, 418, 428, 434, 440, 446, 453, 458, 467,
+    477, 483, 489, 496, 499, 502, 507, 511, 515, 518,
+    520, 523, 526, 528, 531, 534, 537, 542, 545, 549,
+    551, 553, 554, 556, 558, 560, 562, 564, 566, 568,
+    570, 572, 574, 575, 577, 578, 580, 582, 583, 585,
+    586, 587, 587, 589, 590, 591, 591, 592, 593, 594,
+    595, 595, 596, 596, 597, 597, 598, 598, 599, 599,
+    600, 600, 601, 601, 601, 602, 602, 602, 603, 603,
+    603, 604, 604, 604
+  ];
+
+  const index = {};
+
+  pages.forEach((page, i) => {
+    index[i + 1] = page;
+  });
+
+  window.surahPageIndex = index;
+
+  console.log("Indeks halaman surah siap:", pages.length);
+
+  return index;
+}
+
+
+
+function renderSurahHeaders() {
+  const container = document.getElementById("surahHeaders");
+  container.innerHTML = "";
+
+  if (!page) return;
+
+  const headers = page.surahHeadersView();
+  console.log("DATA HEADER SURAH:", headers);
+
+  headers.forEach(header => {
+    const image = document.createElement("img");
+
+    image.src = "./assets/mushaf/surah-header-qalon.svg";
+    image.className = "surah-header-auto";
+
+    const width = container.clientWidth;
+    const height = width * 100 / 863.429;
+
+    const titleCenterY = (header.titleY0 + header.titleY1) / 2;
+
+    image.style.left = "0px";
+    image.style.top = `${titleCenterY - (50.1429 / 100) * height}px`;
+    image.style.width = `${width}px`;
+    image.style.height = `${height}px`;
+
+    container.appendChild(image);
+  });
+}
+function renderPage() {
+  if (!page) return;
+
+  const width = canvas.clientWidth;
+const dpr = Math.max(2, window.devicePixelRatio || 1);
+
+const pageContainer = canvas.parentElement;
+
+// Pertahankan lebar, tambahkan ruang vertikal
+const targetHeight = width * 1.70;
+
+pageContainer.style.height = `${targetHeight}px`;
+
+canvas.style.height = `${targetHeight}px`;
+
+const height = targetHeight;
+
+canvas.width = Math.round(width * dpr);
+canvas.height = Math.round(height * dpr);
+  // Hitung ulang layout berdasarkan ukuran aktual
+  const layoutSpec = {
+  viewportW: width,
+  viewportH: height,
+  lineSpacing: 1.07
+};
+  const layoutResult = page.layout(layoutSpec);
+  const fitted = page.dressView(0, width);
+
+  console.log("HASIL PERBAIKAN CANVAS:", {
+    lebarCanvas: width,
+    tinggiCanvas: height,
+    tinggiQVP: fitted.height,
+    jumlahBaris: layoutResult.rows,
+    skala: layoutResult.scale
+  });
+
+  view = fitted.view;
+
+  renderer.draw(page, view, dpr);
+
+  renderSurahHeaders();
+}
+
+
+let startX = 0;
+let startY = 0;
+let startTime = 0;
+
+let dragLayer = null;
+let isHorizontalSwipe = false;
+
+
+function restorePageVisibility() {
+  canvas.style.visibility = "visible";
+
+  const headers = document.getElementById("surahHeaders");
+
+  if (headers) {
+    headers.style.visibility = "visible";
+  }
+}
+
+
+async function returnPage(layer, dx) {
+  const animation = layer.animate(
+    [
+      { transform: `translateX(${dx}px)` },
+      { transform: "translateX(0)" }
+    ],
+    {
+      duration: 180,
+      easing: "ease-out"
+    }
+  );
+
+  await animation.finished.catch(() => {});
+
+  layer.remove();
+}
+
+
+canvas.addEventListener("touchstart", event => {
+  if (busy) return;
+
+  const touch = event.touches[0];
+
+  startX = touch.clientX;
+  startY = touch.clientY;
+  startTime = performance.now();
+
+  dragLayer = null;
+  isHorizontalSwipe = false;
+
+}, { passive: true });
+
+
+canvas.addEventListener("touchmove", event => {
+  if (busy || !event.touches.length) return;
+
+  const touch = event.touches[0];
+
+  const dx = touch.clientX - startX;
+  const dy = touch.clientY - startY;
+
+  if (!isHorizontalSwipe) {
+    if (Math.abs(dx) < 8) return;
+    if (Math.abs(dx) <= Math.abs(dy)) return;
+
+    // Mushaf dibaca dari kanan ke kiri:
+    // geser kanan = halaman berikutnya
+    if (dx > 0 && pageNumber >= 604) return;
+    if (dx < 0 && pageNumber <= 1) return;
+
+    isHorizontalSwipe = true;
+    dragLayer = createPageSnapshot();
+  }
+
+  if (dragLayer) {
+    const width = canvas.parentElement.clientWidth;
+
+    const limitedDx = Math.max(
+      -width,
+      Math.min(width, dx)
+    );
+
+    // Halaman mengikuti posisi jari
+    dragLayer.style.transform =
+      `translateX(${limitedDx}px)`;
+  }
+
+}, { passive: true });
+
+
+canvas.addEventListener("touchend", async event => {
+  if (!isHorizontalSwipe || !dragLayer) return;
+
+  const touch = event.changedTouches[0];
+
+  const dx = touch.clientX - startX;
+
+  const duration = Math.max(
+    1,
+    performance.now() - startTime
+  );
+
+  const velocity = dx / duration;
+
+  const width = canvas.parentElement.clientWidth;
+
+  // Arah halaman Mushaf
+  const direction = dx > 0 ? 1 : -1;
+
+  const nextPage = pageNumber + direction;
+
+  const validPage =
+    nextPage >= 1 && nextPage <= 604;
+
+  const shouldTurn =
+    Math.abs(dx) > width * 0.22 ||
+    Math.abs(velocity) > 0.45;
+
+  const layer = dragLayer;
+
+  dragLayer = null;
+  isHorizontalSwipe = false;
+
+  // Jika tidak cukup jauh, kembalikan halaman
+  if (!shouldTurn || !validPage) {
+    restorePageVisibility();
+    await returnPage(layer, dx);
+    return;
+  }
+
+  // Muat halaman berikutnya di belakang salinan
+  await loadMushafPage(nextPage, true);
+
+  // Jika gagal, kembalikan halaman lama
+  if (pageNumber !== nextPage) {
+    restorePageVisibility();
+    await returnPage(layer, dx);
+    return;
+  }
+
+  // Tampilkan halaman baru di belakang salinan
+  restorePageVisibility();
+
+  // Geser halaman lama mengikuti arah jari
+  const targetX = direction === 1 ? width : -width;
+
+  const animation = layer.animate(
+    [
+      { transform: `translateX(${dx}px)` },
+      { transform: `translateX(${targetX}px)` }
+    ],
+    {
+      duration: 180,
+      easing: "ease-out"
+    }
+  );
+
+  await animation.finished.catch(() => {});
+
+  layer.remove();
+
+}, { passive: true });
+
+
+canvas.addEventListener("touchcancel", async () => {
+  if (!dragLayer) return;
+
+  const layer = dragLayer;
+  const currentTransform = layer.style.transform;
+
+  const match = currentTransform.match(/translateX\((-?[\d.]+)px\)/);
+  const dx = match ? Number(match[1]) : 0;
+
+  dragLayer = null;
+  isHorizontalSwipe = false;
+
+  restorePageVisibility();
+
+  await returnPage(layer, dx);
+
+}, { passive: true }); 
+  // NAVIGASI HALAMAN MUSHAF
+const prevPageBtn = document.getElementById("prevPageBtn");
+const nextPageBtn = document.getElementById("nextPageBtn");
+
+prevPageBtn.addEventListener("click", () => {
+  if (busy || pageNumber <= 1) return;
+  loadMushafPage(pageNumber - 1);
+});
+
+nextPageBtn.addEventListener("click", () => {
+  if (busy || pageNumber >= 604) return;
+  loadMushafPage(pageNumber + 1);
+});
+
+window.addEventListener("resize", () => {
+  if (page) renderPage();
+});
+// =================================
+// FLOATING MENU INTERACTION
+// =================================
+
+const floatingMenuBtn =
+  document.getElementById("floatingMenuBtn");
+
+const floatingMenuIcon =
+  document.getElementById("floatingMenuIcon");
+
+const quickMenu =
+  document.getElementById("quickMenu");
+
+const quickMenuOverlay =
+  document.getElementById("quickMenuOverlay");
+
+let menuOpen = false;
+let pressTimer = null;
+let longPressTriggered = false;
+let suppressNextClick = false;
+
+
+function openQuickMenu() {
+  menuOpen = true;
+
+  quickMenu.classList.add("active");
+  quickMenuOverlay.classList.add("active");
+
+  floatingMenuIcon.textContent = "✕";
+  floatingMenuBtn.setAttribute("aria-label", "Tutup menu Mushaf");
+  floatingMenuBtn.classList.add("menu-open");
+}
+
+
+function closeQuickMenu() {
+  menuOpen = false;
+
+  quickMenu.classList.remove("active");
+  quickMenuOverlay.classList.remove("active");
+
+  floatingMenuBtn.classList.remove("menu-open");
+
+  updateFloatingPlaybackIcon();
+}
+let recitationModeActive = false;
+let recitationRecording = false;
+let tilawaAudioEvidence = [];
+let recitationSeconds = 0;
+let recitationTimerInterval = null;
+let recitationStream = null;
+// Tilawa Speech Recognition
+let tilawaEngine = null;
+let tilawaSession = null;
+let tilawaMic = null;
+let tilawaUnsubscribe = null;
+let tilawaMistakes = [];
+let tilawaCheckerEvents = [];
+let tilawaDebugEvents = [];
+let tilawaDebugPanel = null;
+let tilawaCheckerDebug = [];
+let tilawaHighlightHandle = null;
+let tilawaPageSwitchTimer = null;
+let tilawaLastWordKey = null;
+let tilawaInkLastWordKey = null;
+let tilawaInkReadWords = new Set();
+// Status evaluasi setiap kata
+let tilawaWordResults = new Map();
+// Status mode deteksi kesalahan
+let tilawaDetectionEnabled = false;
+let tilawaEventTypeCounts = {};
+let tilawaWordQueue = [];
+window.murojaahModeActive = false;
+
+// =================================
+// DATA PROGRES MUROJAAH
+// =================================
+
+// Menyimpan kata yang berhasil dikenali.
+const murojaahReadWords = new Map();
+
+// Aturan poin berdasarkan halaman.
+const MUROJAAH_POINT_PER_PAGE = 5;
+
+// Menyimpan nomor halaman yang sudah mendapat poin.
+const murojaahCompletedPages = new Set();
+// Progres kata yang berhasil dikenali pada halaman aktif.
+let murojaahPageReadIndexes = new Set();
+
+// Posisi kata terakhir yang berhasil dikenali.
+let murojaahLastPageWordIndex = -1;
+
+// Status apakah bacaan sudah dimulai dari awal halaman.
+let murojaahPageStartedFromBeginning = false;
+let murojaahTrackingPageNumber = null;
+
+// Syarat minimal kelengkapan bacaan.
+const MUROJAAH_MIN_PAGE_COVERAGE = 0.90;
+
+// Total poin Murojaah.
+let murojaahTotalPoints = 0;
+let tilawaWordProcessing = false;
+let tilawaLastQueuedWordKey = null;
+let tilawaWordDisplayTimer = null;
+let tilawaPendingPosition = null;
+function updateRecitationTimer() {
+  const minutes = Math.floor(recitationSeconds / 60);
+  const seconds = recitationSeconds % 60;
+
+  document.getElementById("recitationTimer").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+const recitationPageCache = new Map();
+
+async function getPageFromRecitation(surah, ayah) {
+  const key = `${surah}:${ayah}`;
+
+  if (recitationPageCache.has(key)) {
+    return recitationPageCache.get(key);
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.alquran.cloud/v1/ayah/${surah}:${ayah}/quran-uthmani`
+    );
+
+    if (!response.ok) return null;
+
+    const result = await response.json();
+    const targetPage = result.data?.page;
+
+    if (!targetPage) return null;
+
+    recitationPageCache.set(key, targetPage);
+
+    return targetPage;
+  } catch (error) {
+    console.error("Gagal mencari halaman bacaan:", error);
+    return null;
+  }
+}
+// ======================================
+// QVP INK - PEWARNAAN HURUF
+// ======================================
+
+const INK_COLORS = {
+  read: "#231F20",
+  active: "#16A34A",
+  wrong: "#DC2626"
+};
+
+function colorQuranWord(wordIndex, color) {
+  if (!page || wordIndex < 0) return;
+
+  const letters = page.letters(wordIndex);
+
+  if (!letters?.length) return;
+
+  letters.forEach(letter => {
+    page.style(
+      Sel.letter(wordIndex, letter.index),
+      color
+    );
+  });
+
+  renderPage();
+}
+function colorQuranWordByPosition(surah, ayah, word, color) {
+  if (!page) return;
+
+  const wordIndex = page.findWord(surah, ayah, word);
+
+  if (wordIndex < 0) return;
+
+  colorQuranWord(wordIndex, color);
+}
+function setTilawaWordResult(wordKey, result) {
+  if (!wordKey) return;
+
+  tilawaWordResults.set(wordKey, result);
+
+  const [surah, ayah, word] = wordKey
+    .split(":")
+    .map(Number);
+
+  if (!surah || !ayah || !word) return;
+
+  const color = result === "wrong"
+    ? INK_COLORS.wrong
+    : INK_COLORS.active;
+
+  colorQuranWordByPosition(
+    surah,
+    ayah,
+    word,
+    color
+  );
+}
+function initTilawaDebugPanel() {
+  if (tilawaDebugPanel) return;
+
+  tilawaDebugPanel = document.createElement("div");
+  tilawaDebugPanel.id = "tilawaDebugPanel";
+
+  tilawaDebugPanel.style.cssText = `
+    position: fixed;
+    z-index: 999999;
+    left: 10px;
+    right: 10px;
+   bottom: 90px;
+max-height: 30dvh;
+    overflow: hidden;
+    background: #14243d;
+    color: #fff;
+    border: 1px solid #60a5fa;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #0005;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+  `;
+
+  tilawaDebugPanel.innerHTML = `
+    <div id="tilawaDebugHeader"
+      style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        padding:10px 12px;
+        background:#1e3a5f;
+        font-weight:bold;
+      ">
+      <span>DIAGNOSTIK TILAWA</span>
+      <button id="tilawaDebugToggle"
+        style="
+          border:0;
+          border-radius:7px;
+          padding:5px 10px;
+          background:#60a5fa;
+          color:#10243d;
+          font-weight:bold;
+        ">Tutup</button>
+    </div>
+
+    <div id="tilawaDebugContent"
+      style="
+        padding:10px;
+        overflow-y:auto;
+        max-height:calc(42dvh - 42px);
+        overscroll-behavior:contain;
+      ">
+      Menunggu event Tilawa...
+    </div>
+  `;
+
+  document.body.appendChild(tilawaDebugPanel);
+
+  document.getElementById("tilawaDebugToggle")
+    ?.addEventListener("click", () => {
+      const content = document.getElementById("tilawaDebugContent");
+      const button = document.getElementById("tilawaDebugToggle");
+
+      const isHidden = content.style.display === "none";
+
+      content.style.display = isHidden ? "block" : "none";
+      button.textContent = isHidden ? "Tutup" : "Buka";
+    });
+}
+
+function renderTilawaDebugPanel() {
+  const content = document.getElementById("tilawaDebugContent");
+  if (!content) return;
+
+  content.innerHTML = `
+    <div style="margin-bottom:8px;color:#93c5fd">
+      Total event: ${tilawaDebugEvents.length}
+      | Kesalahan: ${tilawaMistakes.length}
+    </div>
+    ${
+      tilawaDebugEvents.length
+        ? tilawaDebugEvents.slice().reverse().map((item, index) => `
+            <div style="
+              padding:9px;
+              margin-bottom:7px;
+              border-radius:8px;
+              background:#203653;
+              border-left:3px solid ${
+                item.type === "checker" ? "#f59e0b" : "#60a5fa"
+              };
+            ">
+              <div style="font-weight:bold;color:#fbbf24;margin-bottom:5px">
+                ${item.type || "Event"} — ${item.state || "-"}
+              </div>
+              <pre style="
+                margin:0;
+                white-space:pre-wrap;
+                overflow-wrap:anywhere;
+                color:#e2e8f0;
+                font-size:10px;
+              ">${JSON.stringify(item, null, 2)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")}</pre>
+            </div>
+          `).join("")
+        : "Belum ada event yang diterima."
+    }
+  `;
+}
+
+function recordTilawaDebugEvent(event) {
+  tilawaDebugEvents.push(event);
+
+  // Batasi penyimpanan agar panel tetap ringan
+  if (tilawaDebugEvents.length > 30) {
+    tilawaDebugEvents.shift();
+  }
+
+  renderTilawaDebugPanel();
+}
+// ======================================
+// ANIMASI POIN MUROJAAH
+// ======================================
+
+function getActiveGreenPosition() {
+  const canvas = document.getElementById("mushaf");
+
+  if (!canvas) return null;
+
+  const ctx = canvas.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  if (!ctx) return null;
+
+  try {
+    const image = ctx.getImageData(
+      0, 0,
+      canvas.width,
+      canvas.height
+    );
+
+    let minX = canvas.width;
+    let minY = canvas.height;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let y = 0; y < canvas.height; y++) {
+      for (let x = 0; x < canvas.width; x++) {
+        const i = (y * canvas.width + x) * 4;
+
+        const r = image.data[i];
+        const g = image.data[i + 1];
+        const b = image.data[i + 2];
+
+        // Mendeteksi warna hijau kata aktif.
+        if (
+          g > 100 &&
+          g > r * 1.35 &&
+          g > b * 1.15
+        ) {
+          minX = Math.min(minX, x);
+          minY = Math.min(minY, y);
+          maxX = Math.max(maxX, x);
+          maxY = Math.max(maxY, y);
+        }
+      }
+    }
+
+    if (maxX < 0) return null;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const scaleX = rect.width / canvas.width;
+    const scaleY = rect.height / canvas.height;
+
+    return {
+      x: rect.left + ((minX + maxX) / 2) * scaleX,
+      y: rect.top + ((minY + maxY) / 2) * scaleY
+    };
+
+  } catch (error) {
+    console.warn("Posisi kata hijau tidak dapat dibaca:", error);
+    return null;
+  }
+}
+
+// ======================================
+// ANIMASI POIN MUROJAAH - VERSI DIPERBAIKI
+// ======================================
+
+async function animateMurojaahPoint() {
+  const pointButton = document.getElementById(
+    "recitationErrorsBtn"
+  );
+
+  if (!pointButton) return;
+
+  const source = getActiveGreenPosition();
+  if (!source) return;
+
+  const target = pointButton.getBoundingClientRect();
+
+  const startX = source.x;
+  const startY = source.y;
+
+  const endX = target.left + target.width / 2;
+  const endY = target.top + target.height / 2;
+
+  const deltaX = endX - startX;
+  const deltaY = endY - startY;
+
+  const flyingPoint = document.createElement("div");
+
+  flyingPoint.className = "murojaah-flying-point";
+  flyingPoint.textContent = "+5";
+
+  flyingPoint.style.left = `${startX}px`;
+  flyingPoint.style.top = `${startY}px`;
+
+  document.body.appendChild(flyingPoint);
+
+  // Animasi terbang cepat dan halus.
+  await flyingPoint.animate(
+    [
+      {
+        transform:
+          "translate(-50%, -50%) translate(0, 0) scale(1)",
+        opacity: 1
+      },
+      {
+        transform:
+          `translate(-50%, -50%) translate(${deltaX * 0.55}px, ${deltaY * 0.55}px) scale(.8)`,
+        opacity: 1,
+        offset: 0.55
+      },
+      {
+        transform:
+          `translate(-50%, -50%) translate(${deltaX}px, ${deltaY}px) scale(.35)`,
+        opacity: 0.85
+      }
+    ],
+    {
+      duration: 650,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      fill: "forwards"
+    }
+  ).finished.catch(() => {});
+
+  // Kilauan singkat saat poin masuk.
+  flyingPoint.textContent = "✦";
+  flyingPoint.style.color = "#FACC15";
+  flyingPoint.style.fontSize = "25px";
+
+  await flyingPoint.animate(
+    [
+      {
+        transform:
+          `translate(-50%, -50%) translate(${deltaX}px, ${deltaY}px) scale(.4)`,
+        opacity: 1
+      },
+      {
+        transform:
+          `translate(-50%, -50%) translate(${deltaX}px, ${deltaY}px) scale(1.3)`,
+        opacity: 0
+      }
+    ],
+    {
+      duration: 120,
+      easing: "ease-out"
+    }
+  ).finished.catch(() => {});
+
+  flyingPoint.remove();
+
+  // Efek tombol saat poin diterima.
+  pointButton.classList.remove("point-arrived");
+  void pointButton.offsetWidth;
+  pointButton.classList.add("point-arrived");
+
+  setTimeout(() => {
+    pointButton.classList.remove("point-arrived");
+  }, 400);
+}
+async function processTilawaWordQueue() {
+  if (tilawaWordProcessing) return;
+
+  tilawaWordProcessing = true;
+
+  try {
+    while (tilawaWordQueue.length > 0) {
+      const item = tilawaWordQueue.shift();
+
+      const position = item.position;
+      const wordKey = item.wordKey;
+      const candidate = item.candidate;
+      // Catat kata yang berhasil dikenali untuk progres murojaah.
+const pageForRecord = await getPageFromRecitation(
+  position.surah,
+  position.ayah
+);
+
+if (!murojaahReadWords.has(wordKey)) {
+  murojaahReadWords.set(wordKey, {
+    surah: position.surah,
+    ayah: position.ayah,
+    word: position.word,
+    page: pageForRecord
+  });
+}
+
+      // Tunggu 500 ms sebelum memperbarui Mushaf.
+      await new Promise(resolve => {
+        tilawaWordDisplayTimer = setTimeout(resolve, 500);
+      });
+
+      tilawaWordDisplayTimer = null;
+
+if (!recitationRecording) {
+  tilawaWordQueue = [];
+  break;
+}
+
+// ======================================
+// KUNCI TARGET PADA HALAMAN AKTIF
+// ======================================
+
+if (!page || !page.words?.length) {
+  continue;
+}
+
+const activePageWordIndex = page.findWord(
+  position.surah,
+  position.ayah,
+  position.word
+);
+
+if (activePageWordIndex < 0) {
+  // Batalkan perpindahan tertunda jika muncul
+  // posisi kata dari luar halaman aktif.
+  clearTimeout(tilawaPageSwitchTimer);
+  tilawaPageSwitchTimer = null;
+  tilawaLastWordKey = null;
+
+  console.log("[TILAWA] Posisi di luar halaman aktif, diabaikan:", {
+    position,
+    activePage: pageNumber
+  });
+
+  continue;
+}
+
+      // ======================================
+      // TAMPILKAN KATA PADA TOOLBAR MUSHAF
+      // ======================================
+
+      const wordDisplay =
+        document.getElementById("tilawaWordDisplay");
+
+      const wordText =
+        document.getElementById("tilawaWordText");
+
+      if (wordDisplay && wordText) {
+        let detectedText = "";
+
+        if (page) {
+          const wordIndex = page.findWord(
+            position.surah,
+            position.ayah,
+            position.word
+          );
+
+          if (wordIndex >= 0) {
+            const quranWord = page.words[wordIndex];
+
+            detectedText =
+              quranWord.text ||
+              page.wordForm?.(wordIndex, "uthmani") ||
+              "";
+          }
+        }
+
+        wordText.textContent =
+          detectedText || "Kata dikenali";
+
+        wordDisplay.classList.add("active");
+      }
+
+     // ======================================
+// QVP INK - WARNA KATA
+// ======================================
+
+if (page) {
+  // Kembalikan kata sebelumnya ke warna baca.
+  if (
+    tilawaInkLastWordKey &&
+    tilawaInkLastWordKey !== wordKey
+  ) {
+    const previous = tilawaInkLastWordKey
+      .split(":")
+      .map(Number);
+
+    colorQuranWordByPosition(
+      previous[0],
+      previous[1],
+      previous[2],
+      INK_COLORS.read
+    );
+  }
+
+  // Kata aktif berwarna hijau.
+  colorQuranWordByPosition(
+    position.surah,
+    position.ayah,
+    position.word,
+    INK_COLORS.active
+  );
+
+  tilawaInkLastWordKey = wordKey;
+}
+      // ======================================
+      // MODE SEMBUNYIKAN AYAT
+      // ======================================
+
+      if (page) {
+        if (ayatHidden && recitationRecording) {
+          const wordIndex = page.findWord(
+            position.surah,
+            position.ayah,
+            position.word
+          );
+
+          if (wordIndex >= 0) {
+  if (tilawaRevealLastWordKey !== wordKey) {
+
+    // Simpan kata yang berhasil dikenali
+    murojaahRevealedWords.add(wordKey);
+
+    // Buka kata pada Mushaf
+    page.unmaskWord(wordIndex);
+              if (tilawaHighlightHandle) {
+                page.removeHighlight?.(
+                  tilawaHighlightHandle
+                );
+
+                tilawaHighlightHandle = null;
+              }
+
+              if (tilawaRevealHighlightHandle) {
+                page.moveHighlight(
+                  tilawaRevealHighlightHandle,
+                  wordKey
+                );
+              } else {
+               tilawaRevealHighlightHandle =
+  page.highlight(wordKey, {
+    mode: "band",
+    band: "#55b8ff55",
+    height: "ink",
+    padX: 2,
+    radius: 4,
+    ms: 200
+  });
+              }
+
+              tilawaRevealLastWordKey = wordKey;
+
+              renderPage();
+            }
+          } else {
+            console.log("[Reveal] Kata tidak ditemukan:", {
+              surah: position.surah,
+              ayah: position.ayah,
+              word: position.word,
+              page: pageNumber
+            });
+          }
+        } else {
+          if (tilawaHighlightHandle) {
+            page.removeHighlight?.(
+              tilawaHighlightHandle
+            );
+
+            tilawaHighlightHandle = null;
+          }
+
+          renderPage();
+        }
+      }
+
+     // ======================================
+// PERIKSA PERPINDAHAN KATA
+// ======================================
+
+if (tilawaLastWordKey !== wordKey) {
+  clearTimeout(tilawaPageSwitchTimer);
+  tilawaPageSwitchTimer = null;
+  tilawaLastWordKey = wordKey;
+}
+// ======================================
+// VALIDASI KELENGKAPAN BACAAN HALAMAN
+// BERDASARKAN TARGET MUROJAAH
+// ======================================
+
+let isPageReadingComplete = false;
+let targetLastWordIndex = -1;
+
+if (page?.words?.length) {
+
+  // Reset progres jika halaman berganti.
+  if (murojaahTrackingPageNumber !== pageNumber) {
+    murojaahTrackingPageNumber = pageNumber;
+    murojaahPageReadIndexes.clear();
+    murojaahLastPageWordIndex = -1;
+    murojaahPageStartedFromBeginning = false;
+  }
+
+  const target = window.selectedMurojaahLocation;
+  const targetAyahKeys = new Set();
+
+  // Siapkan daftar ayat target untuk mode Juz.
+  if (target?.mode === "juz") {
+    (window.listeningAyahs || []).forEach(ayah => {
+      if (Number(ayah.juz) === Number(target.number)) {
+        targetAyahKeys.add(
+          `${ayah.surahNumber}:${ayah.ayahNumber}`
+        );
+      }
+    });
+  }
+
+  // Cari indeks kata yang termasuk target.
+  const targetWordIndexes = [];
+
+  page.words.forEach((word, index) => {
+    let isTargetWord = true;
+
+    if (target?.mode === "surah") {
+      isTargetWord =
+        Number(word.surah) === Number(target.surah);
+    }
+
+    else if (target?.mode === "juz") {
+      isTargetWord = targetAyahKeys.has(
+        `${word.surah}:${word.ayah}`
+      );
+    }
+
+    // Mode halaman: semua kata pada halaman menjadi target.
+    else if (target?.mode === "page") {
+      isTargetWord = true;
+    }
+
+    if (isTargetWord) {
+      targetWordIndexes.push(index);
+    }
+  });
+
+  if (targetWordIndexes.length) {
+
+    const firstTargetWordIndex = targetWordIndexes[0];
+
+    targetLastWordIndex =
+      targetWordIndexes[targetWordIndexes.length - 1];
+
+    const currentWordIndex = page.findWord(
+      position.surah,
+      position.ayah,
+      position.word
+    );
+
+    if (
+      currentWordIndex >= 0 &&
+      targetWordIndexes.includes(currentWordIndex)
+    ) {
+
+      // Bacaan dimulai dari tiga kata target pertama.
+      const firstTargetPosition =
+        targetWordIndexes.indexOf(currentWordIndex);
+
+      if (
+        !murojaahPageStartedFromBeginning &&
+        firstTargetPosition >= 0 &&
+        firstTargetPosition <= 2
+      ) {
+        murojaahPageStartedFromBeginning = true;
+
+        murojaahPageReadIndexes.add(currentWordIndex);
+        murojaahLastPageWordIndex = currentWordIndex;
+      }
+
+      // Catat kata berikutnya secara berurutan.
+      else if (
+        murojaahPageStartedFromBeginning &&
+        currentWordIndex > murojaahLastPageWordIndex
+      ) {
+        murojaahPageReadIndexes.add(currentWordIndex);
+        murojaahLastPageWordIndex = currentWordIndex;
+      }
+    }
+
+    // Hitung progres hanya berdasarkan kata target.
+    const totalTargetWords = targetWordIndexes.length;
+
+    const readTargetWords = targetWordIndexes.filter(
+      index => murojaahPageReadIndexes.has(index)
+    ).length;
+
+    const coverage =
+      readTargetWords / totalTargetWords;
+
+    const firstWordRead =
+      murojaahPageStartedFromBeginning;
+
+    const lastWordRead =
+      murojaahPageReadIndexes.has(targetLastWordIndex);
+
+    isPageReadingComplete =
+      firstWordRead &&
+      lastWordRead &&
+      coverage >= MUROJAAH_MIN_PAGE_COVERAGE;
+  }
+}
+// ======================================
+// PERIKSA KATA TERAKHIR HALAMAN
+// ======================================
+
+if (page?.words?.length) {
+
+  // Kata terakhir TARGET, bukan kata terakhir fisik QVP.
+  const lastTargetWord =
+    targetLastWordIndex >= 0
+      ? page.words[targetLastWordIndex]
+      : null;
+
+  const isLastWord =
+    lastTargetWord &&
+    position.surah === lastTargetWord.surah &&
+    position.ayah === lastTargetWord.ayah &&
+    position.word === lastTargetWord.word;
+
+  if (
+    isLastWord &&
+    isPageReadingComplete &&
+    !tilawaPageSwitchTimer
+  ) {
+    const currentPage = pageNumber;
+
+    tilawaPageSwitchTimer = setTimeout(async () => {
+      if (
+        pageNumber !== currentPage ||
+        !recitationRecording
+      ) {
+        tilawaPageSwitchTimer = null;
+        return;
+      }
+
+      tilawaPageSwitchTimer = null;
+
+      // ======================================
+      // TAMBAHKAN POIN HALAMAN
+      // ======================================
+
+if (!murojaahCompletedPages.has(currentPage)) {
+
+  murojaahCompletedPages.add(currentPage);
+
+  murojaahTotalPoints += MUROJAAH_POINT_PER_PAGE;
+
+  // Jalankan animasi +5 dari kata hijau menuju tombol Poin.
+  await animateMurojaahPoint();
+
+}
+
+      // ======================================
+      // RESET HIGHLIGHT
+      // ======================================
+
+      tilawaHighlightHandle = null;
+      tilawaRevealHighlightHandle = null;
+      tilawaRevealLastWordKey = null;
+
+      // ======================================
+      // PINDAH HALAMAN
+      // ======================================
+
+      if (currentPage < 604) {
+        await loadMushafPage(currentPage + 1);
+      }
+
+    }, 3500);
+  }
+}
+      console.log("[Tilawa Position]", {
+        surah: position.surah,
+        ayah: position.ayah,
+        word: position.word
+      });
+
+      status.textContent =
+        `Mengenali bacaan: Surah ${position.surah}, ` +
+        `Ayat ${position.ayah}, Kata ${position.word} ` +
+        `| Keyakinan: ${(candidate.confidence * 100).toFixed(1)}%` +
+        ` | PER: ${(candidate.per * 100).toFixed(1)}%`;
+    }
+  } catch (error) {
+    console.error(
+      "[Tilawa Word Queue Error]",
+      error
+    );
+  } finally {
+    tilawaWordProcessing = false;
+
+    // Pastikan antrean tidak tertinggal.
+    if (
+      tilawaWordQueue.length > 0 &&
+      recitationRecording
+    ) {
+      processTilawaWordQueue();
+    }
+  }
+}
+// ==========================================
+// TARGET DINAMIS BERDASARKAN HALAMAN QVP
+// ==========================================
+
+function getActiveQvpTarget() {
+  const words = page?.words || [];
+
+  if (!words.length) {
+    return {
+      pageNumber,
+      words: [],
+      wordKeys: new Set(),
+      passages: []
+    };
+  }
+
+  const wordKeys = new Set();
+  const passageMap = new Map();
+
+  for (const word of words) {
+    const key = `${word.surah}:${word.ayah}:${word.word}`;
+    wordKeys.add(key);
+
+    const passageKey = `${word.surah}`;
+
+    if (!passageMap.has(passageKey)) {
+      passageMap.set(passageKey, {
+        surah: word.surah,
+        fromAyah: word.ayah,
+        toAyah: word.ayah
+      });
+    } else {
+      const passage = passageMap.get(passageKey);
+      passage.fromAyah = Math.min(
+        passage.fromAyah,
+        word.ayah
+      );
+      passage.toAyah = Math.max(
+        passage.toAyah,
+        word.ayah
+      );
+    }
+  }
+
+  return {
+    pageNumber,
+    words,
+    wordKeys,
+    passages: [...passageMap.values()]
+  };
+}
+
+
+// ==========================================
+// VALIDASI POSISI TERHADAP HALAMAN AKTIF
+// ==========================================
+
+function isPositionOnActiveQvpPage(position) {
+  if (!position) return false;
+
+  const target = getActiveQvpTarget();
+
+  return target.wordKeys.has(
+    `${position.surah}:${position.ayah}:${position.word}`
+  );
+}
+async function startRecitationRecording() {
+  if (recitationRecording) return;
+
+  // Reset seluruh state sesi agar posisi terakhir dari sesi sebelumnya
+  // tidak menahan kata pertama pada sesi yang baru dimulai.
+  recitationRecording = true;
+  tilawaDebugEvents = [];
+  tilawaCheckerEvents = [];
+  recitationSeconds = 0;
+  tilawaMistakes = [];
+  tilawaAudioEvidence = [];
+  tilawaEventTypeCounts = {};
+  tilawaWordQueue = [];
+  tilawaWordProcessing = false;
+  tilawaLastQueuedWordKey = null;
+  tilawaLastWordKey = null;
+  tilawaPendingPosition = null;
+  tilawaInkLastWordKey = null;
+  tilawaInkReadWords.clear();
+  clearTimeout(tilawaPageSwitchTimer);
+  tilawaPageSwitchTimer = null;
+  clearTimeout(tilawaWordDisplayTimer);
+  tilawaWordDisplayTimer = null;
+
+  try {
+    status.textContent = "Menyiapkan mesin pengenalan Tilawa...";
+
+    // Memuat SDK Tilawa melalui Vite
+    if (!tilawaEngine) {
+      const { createTilawa } = await import("@tilawa/core/web");
+
+      tilawaEngine = await createTilawa({
+        tier: "lite",
+        telemetry: false,
+         recordEvidence: true,
+        onProgress: (progress) => {
+          if (progress.stage === "model") {
+            status.textContent =
+              `Memuat model Tilawa ${Math.round(progress.fraction * 100)}%`;
+          }
+        }
+      });
+    }
+
+ // Ambil target dari halaman Mushaf yang sedang aktif.
+const activeTarget = getActiveQvpTarget();
+console.log("[DEBUG QVP PAGE WORDS]", {
+  pageNumber: activeTarget.pageNumber,
+  totalWords: activeTarget.words.length,
+  firstWords: activeTarget.words.slice(0, 10).map(w => ({
+    surah: w.surah,
+    ayah: w.ayah,
+    word: w.word,
+    text: w.text
+  })),
+  lastWords: activeTarget.words.slice(-5).map(w => ({
+    surah: w.surah,
+    ayah: w.ayah,
+    word: w.word,
+    text: w.text
+  })),
+  hasTargetWord: activeTarget.wordKeys.has("100:6:3")
+});
+// DEBUG: Rincian kelompok surah pada halaman QVP
+const pageSurahGroups = [...new Map(
+  activeTarget.words.map(w => [
+    w.surah,
+    {
+      surah: w.surah,
+      ayatAwal: Math.min(
+        ...activeTarget.words
+          .filter(x => x.surah === w.surah)
+          .map(x => x.ayah)
+      ),
+      ayatAkhir: Math.max(
+        ...activeTarget.words
+          .filter(x => x.surah === w.surah)
+          .map(x => x.ayah)
+      ),
+      jumlahKata: activeTarget.words.filter(
+        x => x.surah === w.surah
+      ).length
+    }
+  ])
+).values()];
+
+console.table(pageSurahGroups);
+console.log("JUMLAH KELOMPOK SURAH:", pageSurahGroups.length);
+console.log("[TILAWA TARGET HALAMAN]", {
+  pageNumber: activeTarget.pageNumber,
+  totalWords: activeTarget.words.length,
+  passages: activeTarget.passages
+});
+// =====================================================
+// UJI REFERENSI QURAN TILAWA - HALAMAN 600
+// =====================================================
+try {
+  const { loadReferenceIndex } = await import("@tilawa/core");
+
+  const response = await fetch(
+    "https://tilawa.dev/v3/reference/ref-v3.json"
+  );
+
+  if (!response.ok) {
+    throw new Error(`Gagal memuat referensi: ${response.status}`);
+  }
+
+  const tilawaReferenceAsset = await response.json();
+  const tilawaReferenceIndex = loadReferenceIndex(
+    tilawaReferenceAsset
+  );
+
+  console.log("[UJI REFERENSI TILAWA]", {
+    referenceVersion: "ref-v3",
+    assetKeys: Object.keys(tilawaReferenceAsset),
+    indexKeys: Object.keys(tilawaReferenceIndex),
+    assetSample: JSON.stringify(tilawaReferenceAsset).slice(0, 3000),
+    indexSample: JSON.stringify(tilawaReferenceIndex).slice(0, 3000)
+  });
+
+  // Data kata halaman 600 dari QVP
+  const page600Words = (page?.words || []).map(word => ({
+    surah: word.surah,
+    ayah: word.ayah,
+    word: word.word,
+    qvpText: word.text
+  }));
+
+  console.log("[UJI HALAMAN 600]", {
+    totalWords: page600Words.length,
+    firstWords: page600Words.slice(0, 10),
+    lastWords: page600Words.slice(-10)
+  });
+
+} catch (error) {
+  console.error("[UJI REFERENSI TILAWA GAGAL]", error);
+}
+// =====================================================
+// TILAWA MEMORIZATION - TARGET SURAH TERPILIH
+// =====================================================
+
+const selectedSurah = window.selectedMurojaahSurah;
+
+if (!selectedSurah) {
+  throw new Error(
+    "Silakan pilih surah terlebih dahulu."
+  );
+}
+
+const targetSurah = selectedSurah.number;
+const targetFromAyah = 1;
+const targetToAyah = selectedSurah.ayahs.length;
+
+if (!targetSurah || !targetToAyah) {
+  throw new Error(
+    "Data surah untuk target Memorization tidak valid."
+  );
+}
+
+tilawaSession = tilawaEngine.startMemorization(
+  {
+    surah: targetSurah,
+    fromAyah: targetFromAyah,
+    toAyah: targetToAyah
+  },
+  {
+    pronunciation: true
+  }
+);
+
+console.log("[TILAWA TARGET MEMORIZATION]", {
+  surah: targetSurah,
+  namaSurah: getMurojaahSurahName(selectedSurah),
+  fromAyah: targetFromAyah,
+  toAyah: targetToAyah,
+  passage: tilawaSession.passage
+});
+
+
+    // Menerima hasil pengenalan bacaan
+    tilawaUnsubscribe = tilawaSession.subscribe(async (event) => {
+      recordTilawaDebugEvent(event);
+      const eventType = event?.type || "unknown";
+
+tilawaEventTypeCounts[eventType] =
+  (tilawaEventTypeCounts[eventType] || 0) + 1;
+      console.log("[Tilawa Event]", event);
+
+      // =================================
+      // POSISI BACAAN
+      // =================================
+// DIAGNOSTIK: semua posisi terkunci dari Tilawa
+if (event.type === "position") {
+  console.log(
+    "[TILAWA POSITION DETAIL]",
+    JSON.stringify({
+      timeMs: event.timeMs,
+      state: event.state,
+      expected: event.expected,
+      observed: event.observed
+    }, null, 2)
+  );
+}
+if (
+  event.type === "position" &&
+  event.state === "locked" &&
+  event.observed?.[0]
+) {
+  const detectedPosition = event.observed[0].word;
+
+  console.log("[TILAWA RAW POSITION]", {
+    position: detectedPosition,
+    pageNumber,
+    existsOnPage: isPositionOnActiveQvpPage(detectedPosition)
+  });
+
+const existsOnPage =
+  isPositionOnActiveQvpPage(detectedPosition);
+
+if (!existsOnPage) {
+  console.warn(
+    "[TILAWA POSITION DIABAIKAN]",
+    detectedPosition
+  );
+} else {
+        const position = event.observed[0].word;
+        // DIAGNOSTIK PROGRES PENGENALAN KATA
+const candidate = event.observed[0];
+console.log("[POSITION SETELAH CHECKER]", JSON.stringify({
+  timeMs: event.timeMs,
+  expected: event.expected,
+  observed: event.observed,
+  pageNumber,
+  qvpWord: page?.words?.find(w =>
+    w.surah === event.observed?.[0]?.word?.surah &&
+    w.ayah === event.observed?.[0]?.word?.ayah &&
+    w.word === event.observed?.[0]?.word?.word
+  )?.text
+}, null, 2));
+status.textContent =
+  `Posisi: ${candidate.word.surah}:${candidate.word.ayah}:${candidate.word.word}
+   | Span awal: ${candidate.span?.start?.word}
+   | Span akhir: ${candidate.span?.end?.word}
+   | Keyakinan: ${candidate.confidence}`;
+
+console.log("[PROGRES KATA]", {
+  timeMs: event.timeMs,
+  word: candidate.word,
+  span: candidate.span,
+  confidence: candidate.confidence,
+  cost: candidate.cost,
+  per: candidate.per
+});
+
+ const wordKey =
+  `${position.surah}:${position.ayah}:${position.word}`;
+
+// Hindari memasukkan posisi kata yang sama berulang kali.
+if (wordKey !== tilawaLastQueuedWordKey) {
+  tilawaWordQueue.push({
+    position: { ...position },
+    candidate,
+    wordKey
+  });
+
+  tilawaLastQueuedWordKey = wordKey;
+}
+
+// Jalankan antrean secara berurutan.
+if (!tilawaWordProcessing) {
+  processTilawaWordQueue();
+}
+}
+}
+    });
+
+    // =================================
+    // AKTIFKAN MIKROFON
+    // =================================
+    tilawaMic = await tilawaEngine.listen(tilawaSession);
+
+    updateRecitationTimer();
+
+    document
+      .querySelector(".recitation-timer")
+      ?.classList.remove("hidden");
+
+    floatingMenuBtn.classList.add("recording");
+
+    floatingMenuBtn.setAttribute(
+      "aria-label",
+      "Hentikan rekaman"
+    );
+
+    recitationTimerInterval = setInterval(() => {
+      recitationSeconds++;
+      updateRecitationTimer();
+    }, 1000);
+
+    status.textContent =
+      "Mikrofon aktif. Silakan mulai membaca.";
+
+ } catch (error) {
+  console.error("Tilawa gagal dijalankan:", error);
+
+  recitationRecording = false;
+  clearTimeout(tilawaPageSwitchTimer);
+tilawaPageSwitchTimer = null;
+tilawaLastWordKey = null;
+
+  clearInterval(recitationTimerInterval);
+  recitationTimerInterval = null;
+
+  document
+    .querySelector(".recitation-timer")
+    ?.classList.add("hidden");
+
+  if (tilawaUnsubscribe) {
+    tilawaUnsubscribe();
+    tilawaUnsubscribe = null;
+  }
+
+  if (tilawaMic) {
+    try {
+      await tilawaMic.stop();
+    } catch (stopError) {
+      console.error(stopError);
+    }
+
+    tilawaMic = null;
+  }
+
+  if (tilawaSession) {
+    try {
+      tilawaSession.dispose();
+    } catch (disposeError) {
+      console.error(disposeError);
+    }
+
+    tilawaSession = null;
+  }
+
+  tilawaWordQueue = [];
+  tilawaWordProcessing = false;
+
+  floatingMenuBtn.classList.remove("recording");
+
+  floatingMenuBtn.setAttribute(
+    "aria-label",
+    "Mulai merekam bacaan"
+  );
+
+  status.textContent =
+    `Tilawa gagal dijalankan: ${error.message}`;
+  }
+}
+async function stopRecitationRecording() {
+  if (!recitationRecording) return;
+
+  recitationRecording = false;
+
+  clearInterval(recitationTimerInterval);
+  recitationTimerInterval = null;
+document.querySelector(".recitation-timer")?.classList.add("hidden");
+  try {
+    // Menghentikan mikrofon dan mengakhiri sesi
+    if (tilawaMic) {
+      await tilawaMic.stop();
+      tilawaMic = null;
+    }
+// =============================================
+// DEBUG: AMBIL HASIL FONEM DARI AUDIO TILAWA
+// =============================================
+if (tilawaSession) {
+  try {
+    await tilawaSession.end();
+
+    tilawaAudioEvidence = tilawaSession.evidence();
+
+console.log(
+  "[TILAWA AUDIO EVIDENCE]",
+  JSON.stringify(tilawaAudioEvidence, null, 2)
+);
+
+    console.log("===== TILAWA AUDIO EVIDENCE =====");
+    console.log("Jumlah evidence:", tilawaAudioEvidence.length);
+
+    console.log(
+      "[TILAWA AUDIO EVIDENCE DETAIL]",
+      JSON.stringify(tilawaAudioEvidence, null, 2)
+    );
+
+    tilawaAudioEvidence.forEach((item, index) => {
+      console.log(`Evidence ${index + 1}:`, {
+        inventory: item.inventory,
+        frameMs: item.frameMs,
+        decodedTo: item.decodedTo,
+        phonemes: item.phonemes
+      });
+    });
+
+  } catch (evidenceError) {
+    console.error(
+      "Gagal mengambil evidence Tilawa:",
+      evidenceError
+    );
+  }
+}
+// =================================
+// AMBIL HASIL AKHIR KESALAHAN
+// =================================
+if (tilawaSession) {
+
+  let finalMistakes = [];
+
+  try {
+    finalMistakes = tilawaSession.mistakes();
+  } catch (error) {
+    console.error("Gagal mengambil mistakes:", error);
+  }
+
+  tilawaMistakes = Array.isArray(finalMistakes)
+    ? finalMistakes
+    : [];
+
+  // Tampilkan diagnostik lengkap dengan aman
+  const content = document.getElementById("tilawaDebugContent");
+
+  if (content) {
+    content.replaceChildren();
+
+    const heading = document.createElement("div");
+    heading.style.fontWeight = "700";
+    heading.style.marginBottom = "8px";
+    heading.textContent = "HASIL AKHIR TILAWA";
+
+    const summary = document.createElement("div");
+    const eventSummary = document.createElement("pre");
+
+eventSummary.style.cssText = `
+  white-space:pre-wrap;
+  font-size:12px;
+  margin-bottom:12px;
+`;
+
+eventSummary.textContent =
+  "JENIS EVENT DITERIMA:\n" +
+  JSON.stringify(tilawaEventTypeCounts, null, 2);
+    summary.style.marginBottom = "12px";
+    summary.textContent =
+      `Total kesalahan final: ${tilawaMistakes.length}`;
+
+    const checkerHeading = document.createElement("div");
+    checkerHeading.style.fontWeight = "700";
+    checkerHeading.style.marginBottom = "6px";
+    checkerHeading.textContent =
+      `RIWAYAT CHECKER: ${tilawaCheckerEvents.length} EVENT`;
+
+    const checkerOutput = document.createElement("pre");
+    checkerOutput.style.cssText = `
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+      max-height:25vh;
+      overflow-y:auto;
+      font-size:11px;
+    `;
+    checkerOutput.textContent =
+      JSON.stringify(tilawaCheckerEvents, null, 2);
+
+    const finalHeading = document.createElement("div");
+    finalHeading.style.fontWeight = "700";
+    finalHeading.style.marginTop = "12px";
+    finalHeading.textContent = "FINAL MISTAKES";
+
+    const finalOutput = document.createElement("pre");
+    const evidenceHeading = document.createElement("div");
+evidenceHeading.style.fontWeight = "700";
+evidenceHeading.style.marginTop = "12px";
+evidenceHeading.textContent =
+  `AUDIO EVIDENCE: ${tilawaAudioEvidence.length} DATA`;
+
+const evidenceOutput = document.createElement("pre");
+
+evidenceOutput.style.cssText = `
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-height:30vh;
+  overflow-y:auto;
+  font-size:10px;
+`;
+
+// =============================================
+// PEMISAH FONEM BERDASARKAN BATAS KATA
+// =============================================
+
+const allPhonemes = tilawaAudioEvidence.flatMap(
+  (item, evidenceIndex) =>
+    (item.phonemes || []).map(phoneme => ({
+      evidence: evidenceIndex + 1,
+      p: phoneme.p,
+      start: phoneme.start,
+      end: phoneme.end,
+      conf: Number(phoneme.conf) || 0
+    }))
+);
+
+const phonemeGroups = [];
+let currentGroup = [];
+
+allPhonemes.forEach(item => {
+  if (item.p === "|") {
+    if (currentGroup.length > 0) {
+      phonemeGroups.push(currentGroup);
+      currentGroup = [];
+    }
+  } else {
+    currentGroup.push(item);
+  }
+});
+
+if (currentGroup.length > 0) {
+  phonemeGroups.push(currentGroup);
+}
+
+const groupedResult = phonemeGroups.map(
+  (group, index) => ({
+    kataKe: index + 1,
+
+    fonem: group
+      .map(item => item.p)
+      .join(" "),
+
+    rataRataConfidence: (
+      group.reduce(
+        (total, item) => total + item.conf,
+        0
+      ) / group.length * 100
+    ).toFixed(1) + "%",
+
+    jumlahFonem: group.length
+  })
+);
+// =============================================
+// 5. AMBIL KATA TARGET DARI DATA QVP
+// =============================================
+
+const qvpWordResults = [];
+
+const positionEvents = tilawaDebugEvents.filter(
+  event =>
+    event.type === "position" &&
+    event.state === "locked" &&
+    event.observed?.[0]?.word
+);
+
+const uniquePositions = new Map();
+
+positionEvents.forEach(event => {
+  const position = event.observed[0].word;
+
+  const key =
+    `${position.surah}:${position.ayah}:${position.word}`;
+
+  if (!uniquePositions.has(key)) {
+    uniquePositions.set(key, position);
+  }
+});
+
+uniquePositions.forEach(position => {
+  let mushafText = "Tidak ditemukan";
+
+  if (page) {
+    const wordIndex = page.findWord(
+      position.surah,
+      position.ayah,
+      position.word
+    );
+
+    if (wordIndex >= 0) {
+      const quranWord = page.words[wordIndex];
+
+      mushafText =
+        quranWord.text ||
+        page.wordForm?.(wordIndex, "uthmani") ||
+        "Teks tidak tersedia";
+    }
+  }
+
+  qvpWordResults.push({
+    posisi: `${position.surah}:${position.ayah}:${position.word}`,
+    kataMushaf: mushafText
+  });
+});
+evidenceOutput.textContent = JSON.stringify({
+  totalEvidence: tilawaAudioEvidence.length,
+  totalFonem: allPhonemes.length,
+  totalKelompokKata: phonemeGroups.length,
+  kelompokKata: groupedResult,
+
+  totalPosisiTilawa: uniquePositions.size,
+  kataTargetQVP: qvpWordResults
+}, null, 2);
+      finalOutput.style.cssText = `
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+      max-height:20vh;
+      overflow-y:auto;
+      font-size:11px;
+    `;
+    finalOutput.textContent =
+      JSON.stringify(tilawaMistakes, null, 2);
+
+ content.append(
+  heading,
+  summary,
+  eventSummary,
+  checkerHeading,
+  checkerOutput,
+  finalHeading,
+  finalOutput,
+  evidenceHeading,
+  evidenceOutput
+);
+  }
+
+  if (tilawaUnsubscribe) {
+    tilawaUnsubscribe();
+    tilawaUnsubscribe = null;
+  }
+
+  tilawaSession.dispose();
+  tilawaSession = null;
+}
+    floatingMenuBtn.classList.remove("recording");
+
+    floatingMenuBtn.setAttribute(
+      "aria-label",
+      "Mulai merekam bacaan"
+    );
+
+    status.textContent =
+      `Pemeriksaan selesai. ${tilawaMistakes.length} kesalahan terkonfirmasi.`;
+
+  } catch (error) {
+    console.error("Gagal menghentikan Tilawa:", error);
+
+    status.textContent =
+      `Gagal menghentikan pemeriksaan: ${error.message}`;
+  }
+  if (page) {
+  page.clearHighlights();
+  renderPage();
+}
+
+tilawaHighlightHandle = null;
+}
+
+function toggleRecitationRecording() {
+  if (recitationRecording) {
+    stopRecitationRecording();
+  } else {
+    startRecitationRecording();
+  }
+}
+
+function updateFloatingPlaybackIcon() {
+  if (menuOpen) return;
+
+  if (recitationModeActive) {
+    floatingMenuBtn.classList.remove("orbit-active");
+    floatingMenuBtn.classList.add("recitation-mode");
+    floatingMenuBtn.setAttribute(
+      "aria-label",
+      "Mulai merekam bacaan"
+    );
+    return;
+  }
+
+  floatingMenuBtn.classList.remove("recitation-mode");
+
+  const audioSedangDiputar =
+    listeningPlaybackActive && !listeningPaused;
+
+  // Dua orbit hanya bergerak selama audio sedang diputar.
+  floatingMenuBtn.classList.toggle(
+    "orbit-active",
+    audioSedangDiputar
+  );
+
+  floatingMenuIcon.textContent =
+    audioSedangDiputar ? "Ⅱ" : "▶";
+
+  floatingMenuBtn.setAttribute(
+    "aria-label",
+    audioSedangDiputar
+      ? "Jeda audio"
+      : "Putar audio"
+  );
+}
+function toggleListeningPause() {
+  if (!listeningPlaybackActive) return;
+
+  if (listeningPaused) {
+    listeningPaused = false;
+    listeningAudio.play()
+      .then(() => {
+        updateFloatingPlaybackIcon();
+        status.textContent = "Audio dilanjutkan.";
+      })
+      .catch(error => {
+        console.error("Gagal melanjutkan audio:", error);
+      });
+  } else {
+    listeningPaused = true;
+    listeningAudio.pause();
+    updateFloatingPlaybackIcon();
+    status.textContent = "Audio dijeda.";
+  }
+}
+floatingMenuBtn.addEventListener("pointerdown", event => {
+  if (event.button !== undefined && event.button !== 0) return;
+
+  // Bersihkan status klik tertunda dari interaksi sebelumnya.
+  suppressNextClick = false;
+
+  longPressTriggered = false;
+
+  pressTimer = setTimeout(() => {
+    longPressTriggered = true;
+    suppressNextClick = true;
+
+    openQuickMenu();
+  }, 500);
+});
+
+
+function cancelLongPress() {
+  clearTimeout(pressTimer);
+}
+
+
+floatingMenuBtn.addEventListener("pointerup", cancelLongPress);
+floatingMenuBtn.addEventListener("pointerleave", cancelLongPress);
+floatingMenuBtn.addEventListener("pointercancel", cancelLongPress);
+
+
+floatingMenuBtn.addEventListener("click", () => {
+  if (suppressNextClick) {
+    suppressNextClick = false;
+    return;
+  }
+
+  if (menuOpen) {
+    closeQuickMenu();
+    return;
+  }
+if (recitationModeActive) {
+
+  // Jika sedang merekam, klik untuk menghentikan.
+  if (recitationRecording) {
+    stopRecitationRecording();
+    return;
+  }
+
+  // Jika belum merekam, tampilkan informasi Murojaah.
+  openRecitationErrorsSheet();
+  return;
+}
+  if (listeningPlaybackActive) {
+    toggleListeningPause();
+  }
+});
+floatingMenuBtn.addEventListener("contextmenu", event => {
+  event.preventDefault();
+});
+
+document.addEventListener("click", event => {
+  if (!menuOpen) return;
+
+  const clickedInsideMenu = quickMenu.contains(event.target);
+  const clickedButton = floatingMenuBtn.contains(event.target);
+
+  if (!clickedInsideMenu && !clickedButton) {
+    closeQuickMenu();
+  }
+});
+const surahToolbarBtn = document.getElementById("surahToolbarBtn");
+const mushafBottomSheet = document.getElementById("mushafBottomSheet");
+const mushafMenuOverlay = document.getElementById("mushafMenuOverlay");
+
+function openMushafMenu() {
+  mushafBottomSheet.classList.add("active");
+  mushafMenuOverlay.classList.add("active");
+
+  renderLastReading();
+
+  const lastReadingList = document.getElementById("lastReadingList");
+
+  if (lastReadingList) {
+    lastReadingList.scrollLeft = 0;
+  }
+
+  const surahTab = document.querySelector(
+    '.surah-tab[data-tab="surah"]'
+  );
+
+  if (surahTab) surahTab.click();
+}
+
+
+function closeMushafMenu() {
+  // Hentikan status aktif panel.
+  mushafBottomSheet.classList.remove("active");
+  mushafMenuOverlay.classList.remove("active");
+
+  // Jangan langsung menghapus translate hasil tarikan.
+  // Biarkan animasi CSS menyelesaikan proses menutup panel.
+  const cleanupMushafSheet = (event) => {
+    if (event && event.propertyName !== "transform") return;
+
+    // Jangan bersihkan posisi jika panel sudah dibuka kembali.
+    if (mushafBottomSheet.classList.contains("active")) return;
+
+    mushafBottomSheet.style.translate = "";
+    mushafBottomSheet.style.transition = "";
+
+    mushafMenuOverlay.style.opacity = "";
+    mushafMenuOverlay.style.transition = "";
+
+    mushafBottomSheet.removeEventListener(
+      "transitionend",
+      cleanupMushafSheet
+    );
+  };
+
+  mushafBottomSheet.addEventListener(
+    "transitionend",
+    cleanupMushafSheet
+  );
+
+  // Pengaman jika transitionend tidak terpanggil.
+  setTimeout(() => {
+    cleanupMushafSheet();
+  }, 700);
+
+  mushafIsDragging = false;
+  mushafDragStarted = false;
+  mushafDragDistance = 0;
+}
+
+/* =========================================
+   GESTURE TARIK BOTTOM SHEET MUSHAF
+   Mengikuti perilaku panel Poin Murojaah
+========================================= */
+
+const mushafSheetDragHandle = document.getElementById(
+  "mushafSheetDragHandle"
+);
+
+let mushafTouchStartY = 0;
+let mushafDragDistance = 0;
+let mushafIsDragging = false;
+let mushafDragStarted = false;
+
+// Mencegah click susulan pada overlay setelah gesture drag.
+let mushafIgnoreOverlayClickUntil = 0;
+
+mushafBottomSheet.addEventListener("touchstart", (event) => {
+  if (!event.touches.length) return;
+  if (!mushafBottomSheet.classList.contains("active")) return;
+
+  mushafTouchStartY = event.touches[0].clientY;
+  mushafDragDistance = 0;
+  mushafIsDragging = true;
+  mushafDragStarted = false;
+
+  mushafBottomSheet.style.transition = "none";
+}, { passive: true });
+
+mushafBottomSheet.addEventListener("touchmove", (event) => {
+  if (!mushafIsDragging || !event.touches.length) return;
+
+  const currentY = event.touches[0].clientY;
+  const distance = currentY - mushafTouchStartY;
+
+  if (distance <= 0) return;
+
+  // Jika sentuhan berasal dari area daftar yang masih
+  // bisa digulir ke atas, biarkan scrolling berjalan.
+  const scrollArea = mushafBottomSheet.querySelector(
+    ".surah-list-scroll"
+  );
+
+  const startedInsideScroll = scrollArea?.contains(event.target);
+
+  if (
+    startedInsideScroll &&
+    scrollArea.scrollTop > 0 &&
+    !mushafDragStarted
+  ) {
+    return;
+  }
+
+  if (distance > 8 && !mushafDragStarted) {
+  mushafDragStarted = true;
+
+  // Abaikan click sintetis setelah jari dilepas.
+  mushafIgnoreOverlayClickUntil = Date.now() + 700;
+}
+
+  if (!mushafDragStarted) return;
+
+  event.preventDefault();
+
+  mushafDragDistance = distance;
+
+  // translate terpisah agar posisi horizontal tablet
+  // tidak terganggu.
+  mushafBottomSheet.style.translate = `0 ${distance}px`;
+
+  mushafMenuOverlay.style.opacity = Math.max(
+    0,
+    1 - distance / 450
+  );
+}, { passive: false });
+
+function finishMushafSheetDrag() {
+  if (!mushafIsDragging) return;
+
+  mushafIsDragging = false;
+
+ mushafBottomSheet.style.transition =
+  "transform 900ms cubic-bezier(0.22, 1, 0.36, 1), translate 900ms cubic-bezier(0.22, 1, 0.36, 1)";
+
+mushafMenuOverlay.style.transition = "opacity 600ms ease";
+
+  if (mushafDragStarted && mushafDragDistance > 120) {
+    // Abaikan click sintetis setelah gesture drag.
+    mushafIgnoreOverlayClickUntil = Date.now() + 700;
+
+    closeMushafMenu();
+  } else {
+    // Tarikan tidak cukup jauh, kembalikan panel.
+    mushafBottomSheet.style.translate = "0 0";
+    mushafMenuOverlay.style.opacity = "";
+  }
+
+  mushafDragDistance = 0;
+  mushafDragStarted = false;
+}
+
+
+mushafBottomSheet.addEventListener(
+  "touchend",
+  finishMushafSheetDrag
+);
+
+mushafBottomSheet.addEventListener(
+  "touchcancel",
+  finishMushafSheetDrag
+);
+
+
+const juzData = [
+  { juz: 1, surah: "Al-Fatihah", ayat: 1, page: 1 },
+  { juz: 2, surah: "Al-Baqarah", ayat: 142, page: 22 },
+  { juz: 3, surah: "Al-Baqarah", ayat: 253, page: 42 },
+  { juz: 4, surah: "Ali 'Imran", ayat: 93, page: 62 },
+  { juz: 5, surah: "An-Nisa", ayat: 24, page: 82 },
+  { juz: 6, surah: "An-Nisa", ayat: 148, page: 102 },
+  { juz: 7, surah: "Al-Ma'idah", ayat: 82, page: 121 },
+  { juz: 8, surah: "Al-An'am", ayat: 111, page: 142 },
+  { juz: 9, surah: "Al-A'raf", ayat: 88, page: 162 },
+  { juz: 10, surah: "Al-Anfal", ayat: 41, page: 182 },
+  { juz: 11, surah: "At-Taubah", ayat: 93, page: 201 },
+  { juz: 12, surah: "Hud", ayat: 6, page: 222 },
+  { juz: 13, surah: "Yusuf", ayat: 53, page: 242 },
+  { juz: 14, surah: "Al-Hijr", ayat: 1, page: 262 },
+  { juz: 15, surah: "Al-Isra", ayat: 1, page: 282 },
+  { juz: 16, surah: "Al-Kahf", ayat: 75, page: 302 },
+  { juz: 17, surah: "Al-Anbiya", ayat: 1, page: 322 },
+  { juz: 18, surah: "Al-Mu'minun", ayat: 1, page: 342 },
+  { juz: 19, surah: "Al-Furqan", ayat: 21, page: 362 },
+  { juz: 20, surah: "An-Naml", ayat: 56, page: 382 },
+  { juz: 21, surah: "Al-Ankabut", ayat: 46, page: 402 },
+  { juz: 22, surah: "Al-Ahzab", ayat: 31, page: 422 },
+  { juz: 23, surah: "Ya-Sin", ayat: 28, page: 442 },
+  { juz: 24, surah: "Az-Zumar", ayat: 32, page: 462 },
+  { juz: 25, surah: "Fussilat", ayat: 47, page: 482 },
+  { juz: 26, surah: "Al-Ahqaf", ayat: 1, page: 502 },
+  { juz: 27, surah: "Adh-Dhariyat", ayat: 31, page: 522 },
+  { juz: 28, surah: "Al-Mujadilah", ayat: 1, page: 542 },
+  { juz: 29, surah: "Al-Mulk", ayat: 1, page: 562 },
+  { juz: 30, surah: "An-Naba", ayat: 1, page: 582 }
+];
+
+function renderJuzList() {
+  const container = document.getElementById("surahTabContent");
+
+  container.innerHTML = "";
+
+  juzData.forEach(item => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "juz-item";
+
+    button.innerHTML = `
+      <span class="juz-number">${item.juz}</span>
+
+      <span class="juz-details">
+        <strong>Juz ${item.juz}</strong>
+        <small>${item.surah} · Ayat ${item.ayat}</small>
+      </span>
+
+      <span class="juz-page">
+        Hal. ${item.page}
+      </span>
+    `;
+
+    button.addEventListener("click", async () => {
+      if (busy) return;
+
+      await loadMushafPage(item.page);
+
+      if (pageNumber === item.page) {
+        closeMushafMenu();
+      }
+    });
+
+    container.appendChild(button);
+  });
+}
+surahToolbarBtn.addEventListener("click", () => {
+  if (
+    document
+      .querySelector(".mushaf-bottom-toolbar")
+      ?.classList.contains("recitation-active")
+  ) {
+    openMurojaahSurahPicker();
+    return;
+  }
+
+  openMushafMenu();
+});
+mushafMenuOverlay.addEventListener("click", (event) => {
+  // Jika click berasal dari akhir gesture drag,
+  // jangan jalankan fungsi penutupan lagi.
+  if (Date.now() < mushafIgnoreOverlayClickUntil) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+
+  closeMushafMenu();
+});
+// TAB DAFTAR SURAH, BAGIAN, DAN PENANDA
+const surahTabContent = document.getElementById("surahTabContent");
+
+const surahNamesIndonesia = [
+  "Al-Fatihah",
+  "Al-Baqarah",
+  "Ali 'Imran",
+  "An-Nisa'",
+  "Al-Ma'idah",
+  "Al-An'am",
+  "Al-A'raf",
+  "Al-Anfal",
+  "At-Taubah",
+  "Yunus",
+  "Hud",
+  "Yusuf",
+  "Ar-Ra'd",
+  "Ibrahim",
+  "Al-Hijr",
+  "An-Nahl",
+  "Al-Isra'",
+  "Al-Kahfi",
+  "Maryam",
+  "Taha",
+  "Al-Anbiya'",
+  "Al-Hajj",
+  "Al-Mu'minun",
+  "An-Nur",
+  "Al-Furqan",
+  "Asy-Syu'ara'",
+  "An-Naml",
+  "Al-Qasas",
+  "Al-'Ankabut",
+  "Ar-Rum",
+  "Luqman",
+  "As-Sajdah",
+  "Al-Ahzab",
+  "Saba'",
+  "Fatir",
+  "Yasin",
+  "As-Saffat",
+  "Sad",
+  "Az-Zumar",
+  "Ghafir",
+  "Fussilat",
+  "Asy-Syura",
+  "Az-Zukhruf",
+  "Ad-Dukhan",
+  "Al-Jasiyah",
+  "Al-Ahqaf",
+  "Muhammad",
+  "Al-Fath",
+  "Al-Hujurat",
+  "Qaf",
+  "Az-Zariyat",
+  "At-Tur",
+  "An-Najm",
+  "Al-Qamar",
+  "Ar-Rahman",
+  "Al-Waqi'ah",
+  "Al-Hadid",
+  "Al-Mujadilah",
+  "Al-Hasyr",
+  "Al-Mumtahanah",
+  "As-Saff",
+  "Al-Jumu'ah",
+  "Al-Munafiqun",
+  "At-Tagabun",
+  "At-Talaq",
+  "At-Tahrim",
+  "Al-Mulk",
+  "Al-Qalam",
+  "Al-Haqqah",
+  "Al-Ma'arij",
+  "Nuh",
+  "Al-Jinn",
+  "Al-Muzzammil",
+  "Al-Muddassir",
+  "Al-Qiyamah",
+  "Al-Insan",
+  "Al-Mursalat",
+  "An-Naba'",
+  "An-Nazi'at",
+  "'Abasa",
+  "At-Takwir",
+  "Al-Infitar",
+  "Al-Mutaffifin",
+  "Al-Insyiqaq",
+  "Al-Buruj",
+  "At-Tariq",
+  "Al-A'la",
+  "Al-Gasyiyah",
+  "Al-Fajr",
+  "Al-Balad",
+  "Asy-Syams",
+  "Al-Lail",
+  "Ad-Duha",
+  "Asy-Syarh",
+  "At-Tin",
+  "Al-'Alaq",
+  "Al-Qadr",
+  "Al-Bayyinah",
+  "Az-Zalzalah",
+  "Al-'Adiyat",
+  "Al-Qari'ah",
+  "At-Takasur",
+  "Al-'Asr",
+  "Al-Humazah",
+  "Al-Fil",
+  "Quraisy",
+  "Al-Ma'un",
+  "Al-Kausar",
+  "Al-Kafirun",
+  "An-Nasr",
+  "Al-Lahab",
+  "Al-Ikhlas",
+  "Al-Falaq",
+  "An-Nas"
+];
+async function renderSurahList() {
+  surahTabContent.innerHTML = `
+    <div class="surah-loading">Memuat daftar surah...</div>
+  `;
+
+  try {
+    // Tunggu indeks halaman QVP selesai
+    await window.surahIndexReady;
+
+    // Ambil metadata 114 surah
+    const response = await fetch(
+      "https://api.alquran.cloud/v1/surah"
+    );
+
+    if (!response.ok) {
+      throw new Error("Gagal mengambil data surah.");
+    }
+
+    const result = await response.json();
+    const surahs = result.data;
+
+    if (!surahs || surahs.length !== 114) {
+      throw new Error("Data 114 surah tidak lengkap.");
+    }
+
+    const list = document.createElement("div");
+    list.className = "surah-list";
+
+    surahs.forEach(surah => {
+      const page = window.surahPageIndex[surah.number];
+
+      if (!page) {
+        console.warn("Halaman awal tidak ditemukan:", surah.number);
+        return;
+      }
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "surah-item";
+
+      const number = document.createElement("span");
+      number.className = "surah-number";
+      number.textContent = surah.number;
+
+      const main = document.createElement("div");
+      main.className = "surah-item-main";
+
+      const name = document.createElement("div");
+      name.className = "surah-item-name";
+      name.textContent = surahNamesIndonesia[surah.number - 1];
+
+      const meta = document.createElement("div");
+      meta.className = "surah-item-meta";
+
+      const revelation =
+        surah.revelationType === "Meccan"
+          ? "Makkiyah"
+          : "Madaniyah";
+
+      meta.textContent =
+        `${surah.numberOfAyahs} ayat · ${revelation}`;
+
+      main.append(name, meta);
+
+      const arabic = document.createElement("span");
+arabic.className = "surah-item-arabic";
+arabic.textContent = String(surah.number).padStart(3, "0");
+
+      const pageInfo = document.createElement("span");
+      pageInfo.className = "surah-item-page";
+      pageInfo.textContent = `Hal. ${page}`;
+
+      button.append(number, main, arabic, pageInfo);
+
+      button.addEventListener("click", async () => {
+        if (busy) return;
+
+        await loadMushafPage(page);
+
+        if (pageNumber === page) {
+          closeMushafMenu();
+        }
+      });
+
+      list.appendChild(button);
+    });
+
+    surahTabContent.innerHTML = "";
+    surahTabContent.appendChild(list);
+
+  } catch (error) {
+    console.error("Daftar surah:", error);
+
+    surahTabContent.innerHTML = `
+      <div class="surah-loading">
+        Gagal memuat daftar surah.
+        Periksa koneksi internet lalu coba kembali.
+      </div>
+    `;
+  }
+}
+
+
+document.querySelectorAll(".surah-tab").forEach(button => {
+  button.addEventListener("click", () => {
+
+    document.querySelectorAll(".surah-tab").forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const selectedTab = button.dataset.tab;
+
+    if (selectedTab === "surah") {
+      renderSurahList();
+
+    } else if (selectedTab === "bagian") {
+      renderJuzList();
+
+    } else if (selectedTab === "penanda") {
+      surahTabContent.innerHTML = `
+        <div class="surah-loading">
+          Daftar penanda bacaan akan ditampilkan di sini.
+        </div>
+      `;
+    }
+
+  });
+});
+
+// =================================
+// MENU MENYIMAK, MELAFALKAN, DAN TES
+// =================================
+
+const listeningOverlay = document.getElementById("listeningOverlay");
+const closeListeningBtn = document.getElementById("closeListeningBtn");
+
+
+// =================================
+// KONFIGURASI QARI MENYIMAK
+// =================================
+
+
+const LISTENING_QARIS = {
+  "abdul-basit": {
+    name: "Abdul Basit Abd us-Samad",
+    category: "murattal",
+    audioFolder: "Abdul_Basit_Murattal_192kbps"
+  },
+  "sudais": {
+    name: "Abdul-Rahman Al-Sudais",
+    category: "murattal",
+    audioFolder: "Abdurrahmaan_As-Sudais_192kbps"
+  },
+  "abu-bakr-shatri": {
+    name: "Abu Bakr Al-Shatri",
+    category: "murattal",
+    audioFolder: "Abu_Bakr_Ash-Shaatree_128kbps"
+  },
+  "ahmad-alnufais": {
+    name: "Ahmad Alnufais",
+    category: "murattal",
+    audioFolder: null
+  },
+  "khalifa-tunaiji": {
+    name: "Khalifa Al-Tunaiji",
+    category: "murattal",
+    audioFolder: "khalefa_al_tunaiji_64kbps"
+  },
+  "maher-muaiqly": {
+    name: "Maher Al-Muaiqly",
+    category: "murattal",
+    audioFolder: "MaherAlMuaiqly128kbps"
+  },
+  "mahmoud-husary": {
+    name: "Mahmoud Husary",
+    category: "murattal",
+    audioFolder: "Husary_128kbps"
+  },
+  "mansour-salimi": {
+    name: "Mansour Al Salimi",
+    category: "murattal",
+    audioFolder: null
+  },
+  "mishari-alafasy": {
+    name: "Mishari Alafasy",
+    category: "murattal",
+    audioFolder: "Alafasy_128kbps"
+  },
+  "minshawy": {
+    name: "Muhammad Siddiq Al Minshawy",
+    category: "murattal",
+    audioFolder: "Minshawy_Murattal_128kbps"
+  },
+  "saad-ghamadi": {
+    name: "Saad Ghamadi",
+    category: "murattal",
+    audioFolder: "Ghamadi_40kbps"
+  },
+  "saud-shuraim": {
+    name: "Saud Al-Shuraim",
+    category: "murattal",
+    audioFolder: "Saood_ash-Shuraym_128kbps"
+  },
+  "yasser-dosari": {
+    name: "Yasser Al-Dosari",
+    category: "murattal",
+    audioFolder: "Yasser_Ad-Dussary_128kbps"
+  }
+};
+const qariSelect = document.getElementById("qariSelect");
+
+let selectedListeningQari =
+  localStorage.getItem("zst_listening_qari") ||
+  "mahmoud-husary";
+
+// Pulihkan pilihan Qari
+if (qariSelect) {
+  if (LISTENING_QARIS[selectedListeningQari]) {
+    qariSelect.value = selectedListeningQari;
+  } else {
+    selectedListeningQari = "mahmoud-husary";
+    qariSelect.value = selectedListeningQari;
+  }
+
+  // Simpan ketika Qari diganti
+  qariSelect.addEventListener("change", () => {
+    selectedListeningQari = qariSelect.value;
+
+    localStorage.setItem(
+      "zst_listening_qari",
+      selectedListeningQari
+    );
+  });
+}
+
+
+const ayahRangePicker = document.getElementById("ayahRangePicker");
+const surahPickerList = document.getElementById("surahPickerList");
+const ayahPickerList = document.getElementById("ayahPickerList");
+
+let activeRangeField = "start";
+let temporarySurahNumber = 1;
+let temporaryAyahNumber = 1;
+
+// =================================
+// MEMBUKA PENGATURAN MENYIMAK
+// =================================
+
+async function openListeningSettings() {
+  closeQuickMenu();
+  listeningOverlay.classList.add("active");
+
+  await loadListeningRange();
+
+  renderListeningPresets();
+}
+
+function closeListeningSettings() {
+  listeningOverlay.classList.remove("active");
+}
+
+closeListeningBtn.addEventListener("click", closeListeningSettings);
+
+listeningOverlay.addEventListener("click", event => {
+  if (event.target === listeningOverlay) {
+    closeListeningSettings();
+  }
+});
+
+// =================================
+// MEMUAT DATA SURAH DAN AYAT
+// =================================
+
+async function loadListeningRange() {
+  const startValue = document.getElementById("startAyahValue");
+  const endValue = document.getElementById("endAyahValue");
+
+  // Jangan memuat ulang jika data sudah tersedia
+  if (window.listeningSurahs?.length) {
+    updateListeningRangeLabels();
+    return;
+  }
+
+  startValue.textContent = "Memuat...";
+  endValue.textContent = "Memuat...";
+
+  try {
+    const response = await fetch(
+      "https://api.alquran.cloud/v1/quran/quran-uthmani"
+    );
+
+    if (!response.ok) {
+      throw new Error("Gagal memuat data Al-Qur'an.");
+    }
+
+    const result = await response.json();
+
+    window.listeningSurahs = result.data.surahs;
+    window.listeningAyahs = [];
+
+    window.listeningSurahs.forEach(surah => {
+      surah.ayahs.forEach(ayah => {
+window.listeningAyahs.push({
+  number: ayah.number,
+  surahNumber: surah.number,
+  ayahNumber: ayah.numberInSurah,
+  page: ayah.page,
+  juz: ayah.juz,
+  hizbQuarter: ayah.hizbQuarter
+});
+      });
+    });
+
+    // Rentang awal mengikuti halaman Mushaf saat ini
+    const pageAyahs = window.listeningAyahs.filter(ayah => {
+      const sourceAyah =
+        window.listeningSurahs[ayah.surahNumber - 1]
+          .ayahs[ayah.ayahNumber - 1];
+
+      return sourceAyah.page === pageNumber;
+    });
+
+    window.listeningRangeStart =
+      pageAyahs[0]?.number || 1;
+
+    window.listeningRangeEnd =
+      pageAyahs[pageAyahs.length - 1]?.number ||
+      window.listeningAyahs.length;
+
+    updateListeningRangeLabels();
+
+  } catch (error) {
+    console.error("Gagal memuat daftar ayat:", error);
+
+    startValue.textContent = "Gagal memuat";
+    endValue.textContent = "Gagal memuat";
+  }
+}
+
+// =================================
+// LABEL RENTANG AYAT
+// =================================
+
+function getAyahLabel(globalNumber) {
+  const ayah = window.listeningAyahs.find(
+    item => item.number === globalNumber
+  );
+
+  if (!ayah) return "Pilih ayat";
+
+  const surahName =
+    surahNamesIndonesia[ayah.surahNumber - 1] ||
+    window.listeningSurahs[ayah.surahNumber - 1].englishName;
+
+  return `${surahName} - ${ayah.ayahNumber}`;
+}
+
+function updateListeningRangeLabels() {
+  document.getElementById("startAyahValue").textContent =
+    getAyahLabel(window.listeningRangeStart);
+
+  document.getElementById("endAyahValue").textContent =
+    getAyahLabel(window.listeningRangeEnd);
+}
+// =================================
+// PILIH CEPAT MENYIMAK
+// =================================
+
+function applyListeningRange(start, end, selectedButton) {
+  if (!start || !end || start > end) return;
+
+  window.listeningRangeStart = start;
+  window.listeningRangeEnd = end;
+
+  resumeListeningAyah = null;
+
+  updateListeningRangeLabels();
+
+  // Perbarui warna tombol yang dipilih.
+  document
+    .querySelectorAll("#listeningPresets button")
+    .forEach(button => button.classList.remove("selected"));
+
+  selectedButton?.classList.add("selected");
+}
+
+function renderListeningPresets() {
+  const container = document.getElementById("listeningPresets");
+
+  if (!container || !window.listeningSurahs?.length) return;
+
+  container.innerHTML = "";
+
+  const currentPage = pageNumber;
+
+  function addPreset(label, start, end) {
+    if (!start || !end || start > end) return;
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = label;
+
+button.addEventListener("click", () => {
+  applyListeningRange(start, end, button);
+});
+
+    container.appendChild(button);
+  }
+
+  // 1. Seluruh ayat pada halaman aktif.
+  const pageAyahs = window.listeningAyahs.filter(
+    ayah => ayah.page === currentPage
+  );
+
+  if (!pageAyahs.length) return;
+
+  addPreset(
+    `hlm. ${currentPage}`,
+    pageAyahs[0].number,
+    pageAyahs[pageAyahs.length - 1].number
+  );
+
+  // 2. Mulai halaman aktif sampai akhir Al-Qur'an.
+  addPreset(
+    `dari hlm. ${currentPage}`,
+    pageAyahs[0].number,
+    window.listeningAyahs[window.listeningAyahs.length - 1].number
+  );
+
+  // 3. Surah yang header-nya dimulai pada halaman aktif.
+  window.listeningSurahs.forEach((surah, index) => {
+    const firstAyah = surah.ayahs[0];
+
+    if (firstAyah.page !== currentPage) return;
+
+    const surahPageAyahs = surah.ayahs.filter(
+      ayah => ayah.page === currentPage
+    );
+
+    if (!surahPageAyahs.length) return;
+
+    const surahName =
+      surahNamesIndonesia[index] || surah.englishName;
+
+    addPreset(
+      surahName,
+      surahPageAyahs[0].number,
+      surahPageAyahs[surahPageAyahs.length - 1].number
+    );
+  });
+
+  // 4. Seluruh Juz yang memuat halaman aktif.
+  const currentJuz = pageAyahs[0].juz;
+
+  const juzAyahs = window.listeningAyahs.filter(
+    ayah => ayah.juz === currentJuz
+  );
+
+  addPreset(
+    `Juz ${currentJuz}`,
+    juzAyahs[0]?.number,
+    juzAyahs[juzAyahs.length - 1]?.number
+  );
+
+  // 5. Seluruh Hizb yang memuat halaman aktif.
+  const currentHizb = Math.ceil(
+    pageAyahs[0].hizbQuarter / 4
+  );
+
+  const hizbAyahs = window.listeningAyahs.filter(
+    ayah => Math.ceil(ayah.hizbQuarter / 4) === currentHizb
+  );
+
+  addPreset(
+    `Hizb ${currentHizb}`,
+    hizbAyahs[0]?.number,
+    hizbAyahs[hizbAyahs.length - 1]?.number
+  );
+
+  // 6. Seluruh Al-Qur'an.
+  addPreset(
+    "Semua",
+    window.listeningAyahs[0].number,
+    window.listeningAyahs[window.listeningAyahs.length - 1].number
+  );
+}
+// =================================
+// PEMILIH AYAT DUA KOLOM
+// =================================
+
+function openAyahPicker(field) {
+  if (!window.listeningSurahs?.length) {
+    alert("Data surah belum selesai dimuat.");
+    return;
+  }
+
+  activeRangeField = field;
+
+  const currentNumber =
+    field === "start"
+      ? window.listeningRangeStart
+      : window.listeningRangeEnd;
+
+  const currentAyah = window.listeningAyahs.find(
+    ayah => ayah.number === currentNumber
+  );
+
+  temporarySurahNumber = currentAyah?.surahNumber || 1;
+  temporaryAyahNumber = currentAyah?.ayahNumber || 1;
+
+  document.getElementById("ayahPickerTitle").textContent =
+    field === "start"
+      ? "Pilih Ayat Mulai"
+      : "Pilih Ayat Selesai";
+
+  renderSurahPicker();
+  renderAyahPicker();
+
+  ayahRangePicker.classList.add("active");
+}
+
+// Daftar 114 surah
+function renderSurahPicker() {
+  surahPickerList.innerHTML = "";
+
+  window.listeningSurahs.forEach(surah => {
+    const name =
+      surahNamesIndonesia[surah.number - 1] ||
+      surah.englishName;
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "ayah-picker-option";
+    button.textContent = `${surah.number} - ${name}`;
+
+    if (surah.number === temporarySurahNumber) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", () => {
+      temporarySurahNumber = surah.number;
+      temporaryAyahNumber = 1;
+
+      renderSurahPicker();
+      renderAyahPicker();
+    });
+
+    surahPickerList.appendChild(button);
+  });
+
+  surahPickerList
+    .querySelector(".selected")
+    ?.scrollIntoView({ block: "center" });
+}
+
+// Daftar ayat sesuai surah terpilih
+function renderAyahPicker() {
+  ayahPickerList.innerHTML = "";
+
+  const surah =
+    window.listeningSurahs[temporarySurahNumber - 1];
+
+  surah.ayahs.forEach(ayah => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "ayah-picker-option";
+    button.textContent = ayah.numberInSurah;
+
+    if (ayah.numberInSurah === temporaryAyahNumber) {
+      button.classList.add("selected");
+    }
+
+    button.addEventListener("click", () => {
+      temporaryAyahNumber = ayah.numberInSurah;
+      renderAyahPicker();
+    });
+
+    ayahPickerList.appendChild(button);
+  });
+
+  ayahPickerList
+    .querySelector(".selected")
+    ?.scrollIntoView({ block: "center" });
+}
+
+// Tombol Ayat Mulai
+document.getElementById("startAyahSelect")
+  .addEventListener("click", () => {
+    openAyahPicker("start");
+  });
+
+// Tombol Ayat Selesai
+document.getElementById("endAyahSelect")
+  .addEventListener("click", () => {
+    openAyahPicker("end");
+  });
+
+// Batal memilih
+document.getElementById("cancelAyahPicker")
+  .addEventListener("click", () => {
+    ayahRangePicker.classList.remove("active");
+  });
+
+
+// Simpan pilihan
+document.getElementById("confirmAyahPicker")
+  .addEventListener("click", () => {
+
+    const selectedAyah =
+      window.listeningSurahs[temporarySurahNumber - 1]
+        .ayahs[temporaryAyahNumber - 1];
+
+    const selectedNumber = selectedAyah.number;
+
+    if (activeRangeField === "start") {
+      window.listeningRangeStart = selectedNumber;
+
+      // Jika ayat mulai melewati ayat selesai, tukar otomatis.
+      if (window.listeningRangeStart > window.listeningRangeEnd) {
+        const oldEnd = window.listeningRangeEnd;
+
+        window.listeningRangeEnd = window.listeningRangeStart;
+        window.listeningRangeStart = oldEnd;
+      }
+
+    } else {
+      window.listeningRangeEnd = selectedNumber;
+
+      // Jika ayat selesai berada sebelum ayat mulai, tukar otomatis.
+      if (window.listeningRangeEnd < window.listeningRangeStart) {
+        const oldStart = window.listeningRangeStart;
+
+        window.listeningRangeStart = window.listeningRangeEnd;
+        window.listeningRangeEnd = oldStart;
+      }
+    }
+
+    updateListeningRangeLabels();
+
+    ayahRangePicker.classList.remove("active");
+  });
+// =========================================
+// PANEL NAVIGATOR MUROJAAH
+// =========================================
+
+const murojaahPicker =
+  document.getElementById("murojaahSurahPicker");
+
+const murojaahWheelArea =
+  document.querySelector(".murojaah-wheel-area");
+
+const murojaahWheel =
+  document.getElementById("murojaahSurahWheel");
+
+let murojaahLocationMode = "surah";
+let selectedMurojaahLocationNumber = 1;
+
+let murojaahPointerId = null;
+let murojaahLastPointerY = 0;
+let murojaahDragAccumulator = 0;
+let murojaahSuppressClickUntil = 0;
+
+const MUROJAAH_DRAG_THRESHOLD = 18;
+
+function getMurojaahSurahName(surah) {
+  return (
+    surahNamesIndonesia[surah.number - 1] ||
+    surah.englishName
+  );
+}
+
+// =========================================
+// DATA SURAH / JUZ / HALAMAN
+// =========================================
+
+function getMurojaahLocationItems() {
+  const ayahs = window.listeningAyahs || [];
+  const surahs = window.listeningSurahs || [];
+
+  if (murojaahLocationMode === "surah") {
+    return surahs.map(surah => ({
+      number: surah.number,
+      title: getMurojaahSurahName(surah),
+      subtitle: `${surah.ayahs.length} Ayat`,
+      surahNumber: surah.number,
+      ayahNumber: 1,
+      svg: true
+    }));
+  }
+
+  const field =
+    murojaahLocationMode === "juz" ? "juz" : "page";
+
+  const maxNumber =
+    murojaahLocationMode === "juz" ? 30 : 604;
+
+  const items = [];
+
+  for (let number = 1; number <= maxNumber; number++) {
+    const firstAyah = ayahs.find(
+      ayah => ayah[field] === number
+    );
+
+    if (!firstAyah) continue;
+
+    const surah =
+      surahs[firstAyah.surahNumber - 1];
+
+    if (!surah) continue;
+
+    items.push({
+      number,
+      title:
+        murojaahLocationMode === "juz"
+          ? `Juz ${number}`
+          : `Halaman ${number}`,
+      subtitle:
+        `${getMurojaahSurahName(surah)} · Ayat ${firstAyah.ayahNumber}`,
+      surahNumber: firstAyah.surahNumber,
+      ayahNumber: firstAyah.ayahNumber,
+      svg: false
+    });
+  }
+
+  return items;
+}
+
+// =========================================
+// RENDER RODA
+// =========================================
+
+function renderMurojaahSurahWheel() {
+  if (
+    !murojaahWheel ||
+    !murojaahWheelArea ||
+    !window.listeningSurahs?.length
+  ) return;
+
+  const items = getMurojaahLocationItems();
+
+  if (!items.length) return;
+
+  let activeIndex = items.findIndex(
+    item => item.number === selectedMurojaahLocationNumber
+  );
+
+  if (activeIndex < 0) {
+    activeIndex = 0;
+    selectedMurojaahLocationNumber = items[0].number;
+  }
+
+  murojaahWheel.innerHTML = "";
+
+  const areaWidth = murojaahWheelArea.clientWidth;
+  const areaHeight = murojaahWheelArea.clientHeight;
+
+  const radius = Math.max(
+    90,
+    Math.min(areaWidth * 0.68, areaHeight * 0.72)
+  );
+
+  const centerX = 14;
+  const visibleRange = 7;
+  const angleStep = 11;
+
+  for (
+    let offset = -visibleRange;
+    offset <= visibleRange;
+    offset++
+  ) {
+    const index = activeIndex + offset;
+
+    if (index < 0 || index >= items.length) continue;
+
+    const item = items[index];
+
+    const angle = offset * angleStep;
+    const radians = angle * Math.PI / 180;
+
+    const x = centerX + radius * Math.cos(radians);
+    const y = radius * Math.sin(radians);
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "murojaah-wheel-item visible";
+
+    if (offset === 0) {
+      button.classList.add("selected");
+      button.setAttribute("aria-current", "true");
+    }
+
+    button.style.left = `${x}px`;
+    button.style.top = `calc(50% + ${y}px)`;
+
+ // SVG nama surah
+const image = document.createElement("img");
+
+const svgNumber = item.svg
+  ? item.number
+  : item.surahNumber;
+
+image.src =
+  `/quran/pages/surah-names/svg/${String(svgNumber).padStart(3, "0")}.svg`;
+
+image.alt = item.svg
+  ? item.title
+  : getMurojaahSurahName(
+      window.listeningSurahs[item.surahNumber - 1]
+    );
+
+image.loading = "lazy";
+
+button.appendChild(image);
+
+// Nama pilihan — tanpa nomor surah
+const label = document.createElement("span");
+
+label.textContent = item.title;
+
+button.appendChild(label);
+
+    button.addEventListener("click", () => {
+      if (Date.now() < murojaahSuppressClickUntil) return;
+
+      selectMurojaahLocation(item.number);
+    });
+
+    murojaahWheel.appendChild(button);
+  }
+
+  const centerLabel =
+    document.getElementById("murojaahCenterLabel");
+
+  if (centerLabel) {
+    centerLabel.textContent =
+      murojaahLocationMode === "surah"
+        ? "PILIH SURAH"
+        : murojaahLocationMode === "juz"
+          ? "PILIH JUZ"
+          : "PILIH HALAMAN";
+  }
+
+  updateMurojaahSelectedInfo();
+}
+
+// =========================================
+// PILIH LOKASI DAN INFORMASI
+// =========================================
+
+function selectMurojaahLocation(number) {
+  const items = getMurojaahLocationItems();
+
+  if (!items.some(item => item.number === number)) return;
+
+  selectedMurojaahLocationNumber = number;
+
+  renderMurojaahSurahWheel();
+}
+
+function updateMurojaahSelectedInfo() {
+  const items = getMurojaahLocationItems();
+
+  const item = items.find(
+    entry => entry.number === selectedMurojaahLocationNumber
+  );
+
+  if (!item) return;
+
+  const titleElement =
+    document.getElementById("murojaahSelectedName");
+
+  const metaElement =
+    document.getElementById("murojaahSelectedMeta");
+
+  const svgElement =
+    document.getElementById("murojaahSelectedSvg");
+
+  if (!titleElement || !metaElement || !svgElement) return;
+
+  titleElement.textContent = item.title;
+
+ metaElement.textContent = item.subtitle;
+
+  if (item.svg) {
+    svgElement.innerHTML = `
+      <img
+        src="/quran/pages/surah-names/svg/${String(item.number).padStart(3, "0")}.svg"
+        alt="${item.title}"
+      >
+    `;
+  } else {
+    svgElement.innerHTML = `
+  <img
+    src="/quran/pages/surah-names/svg/${String(item.surahNumber).padStart(3, "0")}.svg"
+    alt="${surahName}"
+    style="
+      width:120px;
+      height:auto;
+      max-height:65px;
+      object-fit:contain;
+    "
+  >
+`;
+  }
+}
+
+// =========================================
+// TAB SURAH / JUZ / HALAMAN
+// =========================================
+
+document.querySelectorAll(".murojaah-location-tab")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.locationMode;
+
+      if (!["surah", "juz", "page"].includes(mode)) return;
+
+      murojaahLocationMode = mode;
+      selectedMurojaahLocationNumber = 1;
+
+      document.querySelectorAll(".murojaah-location-tab")
+        .forEach(tab => {
+          const active =
+            tab.dataset.locationMode === mode;
+
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", String(active));
+        });
+
+      renderMurojaahSurahWheel();
+    });
+  });
+
+// =========================================
+// GESTUR SENTUH DAN MOUSE
+// =========================================
+
+if (murojaahWheelArea) {
+  murojaahWheelArea.style.touchAction = "none";
+
+  murojaahWheelArea.addEventListener("pointerdown", event => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    murojaahPointerId = event.pointerId;
+    murojaahLastPointerY = event.clientY;
+    murojaahDragAccumulator = 0;
+
+    murojaahWheelArea.setPointerCapture(event.pointerId);
+  });
+
+  murojaahWheelArea.addEventListener("pointermove", event => {
+    if (event.pointerId !== murojaahPointerId) return;
+
+    const delta =
+      murojaahLastPointerY - event.clientY;
+
+    murojaahLastPointerY = event.clientY;
+    murojaahDragAccumulator += delta;
+
+    if (
+      Math.abs(murojaahDragAccumulator) <
+      MUROJAAH_DRAG_THRESHOLD
+    ) return;
+
+    const steps = Math.trunc(
+      murojaahDragAccumulator /
+      MUROJAAH_DRAG_THRESHOLD
+    );
+
+    murojaahDragAccumulator -=
+      steps * MUROJAAH_DRAG_THRESHOLD;
+
+    const items = getMurojaahLocationItems();
+
+    const currentIndex = items.findIndex(
+      item => item.number === selectedMurojaahLocationNumber
+    );
+
+    const nextIndex = Math.max(
+      0,
+      Math.min(items.length - 1, currentIndex + steps)
+    );
+
+    if (items[nextIndex]) {
+      selectMurojaahLocation(items[nextIndex].number);
+      murojaahSuppressClickUntil = Date.now() + 300;
+    }
+  });
+
+  function finishMurojaahPointer(event) {
+    if (event.pointerId !== murojaahPointerId) return;
+
+    if (Math.abs(murojaahDragAccumulator) > 0) {
+      murojaahSuppressClickUntil = Date.now() + 300;
+    }
+
+    murojaahPointerId = null;
+    murojaahDragAccumulator = 0;
+  }
+
+  murojaahWheelArea.addEventListener(
+    "pointerup",
+    finishMurojaahPointer
+  );
+
+  murojaahWheelArea.addEventListener(
+    "pointercancel",
+    finishMurojaahPointer
+  );
+
+  murojaahWheelArea.addEventListener(
+    "lostpointercapture",
+    () => {
+      murojaahPointerId = null;
+      murojaahDragAccumulator = 0;
+    }
+  );
+
+  murojaahWheelArea.addEventListener("click", event => {
+    if (Date.now() < murojaahSuppressClickUntil) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+
+  // Scroll mouse.
+  murojaahWheelArea.addEventListener("wheel", event => {
+    event.preventDefault();
+
+    const items = getMurojaahLocationItems();
+
+    const currentIndex = items.findIndex(
+      item => item.number === selectedMurojaahLocationNumber
+    );
+
+    const direction = event.deltaY > 0 ? 1 : -1;
+
+    const nextIndex = Math.max(
+      0,
+      Math.min(items.length - 1, currentIndex + direction)
+    );
+
+    if (items[nextIndex]) {
+      selectMurojaahLocation(items[nextIndex].number);
+    }
+  }, { passive: false });
+}
+
+// =========================================
+// BUKA DAN TUTUP PANEL
+// =========================================
+
+
+async function openMurojaahSurahPicker() {
+  closeQuickMenu();
+
+  if (!window.listeningSurahs?.length) {
+    await loadListeningRange();
+  }
+
+  if (!window.listeningSurahs?.length) {
+    status.textContent = "Data surah belum berhasil dimuat.";
+    return;
+  }
+
+  murojaahLocationMode = "surah";
+  selectedMurojaahLocationNumber = 1;
+
+  document.querySelectorAll(".murojaah-location-tab")
+    .forEach(tab => {
+      const active = tab.dataset.locationMode === "surah";
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+  // Bersihkan sisa posisi drag sebelumnya.
+  murojaahPickerPanel.style.transition = "none";
+  murojaahPickerPanel.style.transform = "";
+
+  // Pastikan browser menerapkan posisi awal sebelum membuka.
+  void murojaahPickerPanel.offsetHeight;
+
+  murojaahPickerPanel.style.transition = "";
+
+  murojaahPicker.classList.add("active");
+
+  requestAnimationFrame(() => {
+    renderMurojaahSurahWheel();
+  });
+}
+
+function closeMurojaahSurahPicker() {
+  if (!murojaahPicker.classList.contains("active")) return;
+
+  // Kembalikan transform ke kendali CSS.
+  murojaahPickerPanel.style.transition = "";
+  murojaahPickerPanel.style.transform = "";
+
+  murojaahPicker.classList.remove("active");
+}
+
+/* =========================================
+   DRAG BOTTOM SHEET MUROJAAH PICKER
+========================================= */
+
+const murojaahPickerPanel = document.querySelector(
+  ".murojaah-picker-panel"
+);
+
+const murojaahPickerDragArea = document.querySelector(
+  ".murojaah-picker-drag-area"
+);
+
+let murojaahSheetStartY = 0;
+let murojaahSheetDistance = 0;
+let murojaahSheetDragging = false;
+let murojaahSheetDragStarted = false;
+
+murojaahPickerPanel.addEventListener("touchstart", (event) => {
+  if (!murojaahPicker.classList.contains("active")) return;
+
+  murojaahSheetStartY = event.touches[0].clientY;
+  murojaahSheetDistance = 0;
+  murojaahSheetDragging = true;
+  murojaahSheetDragStarted = false;
+
+  murojaahPickerPanel.style.transition = "none";
+}, { passive: true });
+
+murojaahPickerPanel.addEventListener("touchmove", (event) => {
+  if (!murojaahSheetDragging) return;
+
+  const currentY = event.touches[0].clientY;
+  const distance = currentY - murojaahSheetStartY;
+
+  if (distance <= 0) return;
+
+  if (distance > 8) {
+    murojaahSheetDragStarted = true;
+  }
+
+  if (!murojaahSheetDragStarted) return;
+
+  event.preventDefault();
+
+  murojaahSheetDistance = distance;
+
+  murojaahPickerPanel.style.transform =
+    `translateY(${distance}px)`;
+}, { passive: false });
+
+function finishMurojaahSheetDrag() {
+  if (!murojaahSheetDragging) return;
+
+  murojaahSheetDragging = false;
+
+  const shouldClose = murojaahSheetDragStarted &&
+    murojaahSheetDistance > 100;
+
+  murojaahPickerPanel.style.transition =
+    "transform .38s cubic-bezier(.22, 1, .36, 1)";
+
+  if (shouldClose) {
+    murojaahPickerPanel.style.transform = "translateY(100%)";
+
+    murojaahPicker.classList.remove("active");
+
+    const cleanup = (event) => {
+      if (event.propertyName !== "transform") return;
+
+      murojaahPickerPanel.style.transform = "";
+      murojaahPickerPanel.style.transition = "";
+
+      murojaahPickerPanel.removeEventListener(
+        "transitionend",
+        cleanup
+      );
+    };
+
+    murojaahPickerPanel.addEventListener(
+      "transitionend",
+      cleanup
+    );
+
+    setTimeout(() => {
+      if (!murojaahPicker.classList.contains("active")) {
+        murojaahPickerPanel.style.transform = "";
+        murojaahPickerPanel.style.transition = "";
+      }
+    }, 450);
+
+  } else {
+    murojaahPickerPanel.style.transform = "translateY(0)";
+
+    setTimeout(() => {
+      if (!murojaahSheetDragging) {
+        murojaahPickerPanel.style.transform = "";
+        murojaahPickerPanel.style.transition = "";
+      }
+    }, 400);
+  }
+
+  murojaahSheetDistance = 0;
+  murojaahSheetDragStarted = false;
+}
+
+murojaahPickerPanel.addEventListener(
+  "touchend",
+  finishMurojaahSheetDrag
+);
+
+murojaahPickerPanel.addEventListener(
+  "touchcancel",
+  finishMurojaahSheetDrag
+);
+
+// Klik area gelap di luar panel untuk menutup.
+murojaahPicker.addEventListener("click", (event) => {
+  if (event.target === murojaahPicker) {
+    closeMurojaahSurahPicker();
+  }
+});
+document.getElementById("closeMurojaahPicker")
+  .addEventListener("click", closeMurojaahSurahPicker);
+
+document.getElementById("confirmMurojaahSurah")
+  .addEventListener("click", async () => {
+
+    const items = getMurojaahLocationItems();
+
+    const selected = items.find(
+      item => item.number === selectedMurojaahLocationNumber
+    );
+
+    if (!selected) return;
+
+    const surah =
+      window.listeningSurahs[selected.surahNumber - 1];
+
+    if (!surah) return;
+
+    let targetAyah;
+
+    if (murojaahLocationMode === "page") {
+      targetAyah = window.listeningAyahs.find(
+        ayah => ayah.page === selected.number
+      );
+    } else if (murojaahLocationMode === "juz") {
+      targetAyah = window.listeningAyahs.find(
+        ayah => ayah.juz === selected.number
+      );
+    } else {
+      targetAyah = window.listeningAyahs.find(
+        ayah =>
+          ayah.surahNumber === selected.surahNumber &&
+          ayah.ayahNumber === 1
+      );
+    }
+
+    if (!targetAyah) {
+      status.textContent = "Lokasi Mushaf tidak ditemukan.";
+      return;
+    }
+
+    window.selectedMurojaahLocation = {
+      mode: murojaahLocationMode,
+      number: selected.number,
+      surah: selected.surahNumber,
+      ayah: selected.ayahNumber
+    };
+
+    window.selectedMurojaahSurah = surah;
+
+    closeMurojaahSurahPicker();
+
+    // Buka halaman awal target.
+    await loadMushafPage(targetAyah.page);
+
+    applyMurojaahTargetMask();
+    renderPage();
+
+    status.textContent =
+      `${selected.title} siap untuk murojaah.`;
+
+    recitationModeActive = true;
+
+    document
+      .querySelector(".mushaf-bottom-toolbar")
+      ?.classList.add("recitation-active");
+
+    document
+      .getElementById("recitationToolbar")
+      ?.classList.add("active");
+
+    updateFloatingPlaybackIcon();
+  });
+// =================================
+// MENU FLOATING
+// =================================
+
+document.querySelectorAll(".quick-action").forEach(button => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.action;
+
+   if (action === "menyimak") {
+  // Matikan mode Melafalkan
+  recitationModeActive = false;
+  window.murojaahModeActive = false;
+
+  document
+    .querySelector(".mushaf-bottom-toolbar")
+    ?.classList.remove("recitation-active");
+
+  document
+    .getElementById("recitationToolbar")
+    ?.classList.remove("active");
+
+  // Kembalikan ikon sesuai mekanisme Menyimak yang sudah ada
+  updateFloatingPlaybackIcon();
+
+  // Jalankan menu Menyimak seperti sebelumnya
+  openListeningSettings();
+  return;
+}
+
+
+if (action === "melafalkan") {
+  // Matikan pemutaran Menyimak.
+  recitationModeActive = false;
+  window.murojaahModeActive = true;
+
+  if (listeningPlaybackActive) {
+    stopListeningPlayback();
+  }
+
+  listeningPlaybackActive = false;
+  listeningPaused = false;
+
+  hideListeningToolbar();
+
+  document.getElementById("listeningToolbar")
+    ?.classList.remove("resume-mode");
+
+  listeningOverlay.classList.remove("active");
+
+  // Aktifkan mode Murojaah langsung pada Mushaf.
+  recitationModeActive = true;
+
+  document
+    .querySelector(".mushaf-bottom-toolbar")
+    ?.classList.add("recitation-active");
+
+  document
+    .getElementById("recitationToolbar")
+    ?.classList.add("active");
+
+  // Terapkan tampilan dan penanda mode Murojaah.
+  applyMurojaahTargetMask();
+  renderPage();
+
+  status.textContent = "Mode Murojaah aktif.";
+
+  closeQuickMenu();
+  updateFloatingPlaybackIcon();
+  return;
+}
+
+status.textContent = "Mode Tes dipilih";
+closeQuickMenu();
+  });
+});
+
+
+// =================================
+// PILIHAN KECEPATAN AUDIO
+// =================================
+
+document.querySelectorAll("#speedOptions button").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("#speedOptions button")
+      .forEach(item => item.classList.remove("selected"));
+
+    button.classList.add("selected");
+    if (listeningPlaybackActive) {
+  listeningAudio.playbackRate = Number(button.dataset.speed);
+    }
+  });
+});
+
+// =================================
+// PILIHAN PENGULANGAN
+// =================================
+
+["ayahRepeatOptions", "rangeRepeatOptions"].forEach(id => {
+  const container = document.getElementById(id);
+
+  container.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      container.querySelectorAll("button")
+        .forEach(item => item.classList.remove("selected"));
+
+      button.classList.add("selected");
+    });
+  });
+});
+
+
+// =================================
+// PEMUTAR AUDIO MENYIMAK
+// =================================
+
+const listeningAudio = new Audio();
+
+let listeningPlaybackActive = false;
+let currentListeningAyah = 0;
+let resumeListeningAyah = null;
+let listeningPaused = false;
+
+function getSelectedListeningOption(containerId, attribute) {
+  const selected = document.querySelector(
+    `#${containerId} button.selected`
+  );
+
+  return selected
+    ? Number(selected.dataset[attribute])
+    : 1;
+}
+
+function getListeningAudioUrl(surahNumber, ayahNumber) {
+  const qari = LISTENING_QARIS[selectedListeningQari];
+
+  if (!qari || !qari.audioFolder) {
+    throw new Error("Sumber audio Qari ini belum tersedia.");
+  }
+
+  const fileName =
+    String(surahNumber).padStart(3, "0") +
+    String(ayahNumber).padStart(3, "0") +
+    ".mp3";
+
+  return `https://everyayah.com/data/${qari.audioFolder}/${fileName}`;
+}
+
+
+let listeningAyahIndex = 0;
+let listeningAyahList = [];
+let listeningJumpTo = null;
+let resolveCurrentListeningAyah = null;
+
+const listeningSpeeds = [0.5, 0.75, 1, 1.25, 1.5, 1.75];
+let listeningSpeedIndex = 2;
+
+
+function showListeningToolbar() {
+  document.getElementById("listeningToolbar")?.classList.add("active");
+  document.querySelector(".mushaf-bottom-toolbar")?.classList.add("listening-active");
+
+  floatingMenuBtn.classList.add("listening-mode");
+}
+
+function hideListeningToolbar() {
+  document.getElementById("listeningToolbar")?.classList.remove("active");
+  document.querySelector(".mushaf-bottom-toolbar")?.classList.remove("listening-active");
+
+  floatingMenuBtn.classList.remove("listening-mode");
+}
+async function syncMushafToListeningAyah(ayah) {
+  if (!ayah || !ayah.page) return;
+
+  // Tunggu jika Mushaf sedang memuat halaman lain.
+  while (busy) {
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+
+  // Pindah halaman jika ayat berada di halaman berbeda.
+  if (pageNumber !== ayah.page) {
+    await loadMushafPage(ayah.page, true);
+  }
+
+  // Pastikan halaman berhasil dimuat.
+  if (!page || pageNumber !== ayah.page) {
+    console.warn("Gagal mengikuti halaman ayat:", ayah);
+    return;
+  }
+
+  // Hapus highlight ayat sebelumnya.
+  page.clearHighlights();
+
+  // Highlight ayat yang sedang diputar.
+  page.highlight(
+    `${ayah.surahNumber}:${ayah.ayahNumber}`,
+    {
+      mode: "band",
+      band: "#60a5fa",
+      radius: 5
+    }
+  );
+
+  // Gambar ulang Mushaf.
+  renderPage();
+}
+async function playOneListeningAyah(ayah) {
+  await syncMushafToListeningAyah(ayah);
+  return new Promise((resolve, reject) => {
+    const qari = LISTENING_QARIS[selectedListeningQari];
+
+    if (!qari || !qari.audioFolder) {
+      reject(new Error("Sumber audio Qari ini belum tersedia."));
+      return;
+    }
+
+    let finished = false;
+
+    const finish = (error = null) => {
+      if (finished) return;
+      finished = true;
+
+      listeningAudio.onended = null;
+      listeningAudio.onerror = null;
+      resolveCurrentListeningAyah = null;
+
+      if (error) reject(error);
+      else resolve();
+    };
+
+    resolveCurrentListeningAyah = () => finish();
+
+    listeningAudio.onended = () => finish();
+
+    listeningAudio.onerror = () => {
+      finish(new Error(
+        `Audio gagal dimuat: Surah ${ayah.surahNumber}, ayat ${ayah.ayahNumber}`
+      ));
+    };
+
+    listeningAudio.src = getListeningAudioUrl(
+      ayah.surahNumber,
+      ayah.ayahNumber
+    );
+
+    listeningAudio.playbackRate = listeningSpeeds[listeningSpeedIndex];
+
+    status.textContent = `Menyimak · ${getAyahLabel(ayah.number)}`;
+
+    listeningAudio.play().catch(error => finish(error));
+  });
+}
+
+async function startListeningPlayback(isResume = false) {
+  if (!window.listeningAyahs?.length) {
+    status.textContent = "Daftar ayat belum siap.";
+    return;
+  }
+
+const startNumber =
+  isResume && resumeListeningAyah !== null
+    ? resumeListeningAyah
+    : window.listeningRangeStart;
+
+const isResuming =
+  isResume && resumeListeningAyah !== null;
+
+// Jika memulai rentang baru, hapus posisi resume lama.
+if (!isResuming) {
+  resumeListeningAyah = null;
+}
+
+const endNumber = window.listeningRangeEnd;
+
+  if (!startNumber || !endNumber || startNumber > endNumber) {
+    status.textContent = "Rentang ayat belum benar.";
+    return;
+  }
+
+  listeningAyahList = window.listeningAyahs.filter(ayah =>
+    ayah.number >= startNumber && ayah.number <= endNumber
+  );
+
+  if (!listeningAyahList.length) {
+    status.textContent = "Ayat tidak ditemukan.";
+    return;
+  }
+
+  const qari = LISTENING_QARIS[selectedListeningQari];
+
+  if (!qari || !qari.audioFolder) {
+    status.textContent = "Audio Qari ini belum tersedia.";
+    return;
+  }
+
+listeningPlaybackActive = true;
+listeningPaused = false;
+listeningJumpTo = null;
+
+updateFloatingPlaybackIcon();
+
+// Kembalikan tampilan empat tombol saat audio dimulai.
+document.getElementById("listeningToolbar")
+  ?.classList.remove("resume-mode");
+
+// Posisi resume sudah disimpan dalam startNumber.
+if (isResuming) {
+  resumeListeningAyah = null;
+}
+
+  listeningAyahIndex = 0;
+  currentListeningAyah = listeningAyahList[0].number;
+
+  showListeningToolbar();
+
+  const ayahRepeat = getSelectedListeningOption(
+    "ayahRepeatOptions", "repeat"
+  );
+
+  const rangeRepeat = getSelectedListeningOption(
+    "rangeRepeatOptions", "repeat"
+  );
+
+  let rangeCount = 0;
+
+  try {
+    while (listeningPlaybackActive) {
+      let index = 0;
+
+      while (listeningPlaybackActive && index < listeningAyahList.length) {
+        if (listeningJumpTo !== null) {
+          index = listeningJumpTo;
+          listeningJumpTo = null;
+        }
+
+        listeningAyahIndex = index;
+
+        const ayah = listeningAyahList[index];
+        currentListeningAyah = ayah.number;
+
+        let ayahCount = 0;
+
+        while (
+          listeningPlaybackActive &&
+          (ayahRepeat === 0 || ayahCount < ayahRepeat)
+        ) {
+          await playOneListeningAyah(ayah);
+          ayahCount++;
+
+          if (listeningJumpTo !== null) break;
+        }
+
+        if (!listeningPlaybackActive) break;
+
+        if (listeningJumpTo !== null) {
+          index = listeningJumpTo;
+          listeningJumpTo = null;
+        } else {
+          index++;
+        }
+      }
+
+      if (!listeningPlaybackActive) break;
+
+      rangeCount++;
+
+      if (rangeRepeat !== 0 && rangeCount >= rangeRepeat) {
+        break;
+      }
+    }
+
+    if (listeningPlaybackActive) {
+      status.textContent = "Menyimak selesai.";
+    }
+
+  } catch (error) {
+    console.error("Pemutaran audio:", error);
+    status.textContent = error.message;
+
+    } finally {
+    listeningPlaybackActive = false;
+listeningPaused = false;
+updateFloatingPlaybackIcon();
+    listeningAudio.pause();
+    listeningAudio.onended = null;
+    listeningAudio.onerror = null;
+    resolveCurrentListeningAyah = null;
+
+    if (resumeListeningAyah !== null) {
+      // Audio dihentikan manual.
+      // Pertahankan toolbar dan tampilkan tombol resume.
+      document.getElementById("listeningToolbar")
+        ?.classList.add("active", "resume-mode");
+    } else {
+      // Audio selesai secara normal.
+      hideListeningToolbar();
+    }
+  }
+}
+
+function jumpListeningAyah(direction) {
+  if (!listeningPlaybackActive || !listeningAyahList.length) return;
+
+  const nextIndex = Math.max(
+    0,
+    Math.min(
+      listeningAyahList.length - 1,
+      listeningAyahIndex + direction
+    )
+  );
+
+  if (nextIndex === listeningAyahIndex) return;
+
+  listeningJumpTo = nextIndex;
+  listeningAudio.pause();
+
+  if (resolveCurrentListeningAyah) {
+    resolveCurrentListeningAyah();
+  }
+}
+
+
+
+function stopListeningPlayback() {
+  if (listeningPlaybackActive) {
+    resumeListeningAyah = currentListeningAyah;
+  }
+
+  listeningPlaybackActive = false;
+  listeningJumpTo = null;
+
+  listeningAudio.pause();
+  listeningAudio.currentTime = 0;
+
+  if (resolveCurrentListeningAyah) {
+    resolveCurrentListeningAyah();
+  }
+
+  // Jangan tutup toolbar.
+  // Ganti empat tombol menjadi satu tombol putar ulang.
+  document.getElementById("listeningToolbar")
+    ?.classList.add("resume-mode");
+
+  status.textContent = "Audio dihentikan.";
+}
+
+document
+  .getElementById("endListeningSessionBtn")
+  ?.addEventListener("click", () => {
+    // Hentikan seluruh aktivitas audio
+    stopListeningPlayback();
+
+    listeningPlaybackActive = false;
+    listeningPaused = false;
+    listeningJumpTo = null;
+
+    // Matikan mode Menyimak
+    recitationModeActive = false;
+
+    // Tutup toolbar dan overlay Menyimak
+    hideListeningToolbar();
+
+    document.getElementById("listeningToolbar")
+      ?.classList.remove("resume-mode");
+
+    listeningOverlay?.classList.remove("active");
+
+    updateFloatingPlaybackIcon();
+
+    status.textContent = "Sesi Menyimak telah diakhiri.";
+
+    // Navigasi kembali ke halaman awal akan ditambahkan
+    // menggunakan mekanisme navigasi yang sudah ada.
+  });
+document.getElementById("prevListeningAyah")
+  .addEventListener("click", () => {
+    jumpListeningAyah(-1);
+  });
+
+document.getElementById("nextListeningAyah")
+  .addEventListener("click", () => {
+    jumpListeningAyah(1);
+  });
+
+document.getElementById("listeningSpeedBtn")
+  .addEventListener("click", () => {
+    listeningSpeedIndex =
+      (listeningSpeedIndex + 1) % listeningSpeeds.length;
+
+    const speed = listeningSpeeds[listeningSpeedIndex];
+
+    document.getElementById("listeningSpeedBtn").textContent =
+      `${String(speed).replace(".", ",")}x`;
+
+    listeningAudio.playbackRate = speed;
+  });
+
+document.getElementById("stopListeningBtn")
+  .addEventListener("click", stopListeningPlayback);
+
+// Tombol Putar Audio
+document.getElementById("startListeningBtn")
+  .addEventListener("click", () => {
+    if (listeningPlaybackActive) {
+      stopListeningPlayback();
+      return;
+    }
+
+    closeListeningSettings();
+    startListeningPlayback(false);
+  });
+ 
+document.getElementById("resumeListeningBtn")
+  .addEventListener("click", () => {
+    if (resumeListeningAyah === null) return;
+
+    document.getElementById("listeningToolbar")
+      ?.classList.remove("resume-mode");
+
+    startListeningPlayback(true);
+  });
+ 
+
+initialize().catch(error => {
+  console.error(error);
+  status.textContent = "Gagal memuat Mushaf: " + error.message;
+});
+</script>
+</body>
+</html>
