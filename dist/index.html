@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uji Mushaf - Az Zumar</title>
+  <link
+  href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+>
+  <script type="module" crossorigin src="/assets/index-CM11HMo2.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Ds6QSd9q.css">
+</head>
+<body>
+  <main class="reader">
+    <div class="reader-info">
+      <span>AZ ZUMAR</span>
+      <span id="status">Memuat Mushaf...</span>
+    </div>
+
+ <div class="page-container">
+  <canvas id="mushaf"></canvas>
+<div id="surahHeaders"></div>
+</div>
+<div class="page-navigation">
+  <button id="prevPageBtn" type="button">
+    &#8592; Sebelumnya
+  </button>
+
+  <button id="nextPageBtn" type="button">
+    Berikutnya &#8594;
+  </button>
+</div>
+<!-- TOOLBAR BAWAH MUSHAF -->
+<div class="mushaf-bottom-toolbar">
+
+  <!-- PANEL POIN DAN TIMER -->
+  <div id="recitationToolbar" class="recitation-toolbar">
+
+   <button
+  type="button"
+  id="recitationErrorsBtn"
+  class="recitation-errors-btn"
+  aria-label="Poin Murojaah"
+  title="Poin Murojaah"
+>
+  <svg
+    class="recitation-points-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    aria-hidden="true"
+  >
+    <path
+      d="M24 3.5
+         L30.1 16.1
+         L44 18
+         L33.9 28
+         L36.3 42
+         L24 35.4
+         L11.7 42
+         L14.1 28
+         L4 18
+         L17.9 16.1 Z"
+      fill="#FFD43B"
+      stroke="#B98212"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M24 7 L29 17.7 L40.5 19.2
+         L32.2 27.3 L34.2 38.8
+         L24 33.4 L13.8 38.8
+         L15.8 27.3 L7.5 19.2
+         L19 17.7 Z"
+      fill="#FFE98A"
+      stroke="#FFF3C4"
+      stroke-width="0.8"
+      stroke-linejoin="round"
+    />
+  </svg>
+</button>
+
+    <div class="recitation-timer">
+      <span class="recitation-dot"></span>
+      <span id="recitationTimer">00:00</span>
+    </div>
+
+  </div>
+
+  <!-- TOMBOL PILIH SURAH -->
+  <button
+    type="button"
+    id="surahToolbarBtn"
+    class="surah-toolbar-btn"
+    aria-label="Pilih Surah, Juz, atau Halaman"
+    title="Pilih lokasi Mushaf"
+  >
+    <span class="surah-toolbar-icon">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="23"
+        height="23"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 7v14"/>
+        <path d="M3 18V5a1 1 0 0 1 1-1h4a4 4 0 0 1 4 4 4 4 0 0 1 4-4h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4a4 4 0 0 0-4 2 4 4 0 0 0-4-2H4a1 1 0 0 1-1-1Z"/>
+      </svg>
+    </span>
+
+    <span class="surah-toolbar-details">
+      <span class="surah-toolbar-name">Al-Fatihah</span>
+      <span class="surah-toolbar-info">
+        Hal. 1 · Juz 1 · Hizb 1
+      </span>
+    </span>
+  </button>
+
+  <!-- TOMBOL MATA -->
+  <button
+    type="button"
+    id="visibilityToggleBtn"
+    class="visibility-toolbar-btn"
+    aria-label="Sembunyikan atau tampilkan ayat"
+  >
+    <svg
+      id="visibilityIcon"
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  </button>
+
+</div>
+
+<!-- BOTTOM SHEET DETEKSI KESALAHAN -->
+<div
+  id="recitationErrorsSheet"
+  class="recitation-errors-overlay"
+  aria-hidden="true"
+>
+  <div class="recitation-errors-backdrop"></div>
+
+  <section
+    class="recitation-errors-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recitationErrorsTitle"
+  >
+
+    <!-- HANDLE: AREA UNTUK MENYERET PANEL -->
+    <div class="recitation-errors-drag-area">
+      <div class="recitation-errors-handle"></div>
+    </div>
+
+
+<!-- BAGIAN ATAS -->
+<div class="recitation-errors-intro">
+
+  <div class="recitation-errors-icon">
+    <span>🏆</span>
+  </div>
+
+  <h2 id="recitationErrorsTitle">
+    Petualangan Murojaah!
+  </h2>
+
+  <p class="recitation-errors-subtitle">
+    Yuk, jadi anak hebat penghafal Al-Qur'an!
+    Ulangi hafalanmu, temukan kata demi kata,
+    dan kumpulkan poin sebanyak-banyaknya!
+  </p>
+
+</div>
+
+<!-- BAGIAN YANG BISA DI-SCROLL -->
+<div class="recitation-errors-scroll">
+
+  <h3>
+    🌟 Setiap Kata Adalah Prestasi!
+  </h3>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">✓</span>
+    <span>Baca hafalanmu dengan penuh semangat</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">✓</span>
+    <span>Tilawa membantu mengikuti kata yang sedang kamu baca</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">✓</span>
+    <span>Lihat kata yang berhasil dikenali terbuka di Mushaf</span>
+  </div>
+
+  <h3 class="errors-section-title">
+    🏆 Kumpulkan Poinmu!
+  </h3>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-icon">⭐</span>
+    <span>Setiap kata yang berhasil dikenali menambah progres poinmu</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-icon">🎯</span>
+    <span>Semakin rajin murojaah, semakin banyak kesempatan mengumpulkan poin</span>
+  </div>
+
+  <div class="recitation-errors-feature">
+    <span class="feature-icon">📖</span>
+    <span>Lihat perkembangan latihanmu melalui riwayat murojaah</span>
+  </div>
+
+  <h3 class="errors-section-title">
+    💚 Terus Berlatih, Jangan Menyerah!
+  </h3>
+
+  <p class="recitation-errors-note">
+    Setiap pengulangan adalah langkah menuju
+    hafalan yang semakin kuat.
+    Ayo mulai murojaah hari ini!
+  </p>
+
+</div>
+    <!-- TOMBOL TETAP DI BAWAH -->
+    <div class="recitation-errors-footer">
+      <button
+        type="button"
+        id="recitationErrorsStartBtn"
+        class="recitation-errors-start-btn"
+      >
+        Mulai
+      </button>
+    </div>
+
+  </section>
+</div>
+<!-- PANEL POIN MUROJAAH -->
+<div id="recitationHistorySheet" class="recitation-errors-overlay" aria-hidden="true">
+
+  <div class="recitation-errors-backdrop"></div>
+
+  <section
+    class="recitation-errors-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recitationHistoryTitle"
+  >
+
+    <div class="recitation-errors-drag-area">
+      <div class="recitation-errors-handle"></div>
+    </div>
+
+    <div class="recitation-errors-intro">
+      <div class="recitation-errors-icon">
+       <span>📖</span>
+      </div>
+
+  <h2 id="recitationHistoryTitle">Poin Murojaah ⭐</h2>
+
+<p class="recitation-errors-subtitle">
+  Hebat! Terus semangat mengulang hafalan.
+  Kumpulkan poin dari setiap kata yang berhasil kamu baca!
+</p>
+    </div>
+
+    <div class="recitation-errors-scroll">
+
+<div id="recitationHistoryList">
+
+  <div class="recitation-errors-feature">
+    <span class="feature-check">📖</span>
+    <span>Belum ada aktivitas murojaah yang tercatat.</span>
+  </div>
+
+</div>
+</div>
+
+    <div class="recitation-errors-footer">
+      <button
+        type="button"
+        id="recitationHistoryCloseBtn"
+        class="recitation-errors-start-btn"
+      >
+        Tutup
+      </button>
+    </div>
+
+  </section>
+</div>
+
+
+<!-- TOOLBAR MENYIMAK -->
+<div id="listeningToolbar" class="listening-toolbar">
+
+  <button type="button" id="prevListeningAyah" aria-label="Ayat sebelumnya">
+    &#9198;
+  </button>
+
+  <button type="button" id="nextListeningAyah" aria-label="Ayat berikutnya">
+    &#9197;
+  </button>
+
+  <button type="button" id="listeningSpeedBtn">
+    1x
+  </button>
+
+  <button type="button" id="stopListeningBtn" aria-label="Stop audio">
+    &#9632;
+  </button>
+
+  <!-- TOMBOL PUTAR ULANG RENTANG -->
+ <button type="button" id="resumeListeningBtn">
+  &#9654; Putar Ulang
+</button>
+<!-- TOMBOL AKHIRI SESI -->
+<button type="button" id="endListeningSessionBtn">
+  &#10005; Akhiri Sesi
+</button>
+</div>
+
+<!-- OVERLAY MENU MUSHAF -->
+<div id="mushafMenuOverlay" class="mushaf-menu-overlay"></div>
+
+
+<!-- BOTTOM SHEET MENU MUSHAF -->
+<div id="mushafBottomSheet" class="mushaf-bottom-sheet">
+
+ <div class="mushaf-sheet-handle">
+    <span></span>
+  </div>
+
+  <div class="mushaf-sheet-content">
+
+    <!-- BACAAN TERAKHIR: TETAP -->
+    <section class="last-reading-section">
+      <h3>Bacaan Terakhir</h3>
+
+      <div class="last-reading-list" id="lastReadingList">
+        <!-- Data bacaan terakhir dimasukkan melalui JavaScript -->
+      </div>
+    </section>
+
+    <!-- JUDUL DAN TAB: TETAP -->
+    <section class="surah-list-section">
+
+      <h3>Daftar Surah dan Juz</h3>
+
+      <div class="surah-tabs">
+        <button class="surah-tab active" data-tab="surah">
+          Surah
+        </button>
+
+        <button class="surah-tab" data-tab="bagian">
+          Bagian
+        </button>
+
+        <button class="surah-tab" data-tab="penanda">
+          ⚑ Penanda
+        </button>
+      </div>
+
+    </section>
+
+ <!-- AREA SCROLL DIMULAI DARI SINI -->
+<div class="surah-list-scroll">
+
+  <!-- KONTEN TAB -->
+  <div id="surahTabContent" class="surah-tab-content">
+  </div>
+
+</div>
+<!-- AKHIR AREA SCROLL -->
+
+  </div>
+</div>
+<!-- OVERLAY MENU MUSHAF -->
+<div id="quickMenuOverlay" class="quick-menu-overlay"></div>
+
+<!-- MENU MENGAMBANG -->
+<div class="quick-menu" id="quickMenu">
+
+  <button class="quick-action" data-action="menyimak">
+    <span class="quick-label">Menyimak</span>
+    <span class="quick-icon">▶</span>
+  </button>
+
+ <button class="quick-action" data-action="melafalkan">
+  <span class="quick-label">Murojaah</span>
+  <span class="quick-icon">📖</span>
+</button>
+
+  <button class="quick-action" data-action="tes">
+    <span class="quick-label">Tes</span>
+    <span class="quick-icon">✎</span>
+  </button>
+
+</div>
+<!-- PANEL RODA PILIHAN SURAH MUROJAAH -->
+<div id="murojaahSurahPicker" class="murojaah-picker-overlay">
+
+  <section class="murojaah-picker-panel">
+    <div class="murojaah-picker-drag-area">
+  <div class="murojaah-picker-handle"></div>
+</div>
+
+    <header class="murojaah-picker-header">
+      <div>
+        <h2>Mau murojaah surah apa hari ini?</h2>
+        <p>Pilih surah untuk memulai murojaah</p>
+
+<div class="murojaah-tilawa-intro">
+
+  <div class="murojaah-hadith-heading">
+    <svg
+  class="murojaah-hadith-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="30"
+  height="30"
+  viewBox="0 0 32 32"
+  fill="none"
+  aria-hidden="true"
+>
+  <!-- Kilau utama -->
+  <path
+    d="M16 2.5L18.2 9.8L25.5 12L18.2 14.2L16 21.5L13.8 14.2L6.5 12L13.8 9.8L16 2.5Z"
+    fill="#42CFC0"
+    opacity=".25"
+  />
+
+  <!-- Mutiara -->
+  <circle
+    cx="16"
+    cy="17"
+    r="9"
+    fill="url(#pearlGradient)"
+    stroke="#239B91"
+    stroke-width="1.5"
+  />
+
+  <!-- Kilau mutiara -->
+  <ellipse
+    cx="12.8"
+    cy="13.5"
+    rx="2.2"
+    ry="3"
+    fill="white"
+    opacity=".85"
+    transform="rotate(-35 12.8 13.5)"
+  />
+  <circle cx="20" cy="20.5" r="1.2" fill="white" opacity=".7"/>
+
+  <!-- Kilau kecil -->
+  <path
+    d="M26 4V9M23.5 6.5H28.5"
+    stroke="#239B91"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+
+  <defs>
+    <radialGradient id="pearlGradient" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#C9F7EF"/>
+      <stop offset="100%" stop-color="#72D8CB"/>
+    </radialGradient>
+  </defs>
+</svg>
+    <strong>Mutiara Hadits</strong>
+  </div>
+
+  <div class="murojaah-hadith-content">
+
+    <div class="murojaah-hadith-translation">
+      “Jagalah (hafalan) Al-Qur’an. Demi Dzat yang jiwaku
+      berada di tangan-Nya, sesungguhnya Al-Qur’an itu
+      sangat cepat terlepas melebihi (lepasnya) unta
+      dari ikatannya.”
+    </div>
+    <small class="murojaah-hadith-source">
+      HR. Al-Bukhari
+    </small>
+  </span>
+</div>
+      </div>
+
+      <button type="button" id="closeMurojaahPicker" aria-label="Tutup">
+        &times;
+      </button>
+    </header>
+<div class="murojaah-location-tabs" role="tablist">
+
+  <button type="button"
+    class="murojaah-location-tab active"
+    data-location-mode="surah">
+
+    <span class="tab-svg-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 5.5C6.5 4 9.5 4.5 12 6.5V20c-2.5-2-5.5-2.5-9-1V5.5Z"/>
+        <path d="M21 5.5c-3.5-1.5-6.5-1-9 1V20c2.5-2 5.5-2.5 9-1V5.5Z"/>
+        <path d="M12 6.5V20"/>
+      </svg>
+    </span>
+
+    <strong>Surah</strong>
+    <small>114 surah</small>
+  </button>
+
+  <button type="button"
+    class="murojaah-location-tab"
+    data-location-mode="juz">
+
+    <span class="tab-svg-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.8 21.2 12 12 21.2 2.8 12 12 2.8Z"/>
+        <path d="M12 7.5 16.5 12 12 16.5 7.5 12 12 7.5Z"/>
+      </svg>
+    </span>
+
+    <strong>Juz</strong>
+    <small>30 juz</small>
+  </button>
+
+  <button type="button"
+    class="murojaah-location-tab"
+    data-location-mode="page">
+
+    <span class="tab-svg-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 3.5h16v17H4z"/>
+        <path d="M4 8.5h16M4 13.5h16M4 18.5h16"/>
+      </svg>
+    </span>
+
+    <strong>Halaman</strong>
+    <small>604 halaman</small>
+  </button>
+
+</div>
+
+<!-- AREA RODA -->
+<div class="murojaah-wheel-area">
+
+  <div id="murojaahSurahWheel" class="murojaah-wheel"></div>
+
+  <!-- PUSAT RODA -->
+  <div class="murojaah-wheel-center">
+    <div class="murojaah-center-orbit"></div>
+    <div class="murojaah-center-orbit orbit-two"></div>
+
+    <div class="murojaah-center-content">
+      <span class="murojaah-center-symbol">بِسْمِ اللَّهِ</span>
+      <small id="murojaahCenterLabel">PILIH SURAH</small>
+    </div>
+  </div>
+
+</div>
+    <div
+  class="murojaah-selected-info"
+  id="confirmMurojaahSurah"
+  role="button"
+  tabindex="0"
+  aria-label="Gunakan lokasi murojaah yang dipilih">
+      <div id="murojaahSelectedSvg"></div>
+
+      <div class="murojaah-selected-text">
+        <strong id="murojaahSelectedName">Al-Fatihah</strong>
+        <span id="murojaahSelectedMeta">Surah 1 · 7 Ayat</span>
+      </div>
+    </div>
+
+  </section>
+</div>
+<!-- PANEL PENGATURAN MENYIMAK -->
+<div id="listeningOverlay" class="listening-overlay">
+  <section class="listening-panel">
+
+    <header class="listening-header">
+      <span>Pengaturan Menyimak</span>
+      <button type="button" id="closeListeningBtn" aria-label="Tutup">×</button>
+    </header>
+
+    <div class="listening-content">
+
+      <h3>Pengaturan Pemutaran</h3>
+
+      <label class="listening-label">Pilih Rentang</label>
+
+      <button type="button" id="startAyahSelect" class="listening-select range-picker-trigger">
+  <span>Ayat Mulai</span>
+  <span id="startAyahValue">Pilih ayat</span>
+</button>
+
+<button type="button" id="endAyahSelect" class="listening-select range-picker-trigger">
+  <span>Ayat Selesai</span>
+  <span id="endAyahValue">Pilih ayat</span>
+</button>
+      <label class="listening-label">Qari</label>
+
+    
+<select id="qariSelect" class="listening-select">
+  <option value="abdul-basit">Abdul Basit Abd us-Samad</option>
+  <option value="sudais">Abdul-Rahman Al-Sudais</option>
+  <option value="abu-bakr-shatri">Abu Bakr Al-Shatri</option>
+  <option value="ahmad-alnufais">Ahmad Alnufais</option>
+  <option value="khalifa-tunaiji">Khalifa Al-Tunaiji</option>
+  <option value="maher-muaiqly">Maher Al-Muaiqly</option>
+  <option value="mahmoud-husary">Mahmoud Husary</option>
+  <option value="mansour-salimi">Mansour Al Salimi</option>
+  <option value="mishari-alafasy">Mishari Alafasy</option>
+  <option value="minshawy">Muhammad Siddiq Al Minshawy</option>
+  <option value="saad-ghamadi">Saad Ghamadi</option>
+  <option value="saud-shuraim">Saud Al-Shuraim</option>
+  <option value="yasser-dosari">Yasser Al-Dosari</option>
+</select>
+
+
+      <button type="button" id="manageAudioBtn" class="listening-select listening-download">
+        Kelola download <span>↓</span>
+      </button>
+
+      <label class="listening-label">Laju putar</label>
+      <div class="listening-options" id="speedOptions">
+        <button type="button" data-speed="0.5">0,5x</button>
+        <button type="button" data-speed="0.75">0,75x</button>
+        <button type="button" data-speed="1" class="selected">1x</button>
+        <button type="button" data-speed="1.25">1,25x</button>
+        <button type="button" data-speed="1.5">1,5x</button>
+        <button type="button" data-speed="1.75">1,75x</button>
+      </div>
+
+      <label class="listening-label">Putar setiap ayat</label>
+      <div class="listening-options repeat-options" id="ayahRepeatOptions">
+        <button type="button" data-repeat="1" class="selected">1 kali</button>
+        <button type="button" data-repeat="2">2 kali</button>
+        <button type="button" data-repeat="3">3 kali</button>
+        <button type="button" data-repeat="0">Tak terbatas</button>
+      </div>
+
+      <label class="listening-label">Putar rentang</label>
+      <div class="listening-options repeat-options" id="rangeRepeatOptions">
+        <button type="button" data-repeat="1" class="selected">1 kali</button>
+        <button type="button" data-repeat="2">2 kali</button>
+        <button type="button" data-repeat="3">3 kali</button>
+        <button type="button" data-repeat="0">Tak terbatas</button>
+      </div>
+
+      <div class="listening-divider"></div>
+
+      <h3>Pilih Cepat</h3>
+     <div class="listening-presets" id="listeningPresets">
+</div>
+
+    </div>
+
+    <footer class="listening-footer">
+      <button type="button" id="startListeningBtn">
+        ▶ &nbsp; Putar Audio
+      </button>
+    </footer>
+
+  </section>
+</div>
+<!-- PICKER RENTANG AYAT -->
+<div id="ayahRangePicker" class="ayah-picker-overlay">
+  <section class="ayah-picker-panel">
+
+    <header class="ayah-picker-header">
+      <button type="button" id="cancelAyahPicker">
+        Batal
+      </button>
+
+      <strong id="ayahPickerTitle">Pilih Ayat</strong>
+
+      <button type="button" id="confirmAyahPicker">
+        Selesai
+      </button>
+    </header>
+
+    <div class="ayah-picker-columns">
+
+      <!-- DAFTAR SURAH -->
+      <div
+        id="surahPickerList"
+        class="ayah-picker-list">
+      </div>
+
+      <!-- DAFTAR AYAT -->
+      <div
+        id="ayahPickerList"
+        class="ayah-picker-list">
+      </div>
+
+    </div>
+  </section>
+</div>
+<!-- TOMBOL UTAMA -->
+<button
+  type="button"
+  id="floatingMenuBtn"
+  class="floating-menu-btn"
+  aria-label="Buka menu Mushaf"
+>
+  <span class="orbit-moon orbit-moon-inner" aria-hidden="true"></span>
+  <span class="orbit-moon orbit-moon-outer" aria-hidden="true"></span>
+  <span id="floatingMenuIcon">▶</span>
+
+  <svg
+    id="recitationMicIcon"
+    class="recitation-floating-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width="34"
+    height="34"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="9" y="2" width="6" height="12" rx="3"/>
+    <path d="M5 10a7 7 0 0 0 14 0"/>
+    <path d="M12 17v5"/>
+    <path d="M8 22h8"/>
+  </svg>
+  <svg
+  id="recitationStopIcon"
+  class="recitation-floating-icon"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <rect x="6" y="6" width="12" height="12" rx="2"/>
+</svg>
+</button>
+  </main>
+
+</body>
+</html>
