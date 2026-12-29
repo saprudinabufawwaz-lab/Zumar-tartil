@@ -1,1 +1,0 @@
-import{t as e}from"./index-CM11HMo2.js";import"./web-DZNksyTS.js";import{b as t,t as n}from"./engine-CmqM_T2c.js";e((()=>{n()}))();export{t as loadReferenceIndex};
