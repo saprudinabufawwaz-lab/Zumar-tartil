@@ -753,6 +753,7 @@
   </main>
 
 <script type="module">
+import { tilawaWasmPaths } from "./src/tilawa-runtime.js";
 // =========================================
 // PANEL DETEKSI KESALAHAN HAFALAN
 // =========================================
@@ -3027,18 +3028,20 @@ async function startRecitationRecording() {
     if (!tilawaEngine) {
       const { createTilawa } = await import("@tilawa/core/web");
 
-     tilawaEngine = await createTilawa({
+  tilawaEngine = await createTilawa({
   tier: "lite",
   models: "v3",
+  assetBase: "/tilawa/",
+  wasmPaths: tilawaWasmPaths,
   telemetry: false,
   recordEvidence: true,
-        onProgress: (progress) => {
-          if (progress.stage === "model") {
-            status.textContent =
-              `Memuat model Tilawa ${Math.round(progress.fraction * 100)}%`;
-          }
-        }
-      });
+  onProgress: (progress) => {
+    if (progress.stage === "model") {
+      status.textContent =
+        `Memuat model Tilawa ${Math.round(progress.fraction * 100)}%`;
+    }
+  }
+});
     }
 
  // Ambil target dari halaman Mushaf yang sedang aktif.
@@ -3097,7 +3100,7 @@ try {
   const { loadReferenceIndex } = await import("@tilawa/core");
 
   const response = await fetch(
-    "https://tilawa.dev/v3/reference/ref-v3.json"
+    "/tilawa/reference/ref-v3.json"
   );
 
   if (!response.ok) {
@@ -3138,24 +3141,32 @@ try {
 // TILAWA MEMORIZATION - TARGET SURAH TERPILIH
 // =====================================================
 
-const selectedSurah = window.selectedMurojaahSurah;
+// Gunakan Al-Fatihah sebagai target default Murojaah.
+const selectedSurah =
+  window.selectedMurojaahSurah ||
+  window.listeningSurahs?.find(surah => surah.number === 1) ||
+  {
+    number: 1,
+    ayahs: Array.from({ length: 7 }, (_, index) => ({
+      number: index + 1
+    }))
+  };
 
-if (!selectedSurah) {
-  throw new Error(
-    "Silakan pilih surah terlebih dahulu."
-  );
-}
+window.selectedMurojaahSurah = selectedSurah;
 
 const targetSurah = selectedSurah.number;
 const targetFromAyah = 1;
 const targetToAyah = selectedSurah.ayahs.length;
 
-if (!targetSurah || !targetToAyah) {
-  throw new Error(
-    "Data surah untuk target Memorization tidak valid."
-  );
-}
+console.log("[TILAWA TARGET MEMORIZATION]", {
+  surah: targetSurah,
+  fromAyah: targetFromAyah,
+  toAyah: targetToAyah
+});
 
+if (!targetSurah || !targetToAyah) {
+  throw new Error("Data surah untuk target Memorization tidak valid.");
+}
 tilawaSession = tilawaEngine.startMemorization(
   {
     surah: targetSurah,
