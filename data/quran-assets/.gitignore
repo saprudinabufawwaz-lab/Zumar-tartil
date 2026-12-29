@@ -1,0 +1,14 @@
+sources/*.pdf
+sources/*.done
+work/
+__pycache__/
+node_modules/
+*.pyc
+.DS_Store
+.venv/
+.pytest_cache/
+assets/**/candidates/
+dist/
+package-lock.json
+.maestro/
+.gstack/

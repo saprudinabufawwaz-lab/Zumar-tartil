@@ -1,0 +1,147 @@
+{
+  "mushaf": "sousi",
+  "asset": "page-frame",
+  "page": 300,
+  "source": "sousi.pdf",
+  "riwayah": "al-Susi 'an Abi 'Amr",
+  "generated": "2026-09-10 02:07",
+  "page_px": [
+    1532,
+    2189
+  ],
+  "boxes": [
+    [
+      67,
+      183,
+      1280,
+      2006
+    ]
+  ],
+  "pick": 0,
+  "provenance": {
+    "mushaf": "sousi",
+    "riwayah": "al-Susi 'an Abi 'Amr",
+    "file": "sousi.pdf",
+    "sha256": "265b50e718bedec3df1a9ece77480baeec22f73137fa3a01ab6efc071a65005a",
+    "url": "https://qurancomplex.gov.sa/wp-content/uploads/isdarat/qiraat/sousi-1.pdf",
+    "url_mirror": "https://cdn.quran.ws/KFGQPC/resources/quran-qiraat/sousi-1/sousi-1.pdf",
+    "archive_item": null,
+    "archive_url": null,
+    "pdf_page": 300,
+    "crop_box_px": [
+      67,
+      183,
+      1280,
+      2006
+    ],
+    "occurrence": 0,
+    "occurrences_on_page": 1,
+    "pipeline": "quran-assets 3011d73",
+    "pipeline_sha256": "cb8d14caa65815e6eb7c1ba1137bdbc9c5f4ed1c90b89aad7ee822a28981c3e2",
+    "extracted": "2026-09-10T02:07:20+0300"
+  },
+  "slot_px": [
+    96,
+    98,
+    1116,
+    1725
+  ],
+  "slot_fill": "#ffffff",
+  "symmetry": {
+    "folds": 4,
+    "deskew_deg": 0.0,
+    "axes_px": [
+      606.0,
+      911.0
+    ],
+    "residual": {
+      "lr": 5.37,
+      "ud": 6.1,
+      "both": 6.75
+    },
+    "baseline": 85.27
+  },
+  "stroke_widths_px": [
+    2.0,
+    4.0
+  ],
+  "viewBox": "0 0 66.52 100",
+  "slot": "5.2689 5.3787 55.9824 89.2975",
+  "palette": [
+    {
+      "class": "slot",
+      "hex": "none",
+      "paths": 1
+    },
+    {
+      "class": "c1",
+      "hex": "#ffffff",
+      "paths": 7
+    },
+    {
+      "class": "c2",
+      "hex": "#fdc8b4",
+      "paths": 1
+    },
+    {
+      "class": "c3",
+      "hex": "#bbc3cb",
+      "paths": 2
+    },
+    {
+      "class": "c4",
+      "hex": "#003b6d",
+      "paths": 11
+    },
+    {
+      "class": "line",
+      "hex": "#30313e",
+      "paths": 19,
+      "stroke": true
+    }
+  ],
+  "mono_paths": 1,
+  "slices": {
+    "files": {
+      "corner": "slices/corner.svg",
+      "edge-h": "slices/edge-h.svg",
+      "edge-v": "slices/edge-v.svg"
+    },
+    "corner_px": [
+      0,
+      0,
+      214,
+      160
+    ],
+    "edge_h_px": [
+      214,
+      0,
+      396,
+      98
+    ],
+    "edge_v_px": [
+      0,
+      160,
+      96,
+      348
+    ],
+    "repeat_px": {
+      "h": 182,
+      "v": 188
+    },
+    "repeats": {
+      "h": 4,
+      "v": 7
+    },
+    "band_px": {
+      "top": 98,
+      "left": 96
+    },
+    "frame_px": [
+      1213,
+      1823
+    ],
+    "corner_mode": "mirror",
+    "reconstruction_iou": 0.7775
+  }
+}
