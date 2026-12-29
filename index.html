@@ -3027,10 +3027,11 @@ async function startRecitationRecording() {
     if (!tilawaEngine) {
       const { createTilawa } = await import("@tilawa/core/web");
 
-      tilawaEngine = await createTilawa({
-        tier: "lite",
-        telemetry: false,
-         recordEvidence: true,
+     tilawaEngine = await createTilawa({
+  tier: "lite",
+  models: "v2",
+  telemetry: false,
+  recordEvidence: true,
         onProgress: (progress) => {
           if (progress.stage === "model") {
             status.textContent =
