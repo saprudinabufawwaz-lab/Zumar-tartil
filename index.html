@@ -3674,9 +3674,21 @@ function toggleRecitationRecording() {
 function updateFloatingPlaybackIcon() {
   if (menuOpen) return;
 
+  const micIcon = document.getElementById("recitationMicIcon");
+  const stopIcon = document.getElementById("recitationStopIcon");
+
   if (recitationModeActive) {
     floatingMenuBtn.classList.remove("orbit-active");
     floatingMenuBtn.classList.add("recitation-mode");
+
+    // Tampilkan hanya satu ikon sesuai status rekaman.
+    if (micIcon) {
+      micIcon.style.display = recitationRecording ? "none" : "block";
+    }
+
+    if (stopIcon) {
+      stopIcon.style.display = recitationRecording ? "flex" : "none";
+    }
 
     floatingMenuBtn.classList.toggle(
       "recording",
@@ -3692,6 +3704,9 @@ function updateFloatingPlaybackIcon() {
 
     return;
   }
+
+  if (micIcon) micIcon.style.display = "none";
+  if (stopIcon) stopIcon.style.display = "none";
 
   floatingMenuBtn.classList.remove(
     "recitation-mode",
