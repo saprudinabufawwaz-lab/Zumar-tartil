@@ -5067,3 +5067,33 @@ html {
 .floating-menu-btn.recording #recitationMicIcon {
   display: none !important;
 }
+/* FINAL: kontrol ikon tombol Murojaah */
+#floatingMenuBtn #recitationMicIcon,
+#floatingMenuBtn #recitationStopIcon {
+  display: none !important;
+}
+
+#floatingMenuBtn.recitation-mode:not(.recording)
+#recitationMicIcon {
+  display: block !important;
+}
+
+#floatingMenuBtn.recitation-mode.recording
+#recitationStopIcon {
+  display: flex !important;
+}
+
+/* Batasi gelombang di dalam tombol */
+#floatingMenuBtn .recitation-sound-wave {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#floatingMenuBtn .recitation-sound-wave span {
+  width: 4px;
+  flex-shrink: 0;
+}
