@@ -2033,11 +2033,17 @@ function openQuickMenu() {
   quickMenu.classList.add("active");
   quickMenuOverlay.classList.add("active");
 
+  // Sembunyikan ikon khusus mode Murojaah.
+  document.getElementById("recitationMicIcon").style.display = "none";
+  document.getElementById("recitationStopIcon").style.display = "none";
+
+  // Tampilkan tanda X.
   floatingMenuIcon.textContent = "✕";
+  floatingMenuIcon.style.display = "flex";
+
   floatingMenuBtn.setAttribute("aria-label", "Tutup menu Mushaf");
   floatingMenuBtn.classList.add("menu-open");
 }
-
 
 function closeQuickMenu() {
   menuOpen = false;
