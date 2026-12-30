@@ -5173,3 +5173,19 @@ html {
 #floatingMenuBtn.recitation-mode.menu-open #recitationStopIcon {
   display: none !important;
 }
+/* Murojaah: tampilkan mikrofon saat menu tertutup */
+#floatingMenuBtn.recitation-mode:not(.menu-open)
+#floatingMenuIcon {
+  display: none !important;
+}
+
+#floatingMenuBtn.recitation-mode:not(.menu-open)
+.recitation-floating-icon {
+  display: block !important;
+}
+
+/* Murojaah: sembunyikan ikon mikrofon saat menu terbuka */
+#floatingMenuBtn.recitation-mode.menu-open
+.recitation-floating-icon {
+  display: none !important;
+}
