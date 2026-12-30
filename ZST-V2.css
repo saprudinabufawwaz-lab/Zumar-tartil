@@ -5353,8 +5353,8 @@ html {
   .page-container {
     width: min(
       900px,
-      calc(100vw - 8px),
-      calc((100dvh - 180px) / 1.40)
+      calc(100vw - 16px),
+      calc((100dvh - 180px) / 1.53)
     ) !important;
 
     max-width: 100% !important;
