@@ -5341,7 +5341,7 @@ html {
   }
 }
 /* ==========================================
-   TABLET — TAMPILAN MUSHAF SEPERTI HP
+   TABLET — MUSHAF RESPONSIVE
 ========================================== */
 @media (min-width: 601px) and (max-width: 1100px) {
 
@@ -5357,14 +5357,19 @@ html {
       calc((100dvh - 180px) / 1.70)
     ) !important;
 
-    height: auto !important;
+    max-width: 100% !important;
     flex: 0 0 auto !important;
-    max-height: none !important;
+
+    /* Tinggi dikelola JavaScript renderPage() */
+    /* Jangan tambahkan height di sini */
   }
 
-  #mushaf,
+  #mushaf {
+    width: 100%;
+  }
+
   #surahHeaders {
-    width: 100% !important;
+    width: 100%;
   }
 
   .page-navigation {
