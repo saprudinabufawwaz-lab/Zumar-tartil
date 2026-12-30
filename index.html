@@ -4,7 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uji Mushaf - Az Zumar</title>
+  <title>Zumar Smart Tartil</title>
+
+<meta name="theme-color" content="#087c83">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="default">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./zst-icon.svg" type="image/svg+xml">
   <link
   href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
   rel="stylesheet"
@@ -6042,6 +6051,24 @@ initialize().catch(error => {
   console.error(error);
   status.textContent = "Gagal memuat Mushaf: " + error.message;
 });
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .then(registration => {
+        console.log(
+          "ZST PWA aktif:",
+          registration.scope
+        );
+      })
+      .catch(error => {
+        console.error(
+          "Gagal mengaktifkan PWA:",
+          error
+        );
+      });
+  });
+}
 </script>
 </body>
 </html>
