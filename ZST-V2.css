@@ -5376,3 +5376,128 @@ html {
     display: none !important;
   }
 }
+
+/* =====================================================
+   TOOLBAR ATAS MUSHAF + RUANG CANVAS RESPONSIF
+   ===================================================== */
+.reader {
+  gap: 0;
+}
+
+.mushaf-top-toolbar {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  align-items: center;
+  width: min(100%, 760px);
+  min-height: 54px;
+  flex: 0 0 54px;
+  margin: 0 auto 6px;
+  padding: 0 4px;
+  color: #183b4a;
+}
+
+.top-toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 14px;
+  color: #176f78;
+  background: rgba(255,255,255,.78);
+  box-shadow: 0 3px 10px rgba(0,55,65,.10),
+              inset 0 1px 0 rgba(255,255,255,.9);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.top-toolbar-btn:active {
+  transform: scale(.96);
+}
+
+.top-toolbar-surah {
+  min-width: 0;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.top-toolbar-surah-name {
+  display: block;
+  overflow: hidden;
+  color: #153b48;
+  font-size: clamp(15px, 2.2vw, 19px);
+  font-weight: 800;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Canvas mengikuti ruang layar, dengan rasio tinggi 1.70 yang
+   digunakan renderPage() agar layout QVP tidak berubah bentuk. */
+.page-container {
+  width: min(760px, calc(100vw - 24px), calc((100dvh - 145px) / 1.70));
+  max-width: 100%;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 900px) {
+  .reader {
+    min-height: 100dvh;
+    padding: 5px 8px 0;
+  }
+
+  .mushaf-top-toolbar {
+    width: 100%;
+    min-height: 50px;
+    flex-basis: 50px;
+    margin-bottom: 4px;
+  }
+
+  .top-toolbar-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+
+  .page-container {
+    width: min(calc(100vw - 16px), calc((100dvh - 132px) / 1.70)) !important;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .reader {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .mushaf-top-toolbar {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .page-container {
+    width: min(100vw, calc((100dvh - 132px) / 1.70)) !important;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 900px) {
+  .mushaf-top-toolbar {
+    min-height: 44px;
+    flex-basis: 44px;
+    margin-bottom: 2px;
+  }
+
+  .top-toolbar-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .page-container {
+    width: min(calc(100vw - 12px), calc((100dvh - 112px) / 1.70)) !important;
+  }
+}
