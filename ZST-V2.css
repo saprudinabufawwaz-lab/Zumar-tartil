@@ -5501,3 +5501,13 @@ html {
     width: min(calc(100vw - 12px), calc((100dvh - 112px) / 1.70)) !important;
   }
 }
+/* =====================================================
+   FINAL POSITION — FLOATING BUTTON DAN SELURUH IKONNYA
+   Sejajar dengan sisi bawah toolbar Mushaf dan Audio
+   ===================================================== */
+
+@media (max-width: 900px) {
+  #floatingMenuBtn {
+    bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+  }
+}
