@@ -5354,7 +5354,7 @@ html {
     width: min(
       760px,
       calc(100vw - 32px),
-      calc((100dvh - 180px) / 1.70)
+      calc((100dvh - 180px) / 1.55)
     ) !important;
 
     max-width: 100% !important;
