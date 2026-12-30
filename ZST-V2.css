@@ -5189,3 +5189,45 @@ html {
 .recitation-floating-icon {
   display: none !important;
 }
+/* =========================================
+   FINAL: IKON MUROJAAH SAAT REKAMAN
+========================================= */
+
+/* Belum merekam: mikrofon tampil */
+#floatingMenuBtn.recitation-mode:not(.recording):not(.menu-open)
+#recitationMicIcon {
+  display: block !important;
+}
+
+#floatingMenuBtn.recitation-mode:not(.recording)
+.recitation-sound-wave {
+  display: none !important;
+}
+
+/* Sedang merekam: mikrofon hilang, sound wave tampil */
+#floatingMenuBtn.recitation-mode.recording:not(.menu-open)
+#recitationMicIcon {
+  display: none !important;
+}
+
+#floatingMenuBtn.recitation-mode.recording
+.recitation-sound-wave {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+#floatingMenuBtn.recitation-mode.recording
+.recitation-sound-wave span {
+  animation: recitationWave 0.8s ease-in-out infinite alternate !important;
+}
+
+/* Menu terbuka: tetap prioritaskan X */
+#floatingMenuBtn.menu-open #floatingMenuIcon {
+  display: flex !important;
+}
+
+#floatingMenuBtn.menu-open .recitation-floating-icon,
+#floatingMenuBtn.menu-open .recitation-sound-wave {
+  display: none !important;
+}
