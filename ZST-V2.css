@@ -5301,20 +5301,33 @@ html {
   display: none !important;
 }
 
-/* Spinner loading */
-#floatingMenuBtn.recitation-mode.loading::after {
-  content: "";
+/* LOADING AKTIVASI MIKROFON */
+#floatingMenuBtn .mic-loading-spinner {
+  display: none;
   position: absolute;
-  width: 25px;
-  height: 25px;
-  border: 3px solid rgba(255, 255, 255, 0.25);
-  border-top-color: #ffffff;
-  border-right-color: #ffffff;
+  width: 27px;
+  height: 27px;
+  border: 3px solid rgba(255,255,255,.25);
+  border-top-color: #fff;
+  border-right-color: #fff;
   border-radius: 50%;
-  animation: micLoadingSpin 0.75s linear infinite;
+  box-sizing: border-box;
+  animation: micSpinnerRotate .7s linear infinite;
+  z-index: 20;
+  pointer-events: none;
 }
 
-@keyframes micLoadingSpin {
+#floatingMenuBtn.recitation-mode.loading .mic-loading-spinner {
+  display: block !important;
+}
+
+#floatingMenuBtn.recitation-mode.loading #recitationMicIcon,
+#floatingMenuBtn.recitation-mode.loading #recitationStopIcon,
+#floatingMenuBtn.recitation-mode.loading .recitation-sound-wave {
+  display: none !important;
+}
+
+@keyframes micSpinnerRotate {
   to {
     transform: rotate(360deg);
   }
