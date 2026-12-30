@@ -3003,6 +3003,7 @@ async function startRecitationRecording() {
   // Reset seluruh state sesi agar posisi terakhir dari sesi sebelumnya
   // tidak menahan kata pertama pada sesi yang baru dimulai.
   recitationRecording = true;
+  updateFloatingPlaybackIcon();
   tilawaDebugEvents = [];
   tilawaCheckerEvents = [];
   recitationSeconds = 0;
@@ -3368,6 +3369,7 @@ async function stopRecitationRecording() {
   if (!recitationRecording) return;
 
   recitationRecording = false;
+  updateFloatingPlaybackIcon();
 
   clearInterval(recitationTimerInterval);
   recitationTimerInterval = null;
@@ -3679,19 +3681,30 @@ function updateFloatingPlaybackIcon() {
   if (recitationModeActive) {
     floatingMenuBtn.classList.remove("orbit-active");
     floatingMenuBtn.classList.add("recitation-mode");
+
+    floatingMenuBtn.classList.toggle(
+      "recording",
+      recitationRecording
+    );
+
     floatingMenuBtn.setAttribute(
       "aria-label",
-      "Mulai merekam bacaan"
+      recitationRecording
+        ? "Hentikan rekaman"
+        : "Mulai merekam bacaan"
     );
+
     return;
   }
 
-  floatingMenuBtn.classList.remove("recitation-mode");
+  floatingMenuBtn.classList.remove(
+    "recitation-mode",
+    "recording"
+  );
 
   const audioSedangDiputar =
     listeningPlaybackActive && !listeningPaused;
 
-  // Dua orbit hanya bergerak selama audio sedang diputar.
   floatingMenuBtn.classList.toggle(
     "orbit-active",
     audioSedangDiputar
@@ -3699,13 +3712,6 @@ function updateFloatingPlaybackIcon() {
 
   floatingMenuIcon.textContent =
     audioSedangDiputar ? "Ⅱ" : "▶";
-
-  floatingMenuBtn.setAttribute(
-    "aria-label",
-    audioSedangDiputar
-      ? "Jeda audio"
-      : "Putar audio"
-  );
 }
 function toggleListeningPause() {
   if (!listeningPlaybackActive) return;

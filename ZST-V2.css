@@ -2025,6 +2025,41 @@ html[data-theme="lailan"] .recitation-timer {
 #recitationStopIcon {
   display: block;
 }
+/* Ikon mikrofon dan stop */
+.recitation-floating-icon {
+  display: none;
+  width: 34px;
+  height: 34px;
+  color: #fff;
+}
+
+.floating-menu-btn.recitation-mode:not(.recording)
+#recitationMicIcon {
+  display: block;
+}
+
+.floating-menu-btn.recording #recitationStopIcon {
+  display: block;
+  animation: soundWavePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes soundWavePulse {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.75;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgba(255,255,255,.8));
+  }
+}
+
+#recitationMicIcon {
+  transition: opacity .2s ease, transform .2s ease;
+}
 /* =========================================
    DETEKSI KESALAHAN - FULLSCREEN BOTTOM SHEET
 ========================================= */
