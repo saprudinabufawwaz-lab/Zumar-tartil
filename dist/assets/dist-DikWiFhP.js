@@ -1,0 +1,1 @@
+import{t as e}from"./index-MGF89Gkh.js";import"./web-Ct97vSxF.js";import{b as t,t as n}from"./engine-QfakQJsi.js";e((()=>{n()}))();export{t as loadReferenceIndex};
