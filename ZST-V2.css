@@ -180,12 +180,20 @@ body {
     max-width: 480px;
   }
 
-  /* ATURAN: .page-container */
+/* UKURAN MUSHAF PADA TAB TABLET / LAYAR BESAR */
 .page-container {
-    width: min(480px, calc((100dvh - 76px) * 0.707));
-    height: calc(min(480px, calc((100dvh - 76px) * 0.707)) / 0.707);
+    width: min(
+        760px,
+        calc(100vw - 32px),
+        calc((100dvh - 110px) * 0.707)
+    );
+
+    height: auto;
+    aspect-ratio: 0.707 / 1;
+
+    flex: 0 0 auto;
     max-height: none;
-  }
+}
 
   /* ATURAN: .page-navigation */
 .page-navigation {
