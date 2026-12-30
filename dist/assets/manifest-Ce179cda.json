@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Zumar Smart Tartil",
+  "short_name": "ZST",
+  "description": "Aplikasi pembelajaran Al-Qur'an",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#087c83",
+  "theme_color": "#087c83",
+  "icons": [
+    {
+      "src": "./zst-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./zst-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
