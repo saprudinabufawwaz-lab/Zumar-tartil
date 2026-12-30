@@ -5511,3 +5511,31 @@ html {
     bottom: calc(14px + env(safe-area-inset-bottom)) !important;
   }
 }
+/* =====================================================
+   FINAL POSITION — SEMUA TOOLBAR ZUMAR SMART TARTIL
+   Naikkan seluruh kontrol 12px
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  /* 1. Floating Play/Pause beserta seluruh ikon dan orbit */
+  #floatingMenuBtn {
+    bottom: calc(26px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* 2. Toolbar bawah Mushaf */
+  .mushaf-bottom-toolbar {
+    bottom: calc(26px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* 3. Toolbar audio Menyimak */
+  .listening-toolbar.active {
+    bottom: calc(26px + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* 4. Toolbar resume / Putar Ulang / Akhiri Sesi */
+  #listeningToolbar.resume-mode {
+    bottom: calc(26px + env(safe-area-inset-bottom)) !important;
+  }
+
+}
