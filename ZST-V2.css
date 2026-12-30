@@ -5108,3 +5108,26 @@ html {
 #floatingMenuBtn.menu-open #recitationStopIcon {
   display: none !important;
 }
+/* FIX: Pisahkan ikon mikrofon dan stop */
+
+/* Mode Melafalkan, belum merekam */
+.floating-menu-btn.recitation-mode:not(.recording)
+#recitationMicIcon {
+  display: block !important;
+}
+
+.floating-menu-btn.recitation-mode:not(.recording)
+#recitationStopIcon {
+  display: none !important;
+}
+
+/* Mode Melafalkan, sedang merekam */
+.floating-menu-btn.recitation-mode.recording
+#recitationMicIcon {
+  display: none !important;
+}
+
+.floating-menu-btn.recitation-mode.recording
+#recitationStopIcon {
+  display: block !important;
+}
