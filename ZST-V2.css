@@ -5131,3 +5131,15 @@ html {
 #recitationStopIcon {
   display: block !important;
 }
+/* FIX: Sembunyikan ikon mikrofon dan stop saat quick menu terbuka */
+#floatingMenuBtn.menu-open #recitationMicIcon,
+#floatingMenuBtn.menu-open #recitationStopIcon {
+  display: none !important;
+}
+
+/* Pastikan tanda X terlihat di atas */
+#floatingMenuBtn.menu-open #floatingMenuIcon {
+  display: flex !important;
+  position: relative;
+  z-index: 10;
+}
