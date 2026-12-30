@@ -1,0 +1,1 @@
+import{t as e}from"./index-m2gi5Skm.js";import"./web-JPKeeLv4.js";import{b as t,t as n}from"./engine-Crf75J4F.js";e((()=>{n()}))();export{t as loadReferenceIndex};
