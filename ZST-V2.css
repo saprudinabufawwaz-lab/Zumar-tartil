@@ -5097,3 +5097,14 @@ html {
   width: 4px;
   flex-shrink: 0;
 }
+/* PRIORITAS IKON SAAT MENU MUSHAF TERBUKA */
+#floatingMenuBtn.menu-open #floatingMenuIcon {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#floatingMenuBtn.menu-open #recitationMicIcon,
+#floatingMenuBtn.menu-open #recitationStopIcon {
+  display: none !important;
+}
