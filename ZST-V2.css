@@ -5158,3 +5158,18 @@ html {
   position: relative !important;
   z-index: 20 !important;
 }
+/* FIX: Ikon X harus menggantikan ikon Murojaah saat menu terbuka */
+#floatingMenuBtn.recitation-mode.menu-open #floatingMenuIcon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 30 !important;
+}
+
+#floatingMenuBtn.recitation-mode.menu-open .recitation-floating-icon,
+#floatingMenuBtn.recitation-mode.menu-open #recitationMicIcon,
+#floatingMenuBtn.recitation-mode.menu-open #recitationStopIcon {
+  display: none !important;
+}
