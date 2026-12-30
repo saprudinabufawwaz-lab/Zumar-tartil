@@ -5286,3 +5286,36 @@ html {
   from { transform: scaleY(0.25); }
   to   { transform: scaleY(1); }
 }
+/* =========================================
+   MUROJAAH - LOADING AKTIVASI MIKROFON
+========================================= */
+
+#floatingMenuBtn.recitation-mode.loading {
+  pointer-events: none;
+}
+
+/* Sembunyikan ikon selama persiapan */
+#floatingMenuBtn.recitation-mode.loading #recitationMicIcon,
+#floatingMenuBtn.recitation-mode.loading #recitationStopIcon,
+#floatingMenuBtn.recitation-mode.loading .recitation-sound-wave {
+  display: none !important;
+}
+
+/* Spinner loading */
+#floatingMenuBtn.recitation-mode.loading::after {
+  content: "";
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-right-color: #ffffff;
+  border-radius: 50%;
+  animation: micLoadingSpin 0.75s linear infinite;
+}
+
+@keyframes micLoadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

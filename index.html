@@ -3005,6 +3005,8 @@ async function startRecitationRecording() {
   // Reset seluruh state sesi agar posisi terakhir dari sesi sebelumnya
   // tidak menahan kata pertama pada sesi yang baru dimulai.
   recitationRecording = true;
+  // Tampilkan loading saat mesin dan mikrofon disiapkan.
+floatingMenuBtn.classList.add("loading");
   updateFloatingPlaybackIcon();
   tilawaDebugEvents = [];
   tilawaCheckerEvents = [];
@@ -3292,7 +3294,10 @@ if (!tilawaWordProcessing) {
     // =================================
     tilawaMic = await tilawaEngine.listen(tilawaSession);
 
-    updateRecitationTimer();
+// Mikrofon sudah aktif, hilangkan loading.
+floatingMenuBtn.classList.remove("loading");
+
+updateRecitationTimer();
 
     document
       .querySelector(".recitation-timer")
@@ -3314,8 +3319,10 @@ if (!tilawaWordProcessing) {
       "Mikrofon aktif. Silakan mulai membaca.";
 
  } catch (error) {
+  
   console.error("Tilawa gagal dijalankan:", error);
-
+floatingMenuBtn.classList.remove("loading");
+floatingMenuBtn.classList.remove("recording");
   recitationRecording = false;
   clearTimeout(tilawaPageSwitchTimer);
 tilawaPageSwitchTimer = null;
