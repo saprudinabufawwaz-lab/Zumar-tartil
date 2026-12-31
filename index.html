@@ -1790,23 +1790,14 @@ async function buildSurahPageIndex() {
 
 
 
-
 function renderSurahHeaders() {
   const container = document.getElementById("surahHeaders");
-  if (!container || !page) return;
-
   container.innerHTML = "";
 
+  if (!page) return;
+
   const headers = page.surahHeadersView();
-  if (!headers?.length) return;
-
-  // Lebar viewport aktual, bukan lebar canvas mushaf
-  const viewportWidth = document.documentElement.clientWidth;
-  const containerRect = container.getBoundingClientRect();
-
-  // Posisi tengah viewport relatif terhadap container
-  const left = (viewportWidth - containerRect.width) / 2
-    - containerRect.left;
+  console.log("DATA HEADER SURAH:", headers);
 
   headers.forEach(header => {
     const image = document.createElement("img");
@@ -1814,30 +1805,15 @@ function renderSurahHeaders() {
     image.src = "/assets/mushaf/surah-header-qalon.svg";
     image.className = "surah-header-auto";
 
-    
-// Ukuran area bingkai sebenarnya di dalam SVG
-const svgWidth = 863.429;
-const svgHeight = 100;
-const slotLeft = 180.8571;
-const slotWidth = 501.4286;
+    const width = container.clientWidth;
+    const height = width * 100 / 863.429;
 
-// Perbesar SVG agar area bingkainya memenuhi viewport
-const scale = viewportWidth / slotWidth;
-const width = svgWidth * scale;
-const height = svgHeight * scale;
+    const titleCenterY = (header.titleY0 + header.titleY1) / 2;
 
-// Geser SVG agar batas kiri area bingkai tepat di sisi layar
-const imageLeft = -slotLeft * scale;
-
-const titleCenterY = (header.titleY0 + header.titleY1) / 2;
-
-image.style.left = `${imageLeft}px`;
-image.style.top =
-  `${titleCenterY * scale - (50.1429 / 100) * height}px`;
-
-image.style.width = `${width}px`;
-image.style.height = `${height}px`;
-
+    image.style.left = "0px";
+    image.style.top = `${titleCenterY - (50.1429 / 100) * height}px`;
+    image.style.width = `${width}px`;
+    image.style.height = `${height}px`;
 
     container.appendChild(image);
   });
