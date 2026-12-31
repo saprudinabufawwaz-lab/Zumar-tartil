@@ -3893,32 +3893,42 @@ floatingMenuBtn.addEventListener("pointerleave", cancelLongPress);
 floatingMenuBtn.addEventListener("pointercancel", cancelLongPress);
 
 
+
 floatingMenuBtn.addEventListener("click", () => {
   if (suppressNextClick) {
     suppressNextClick = false;
     return;
   }
 
+  // Jika menu sedang terbuka, tutup menu.
   if (menuOpen) {
     closeQuickMenu();
     return;
   }
-if (recitationModeActive) {
 
-  // Jika sedang merekam, klik untuk menghentikan.
-  if (recitationRecording) {
-    stopRecitationRecording();
+  // MODE MUROJAAH
+  if (recitationModeActive) {
+    if (recitationRecording) {
+      stopRecitationRecording();
+      return;
+    }
+
+    openRecitationErrorsSheet();
     return;
   }
 
-  // Jika belum merekam, tampilkan informasi Murojaah.
-  openRecitationErrorsSheet();
-  return;
-}
+  // MODE MENYIMAK: jika audio sedang aktif,
+  // klik tombol untuk jeda atau melanjutkan.
   if (listeningPlaybackActive) {
     toggleListeningPause();
+    return;
   }
+
+  // BELUM ADA SESI:
+  // Buka pengaturan Menyimak.
+  openListeningSettings();
 });
+
 floatingMenuBtn.addEventListener("contextmenu", event => {
   event.preventDefault();
 });
