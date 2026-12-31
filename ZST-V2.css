@@ -5886,5 +5886,5 @@ body {
 }
 /* Geser sedikit ke kiri hanya teks Surah terpilih */
 #murojaahSurahPicker .murojaah-wheel-item.selected span {
-  translate: -5px 0 !important;
+  translate: -10px 0 !important;
 }
