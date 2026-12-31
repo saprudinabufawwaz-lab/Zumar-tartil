@@ -5888,3 +5888,18 @@ body {
 #murojaahSurahPicker .murojaah-wheel-item.selected span {
   translate: -10px 0 !important;
 }
+/* Ikon menu floating: turquoise dan lebih kecil */
+#quickMenu .quick-icon {
+  width: 34px !important;
+  height: 34px !important;
+  color: #278D91 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#quickMenu .quick-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: #278D91 !important;
+}
