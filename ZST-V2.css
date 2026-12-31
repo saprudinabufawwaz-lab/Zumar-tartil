@@ -5778,3 +5778,62 @@ body {
 .reader {
   background: #E5E7EB !important;
 }
+
+/* =====================================================
+   SOFT PRESS EFFECT — TOOLBAR ATAS & BAWAH
+===================================================== */
+
+/* Transisi halus untuk tombol toolbar atas dan bawah */
+.mushaf-top-toolbar button,
+.mushaf-bottom-toolbar button {
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    filter 150ms ease !important;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Efek saat tombol ditekan */
+.mushaf-top-toolbar button:active,
+.mushaf-bottom-toolbar button:active {
+  transform: scale(0.93) !important;
+  filter: brightness(0.94);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Tombol floating Play */
+#floatingMenuBtn {
+  transition:
+    filter 150ms ease,
+    box-shadow 150ms ease !important;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+#floatingMenuBtn:active {
+  filter: brightness(0.90) saturate(0.90);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.16),
+    0 2px 5px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Aksesibilitas keyboard */
+.mushaf-top-toolbar button:focus-visible,
+.mushaf-bottom-toolbar button:focus-visible,
+#floatingMenuBtn:focus-visible {
+  outline: 2px solid #278D91;
+  outline-offset: 3px;
+}
+
+/* Hormati pengaturan pengurangan animasi perangkat */
+@media (prefers-reduced-motion: reduce) {
+  .mushaf-top-toolbar button,
+  .mushaf-bottom-toolbar button,
+  #floatingMenuBtn {
+    transition: none !important;
+  }
+}
