@@ -5886,11 +5886,11 @@ body {
 }
 /* Geser sedikit ke kiri hanya teks Surah terpilih */
 #murojaahSurahPicker .murojaah-wheel-item.selected span {
-  translate: -22px 0 !important;
+  translate: -26px 0 !important;
 }
 /* GESER KHUSUS SVG ARAB SURAH TERPILIH */
 #murojaahSurahPicker .murojaah-wheel-item.selected img {
-  translate: -22px 0 !important;
+  translate: -28px 0 !important;
 }
 /* Ikon menu floating: turquoise dan lebih kecil */
 #quickMenu .quick-icon {
