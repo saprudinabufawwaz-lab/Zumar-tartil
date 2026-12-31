@@ -5956,3 +5956,120 @@ body {
     overscroll-behavior: none !important;
   }
 }
+/* =========================================
+   TARGET AYAT MUROJAAH — SIMPLE PREMIUM
+   ========================================= */
+.murojaah-target-range {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 760px);
+  box-sizing: border-box;
+  margin: 14px auto 4px;
+  padding: 15px 16px;
+  border: 1px solid rgba(46, 170, 157, .22);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .76);
+  box-shadow: 0 8px 24px rgba(24, 75, 83, .07);
+  backdrop-filter: blur(12px);
+}
+.murojaah-target-range[hidden] { display: none !important; }
+.murojaah-target-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+.murojaah-target-kicker {
+  color: #218f86;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.murojaah-target-heading strong {
+  color: #173b42;
+  font-size: 15px;
+  font-weight: 800;
+}
+.murojaah-target-heading small {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.murojaah-target-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.murojaah-target-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: #52616f;
+  font-size: 11px;
+  font-weight: 700;
+}
+.murojaah-target-field select {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 12px;
+  border: 1px solid rgba(100, 116, 139, .22);
+  border-radius: 12px;
+  outline: none;
+  background: #f8fbfc;
+  color: #183b43;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+}
+.murojaah-target-field select:focus-visible {
+  border-color: #42bdb0;
+  box-shadow: 0 0 0 3px rgba(66, 189, 176, .15);
+}
+.murojaah-target-summary {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(66, 189, 176, .09);
+  color: #267f78;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: center;
+}
+html[data-theme="lailan"] .murojaah-target-range,
+[data-theme="lailan"] .murojaah-target-range {
+  border-color: rgba(91, 202, 190, .2);
+  background: rgba(24, 37, 48, .88);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+}
+html[data-theme="lailan"] .murojaah-target-heading strong,
+[data-theme="lailan"] .murojaah-target-field,
+[data-theme="lailan"] .murojaah-target-field select,
+[data-theme="lailan"] .murojaah-target-summary,
+[data-theme="lailan"] .murojaah-target-heading small,
+[data-theme="lailan"] .murojaah-target-kicker,
+[data-theme="lailan"] .murojaah-target-field select {
+  color: #e5edf2;
+}
+html[data-theme="lailan"] .murojaah-target-field select,
+[data-theme="lailan"] .murojaah-target-field select {
+  border-color: rgba(148, 163, 184, .24);
+  background: #253746;
+}
+html[data-theme="lailan"] .murojaah-target-summary,
+[data-theme="lailan"] .murojaah-target-summary {
+  background: rgba(66, 189, 176, .13);
+  color: #8de4d8;
+}
+@media (max-width: 600px) {
+  .murojaah-target-range {
+    margin-top: 10px;
+    padding: 13px;
+    border-radius: 15px;
+  }
+  .murojaah-target-fields { gap: 8px; }
+  .murojaah-target-field select {
+    min-height: 41px;
+    padding-inline: 9px;
+  }
+}

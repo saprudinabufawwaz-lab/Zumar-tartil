@@ -353,6 +353,20 @@
 </div>
 
 
+<!-- PANEL ANALISIS DAN HASIL MUROJAAH -->
+<div id="murojaahAnalysisLayer" class="murojaah-feedback-layer" aria-hidden="true">
+  <section class="murojaah-feedback-card" role="dialog" aria-modal="true" aria-labelledby="murojaahFeedbackTitle">
+    <button type="button" id="murojaahFeedbackClose" class="murojaah-feedback-close" aria-label="Tutup">×</button>
+    <div class="murojaah-feedback-mark" id="murojaahFeedbackMark">✦</div>
+    <p class="murojaah-feedback-eyebrow" id="murojaahFeedbackEyebrow">MUROJAAH</p>
+    <h2 id="murojaahFeedbackTitle">Menganalisis bacaan</h2>
+    <p id="murojaahFeedbackText">Tunggu sebentar, hasil latihan sedang disiapkan.</p>
+    <div class="murojaah-feedback-progress" id="murojaahFeedbackProgress"><span></span></div>
+    <div class="murojaah-result-stats" id="murojaahResultStats" hidden></div>
+    <button type="button" id="murojaahFeedbackDone" class="murojaah-feedback-done" hidden>Kembali ke Mushaf</button>
+  </section>
+</div>
+
 <!-- TOOLBAR MENYIMAK -->
 <div id="listeningToolbar" class="listening-toolbar">
 
@@ -652,6 +666,26 @@
   </div>
 
 </div>
+
+    <section class="murojaah-target-range" id="murojaahTargetRange" aria-label="Rentang ayat target">
+      <div class="murojaah-target-heading">
+        <span class="murojaah-target-kicker">TARGET BACAAN</span>
+        <strong>Tentukan rentang ayat</strong>
+        <small>Pilih ayat awal dan ayat akhir yang ingin diulang.</small>
+      </div>
+      <div class="murojaah-target-fields">
+        <label class="murojaah-target-field">
+          <span>Ayat dari</span>
+          <select id="murojaahTargetFrom" aria-label="Ayat mulai"></select>
+        </label>
+        <label class="murojaah-target-field">
+          <span>Ayat sampai</span>
+          <select id="murojaahTargetTo" aria-label="Ayat selesai"></select>
+        </label>
+      </div>
+      <div class="murojaah-target-summary" id="murojaahTargetSummary">Target 1–7 · 7 ayat</div>
+    </section>
+
     <div
   class="murojaah-selected-info"
   id="confirmMurojaahSurah"
@@ -1553,7 +1587,9 @@ function applyMurojaahTargetMask() {
 
     if (restrictTarget && target.mode === "surah") {
       isTargetWord =
-        Number(word.surah) === Number(target.surah);
+        Number(word.surah) === Number(target.surah) &&
+        Number(word.ayah) >= Number(target.fromAyah || 1) &&
+        Number(word.ayah) <= Number(target.toAyah || 286);
     }
 
     if (restrictTarget && target.mode === "juz") {
@@ -2202,6 +2238,60 @@ let recitationModeActive = false;
 let recitationRecording = false;
 let tilawaAudioEvidence = [];
 let recitationSeconds = 0;
+let murojaahResultDismissed = false;
+
+const murojaahAnalysisLayer = document.getElementById("murojaahAnalysisLayer");
+const murojaahFeedbackClose = document.getElementById("murojaahFeedbackClose");
+const murojaahFeedbackDone = document.getElementById("murojaahFeedbackDone");
+
+function showMurojaahAnalysis() {
+  if (!murojaahAnalysisLayer) return;
+  murojaahResultDismissed = false;
+  document.getElementById("murojaahFeedbackEyebrow").textContent = "MOHON TUNGGU";
+  document.getElementById("murojaahFeedbackTitle").textContent = "Menganalisis bacaan";
+  document.getElementById("murojaahFeedbackText").textContent = "Tilawa sedang merapikan hasil pengenalan dan pemeriksaan bacaan.";
+  document.getElementById("murojaahFeedbackMark").textContent = "✦";
+  document.getElementById("murojaahFeedbackProgress").hidden = false;
+  document.getElementById("murojaahResultStats").hidden = true;
+  murojaahFeedbackDone.hidden = true;
+  murojaahFeedbackClose.hidden = false;
+  murojaahAnalysisLayer.classList.add("active", "is-processing");
+  murojaahAnalysisLayer.setAttribute("aria-hidden", "false");
+}
+
+function showMurojaahResult() {
+  if (!murojaahAnalysisLayer || murojaahResultDismissed) return;
+  const words = murojaahReadWords.size;
+  const points = murojaahTotalPoints;
+  const mistakes = tilawaMistakes.length;
+  document.getElementById("murojaahFeedbackEyebrow").textContent = "SESI SELESAI";
+  document.getElementById("murojaahFeedbackTitle").textContent = "Alhamdulillah, latihan selesai";
+  document.getElementById("murojaahFeedbackText").textContent = "Terus jaga hafalanmu. Setiap pengulangan adalah kemajuan.";
+  document.getElementById("murojaahFeedbackMark").textContent = "✓";
+  document.getElementById("murojaahFeedbackProgress").hidden = true;
+  const stats = document.getElementById("murojaahResultStats");
+  stats.innerHTML = `<div><strong>${words}</strong><span>Kata terbaca</span></div><div><strong>${mistakes}</strong><span>Catatan Tilawa</span></div><div><strong>${points}</strong><span>Total poin</span></div>`;
+  stats.hidden = false;
+  murojaahFeedbackClose.hidden = false;
+  murojaahFeedbackDone.hidden = false;
+  murojaahAnalysisLayer.classList.remove("is-processing");
+}
+
+function closeMurojaahFeedback() {
+  if (!murojaahAnalysisLayer) return;
+  murojaahAnalysisLayer.classList.remove("active", "is-processing");
+  murojaahAnalysisLayer.setAttribute("aria-hidden", "true");
+}
+
+murojaahFeedbackClose?.addEventListener("click", () => {
+  if (murojaahAnalysisLayer?.classList.contains("is-processing")) {
+    if (!window.confirm("Tutup tampilan proses analisis? Pemeriksaan tetap dilanjutkan di latar belakang.")) return;
+    murojaahResultDismissed = true;
+  }
+  closeMurojaahFeedback();
+});
+murojaahFeedbackDone?.addEventListener("click", closeMurojaahFeedback);
+
 let recitationTimerInterval = null;
 let recitationStream = null;
 // Tilawa Speech Recognition
@@ -2995,6 +3085,11 @@ if (page?.words?.length) {
     position.ayah === lastTargetWord.ayah &&
     position.word === lastTargetWord.word;
 
+  const activeMurojaahTarget = window.selectedMurojaahTarget;
+  const isFinalTargetAyah = activeMurojaahTarget &&
+    Number(position.surah) === Number(activeMurojaahTarget.surah) &&
+    Number(position.ayah) === Number(activeMurojaahTarget.toAyah);
+
   if (
     isLastWord &&
     isPageReadingComplete &&
@@ -3012,6 +3107,12 @@ if (page?.words?.length) {
       }
 
       tilawaPageSwitchTimer = null;
+
+      // Target selesai: hentikan sesi otomatis setelah jeda 1,5 detik.
+      if (isFinalTargetAyah) {
+        await stopRecitationRecording();
+        return;
+      }
 
       // ======================================
       // TAMBAHKAN POIN HALAMAN
@@ -3044,7 +3145,7 @@ if (!murojaahCompletedPages.has(currentPage)) {
         await loadMushafPage(currentPage + 1);
       }
 
-    }, 3500);
+    }, isFinalTargetAyah ? 1500 : 3500);
   }
 }
       console.log("[Tilawa Position]", {
@@ -3303,8 +3404,8 @@ const selectedSurah =
 window.selectedMurojaahSurah = selectedSurah;
 
 const targetSurah = selectedSurah.number;
-const targetFromAyah = 1;
-const targetToAyah = selectedSurah.ayahs.length;
+const targetFromAyah = Number(window.selectedMurojaahTarget?.fromAyah || 1);
+const targetToAyah = Number(window.selectedMurojaahTarget?.toAyah || selectedSurah.ayahs.length);
 
 console.log("[TILAWA TARGET MEMORIZATION]", {
   surah: targetSurah,
@@ -3527,6 +3628,7 @@ tilawaLastWordKey = null;
 async function stopRecitationRecording() {
   if (!recitationRecording) return;
 
+  showMurojaahAnalysis();
   recitationRecording = false;
   updateFloatingPlaybackIcon();
 
@@ -3824,6 +3926,8 @@ evidenceOutput.textContent = JSON.stringify({
 }
 
 tilawaHighlightHandle = null;
+
+  showMurojaahResult();
 }
 
 function toggleRecitationRecording() {
@@ -5034,6 +5138,42 @@ const murojaahWheel =
 
 let murojaahLocationMode = "surah";
 let selectedMurojaahLocationNumber = 1;
+let selectedMurojaahFromAyah = 1;
+let selectedMurojaahToAyah = 7;
+
+const murojaahTargetFromSelect = document.getElementById("murojaahTargetFrom");
+const murojaahTargetToSelect = document.getElementById("murojaahTargetTo");
+const murojaahTargetSummary = document.getElementById("murojaahTargetSummary");
+
+function renderMurojaahTargetRange() {
+  if (!murojaahTargetFromSelect || !murojaahTargetToSelect) return;
+  const surah = window.listeningSurahs?.[selectedMurojaahLocationNumber - 1];
+  const total = surah?.ayahs?.length || 7;
+  selectedMurojaahFromAyah = Math.min(Math.max(1, selectedMurojaahFromAyah), total);
+  selectedMurojaahToAyah = Math.min(Math.max(selectedMurojaahFromAyah, selectedMurojaahToAyah), total);
+  const makeOptions = (value) => Array.from({ length: total }, (_, i) =>
+    `<option value="${i + 1}" ${i + 1 === value ? "selected" : ""}>Ayat ${i + 1}</option>`
+  ).join("");
+  murojaahTargetFromSelect.innerHTML = makeOptions(selectedMurojaahFromAyah);
+  murojaahTargetToSelect.innerHTML = makeOptions(selectedMurojaahToAyah);
+  Array.from(murojaahTargetToSelect.options).forEach(option => {
+    option.disabled = Number(option.value) < selectedMurojaahFromAyah;
+  });
+  if (murojaahTargetSummary) {
+    const count = selectedMurojaahToAyah - selectedMurojaahFromAyah + 1;
+    murojaahTargetSummary.textContent = `Target ayat ${selectedMurojaahFromAyah}–${selectedMurojaahToAyah} · ${count} ayat`;
+  }
+}
+
+murojaahTargetFromSelect?.addEventListener("change", () => {
+  selectedMurojaahFromAyah = Number(murojaahTargetFromSelect.value);
+  if (selectedMurojaahToAyah < selectedMurojaahFromAyah) selectedMurojaahToAyah = selectedMurojaahFromAyah;
+  renderMurojaahTargetRange();
+});
+murojaahTargetToSelect?.addEventListener("change", () => {
+  selectedMurojaahToAyah = Math.max(selectedMurojaahFromAyah, Number(murojaahTargetToSelect.value));
+  renderMurojaahTargetRange();
+});
 
 let murojaahPointerId = null;
 let murojaahLastPointerY = 0;
@@ -5234,8 +5374,12 @@ function selectMurojaahLocation(number) {
   if (!items.some(item => item.number === number)) return;
 
   selectedMurojaahLocationNumber = number;
+  selectedMurojaahFromAyah = 1;
+  const selectedSurah = window.listeningSurahs?.[number - 1];
+  selectedMurojaahToAyah = selectedSurah?.ayahs?.length || 7;
 
   renderMurojaahSurahWheel();
+  renderMurojaahTargetRange();
 }
 
 function updateMurojaahSelectedInfo() {
@@ -5298,6 +5442,10 @@ document.querySelectorAll(".murojaah-location-tab")
 
       murojaahLocationMode = mode;
       selectedMurojaahLocationNumber = 1;
+      const rangePanel = document.getElementById("murojaahTargetRange");
+      if (rangePanel) rangePanel.hidden = mode !== "surah";
+      selectedMurojaahFromAyah = 1;
+      selectedMurojaahToAyah = window.listeningSurahs[0]?.ayahs?.length || 7;
 
       document.querySelectorAll(".murojaah-location-tab")
         .forEach(tab => {
@@ -5309,6 +5457,7 @@ document.querySelectorAll(".murojaah-location-tab")
         });
 
       renderMurojaahSurahWheel();
+      renderMurojaahTargetRange();
     });
   });
 
@@ -5446,6 +5595,10 @@ async function openMurojaahSurahPicker() {
 
   murojaahLocationMode = "surah";
   selectedMurojaahLocationNumber = 1;
+  const targetRangePanel = document.getElementById("murojaahTargetRange");
+  if (targetRangePanel) targetRangePanel.hidden = false;
+  selectedMurojaahFromAyah = 1;
+  selectedMurojaahToAyah = window.listeningSurahs[0]?.ayahs?.length || 7;
 
   document.querySelectorAll(".murojaah-location-tab")
     .forEach(tab => {
@@ -5467,6 +5620,7 @@ async function openMurojaahSurahPicker() {
 
   requestAnimationFrame(() => {
     renderMurojaahSurahWheel();
+    renderMurojaahTargetRange();
   });
 }
 
@@ -5643,20 +5797,34 @@ document.getElementById("confirmMurojaahSurah")
       return;
     }
 
+    const targetFrom = murojaahLocationMode === "surah" ? selectedMurojaahFromAyah : selected.ayahNumber;
+    const targetTo = murojaahLocationMode === "surah" ? selectedMurojaahToAyah : surah.ayahs.length;
+    const targetStartAyah = window.listeningAyahs.find(ayah =>
+      ayah.surahNumber === selected.surahNumber && ayah.ayahNumber === targetFrom
+    ) || targetAyah;
+
     window.selectedMurojaahLocation = {
       mode: murojaahLocationMode,
       number: selected.number,
       surah: selected.surahNumber,
-      ayah: selected.ayahNumber
+      ayah: selected.ayahNumber,
+      fromAyah: targetFrom,
+      toAyah: targetTo
     };
 
+    window.selectedMurojaahTarget = {
+      surah: selected.surahNumber,
+      fromAyah: targetFrom,
+      toAyah: targetTo
+    };
     window.selectedMurojaahSurah = surah;
 
     closeMurojaahSurahPicker();
 
     // Buka halaman awal target.
-    await loadMushafPage(targetAyah.page);
+    await loadMushafPage(targetStartAyah.page);
 
+    window.murojaahModeActive = true;
     applyMurojaahTargetMask();
     renderPage();
 
@@ -5706,43 +5874,19 @@ document.querySelectorAll(".quick-action").forEach(button => {
 
 
 if (action === "melafalkan") {
-  // Matikan pemutaran Menyimak.
+  // Pilih target terlebih dahulu sebelum Mushaf masuk ke mode Murojaah.
   recitationModeActive = false;
-  window.murojaahModeActive = true;
+  window.murojaahModeActive = false;
 
-  if (listeningPlaybackActive) {
-    stopListeningPlayback();
-  }
-
+  if (listeningPlaybackActive) stopListeningPlayback();
   listeningPlaybackActive = false;
   listeningPaused = false;
-
   hideListeningToolbar();
-
-  document.getElementById("listeningToolbar")
-    ?.classList.remove("resume-mode");
-
+  document.getElementById("listeningToolbar")?.classList.remove("resume-mode");
   listeningOverlay.classList.remove("active");
 
-  // Aktifkan mode Murojaah langsung pada Mushaf.
-  recitationModeActive = true;
-
-  document
-    .querySelector(".mushaf-bottom-toolbar")
-    ?.classList.add("recitation-active");
-
-  document
-    .getElementById("recitationToolbar")
-    ?.classList.add("active");
-
-  // Terapkan tampilan dan penanda mode Murojaah.
-  applyMurojaahTargetMask();
-  renderPage();
-
-  status.textContent = "Mode Murojaah aktif.";
-
   closeQuickMenu();
-  updateFloatingPlaybackIcon();
+  openMurojaahSurahPicker();
   return;
 }
 
