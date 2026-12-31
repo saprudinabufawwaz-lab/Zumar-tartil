@@ -5751,3 +5751,16 @@ body {
   left: 50% !important;
   transform: translateX(-50%) !important;
 }
+
+/* =========================================
+   BACKGROUND APLIKASI — ABU-ABU
+========================================= */
+
+html,
+body {
+  background: #E5E7EB !important;
+}
+
+.reader {
+  background: #E5E7EB !important;
+}
