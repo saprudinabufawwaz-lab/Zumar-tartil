@@ -5743,3 +5743,11 @@ body {
   }
 
 }
+/* =====================================
+   POSISI TENGAH BINGKAI HEADER SURAH
+===================================== */
+
+#surahHeaders .surah-header-auto {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
