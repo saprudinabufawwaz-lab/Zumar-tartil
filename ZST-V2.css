@@ -5888,6 +5888,10 @@ body {
 #murojaahSurahPicker .murojaah-wheel-item.selected span {
   translate: -12px 0 !important;
 }
+/* Geser tulisan Arab Surah terpilih ke kiri */
+#murojaahSurahPicker .murojaah-wheel-item.selected .arabic {
+  translate: -8px 0 !important;
+}
 /* Ikon menu floating: turquoise dan lebih kecil */
 #quickMenu .quick-icon {
   width: 34px !important;
@@ -5902,4 +5906,56 @@ body {
   width: 18px !important;
   height: 18px !important;
   stroke: #278D91 !important;
+}
+/* ==========================================
+   TOOLBAR TETAP + KONTROL SCROLL
+   ========================================== */
+
+/* Toolbar atas dan bawah tetap pada layar */
+@media (max-width: 900px) {
+
+  .mushaf-top-toolbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    z-index: 2000 !important;
+    background: #E5E7EB !important;
+  }
+
+  .mushaf-bottom-toolbar {
+    position: fixed !important;
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+    z-index: 2000 !important;
+  }
+
+  /* Sisakan ruang agar mushaf tidak tertutup toolbar */
+  .reader {
+    padding-top: 54px !important;
+    padding-bottom: 78px !important;
+  }
+}
+
+/* KHUSUS HP: halaman tidak dapat digulir */
+@media (max-width: 600px) {
+
+  html,
+  body {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+
+  .reader {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
 }
