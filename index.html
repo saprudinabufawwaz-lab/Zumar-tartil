@@ -5851,17 +5851,25 @@ async function playOneListeningAyah(ayah) {
 
     let finished = false;
 
-    const finish = (error = null) => {
-      if (finished) return;
-      finished = true;
+   
+const finish = (error = null) => {
+  if (finished) return;
+  finished = true;
 
-      listeningAudio.onended = null;
-      listeningAudio.onerror = null;
-      resolveCurrentListeningAyah = null;
+  listeningAudio.onended = null;
+  listeningAudio.onerror = null;
+  resolveCurrentListeningAyah = null;
 
-      if (error) reject(error);
-      else resolve();
-    };
+  // Hapus highlight setelah audio ayat selesai
+  if (page) {
+    page.clearHighlights();
+    renderPage();
+  }
+
+  if (error) reject(error);
+  else resolve();
+};
+
 
     resolveCurrentListeningAyah = () => finish();
 
@@ -6079,34 +6087,74 @@ function stopListeningPlayback() {
   status.textContent = "Audio dihentikan.";
 }
 
+
 document
   .getElementById("endListeningSessionBtn")
-  ?.addEventListener("click", () => {
-    // Hentikan seluruh aktivitas audio
-    stopListeningPlayback();
+  ?.addEventListener("click", async () => {
 
+    // 1. Hentikan seluruh pemutaran audio
     listeningPlaybackActive = false;
     listeningPaused = false;
     listeningJumpTo = null;
 
-    // Matikan mode Menyimak
-    recitationModeActive = false;
+    listeningAudio.pause();
+    listeningAudio.currentTime = 0;
 
-    // Tutup toolbar dan overlay Menyimak
+    listeningAudio.onended = null;
+    listeningAudio.onerror = null;
+
+    if (resolveCurrentListeningAyah) {
+      resolveCurrentListeningAyah();
+      resolveCurrentListeningAyah = null;
+    }
+
+    // 2. Reset posisi pemutaran
+    resumeListeningAyah = null;
+    currentListeningAyah = 0;
+    listeningAyahIndex = 0;
+
+    // 3. Tutup toolbar dan panel Menyimak
     hideListeningToolbar();
 
     document.getElementById("listeningToolbar")
-      ?.classList.remove("resume-mode");
+      ?.classList.remove("active", "resume-mode");
 
     listeningOverlay?.classList.remove("active");
 
+    // 4. Hapus seluruh highlight mushaf
+    if (page) {
+      page.clearHighlights();
+      renderPage();
+    }
+
+    tilawaHighlightHandle = null;
+    tilawaRevealHighlightHandle = null;
+    tilawaRevealLastWordKey = null;
+
+    // 5. Kembalikan mushaf ke halaman awal
+    try {
+      if (pageNumber !== 1) {
+        await loadMushafPage(1, true);
+      } else if (page) {
+        page.clearHighlights();
+        renderPage();
+      }
+    } catch (error) {
+      console.error("Gagal kembali ke halaman awal:", error);
+    }
+
+    // 6. Pastikan highlight bersih setelah halaman dimuat
+    if (page) {
+      page.clearHighlights();
+      renderPage();
+    }
+
+    // 7. Perbarui tombol floating
     updateFloatingPlaybackIcon();
 
     status.textContent = "Sesi Menyimak telah diakhiri.";
-
-    // Navigasi kembali ke halaman awal akan ditambahkan
-    // menggunakan mekanisme navigasi yang sudah ada.
   });
+
 document.getElementById("prevListeningAyah")
   .addEventListener("click", () => {
     jumpListeningAyah(-1);
