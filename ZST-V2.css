@@ -5685,3 +5685,57 @@ body {
   }
 
 }
+/* ==========================================
+   AREA MUSHAF FULL WIDTH
+   TANPA MENGUBAH SKALA TULISAN QVP
+========================================== */
+
+@media (max-width: 900px) {
+
+  /* Area luar memenuhi lebar layar */
+  .page-container {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF !important;
+  }
+
+  /* Canvas tetap memakai lebar render sebelumnya */
+  #mushaf {
+    width: min(
+      calc(100vw - 16px),
+      calc((100dvh - 132px) / 1.70)
+    ) !important;
+
+    max-width: none !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+  }
+
+  /* Header surah mengikuti lebar canvas */
+  #surahHeaders {
+    width: min(
+      calc(100vw - 16px),
+      calc((100dvh - 132px) / 1.70)
+    ) !important;
+
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  #mushaf,
+  #surahHeaders {
+    width: min(
+      100vw,
+      calc((100dvh - 132px) / 1.70)
+    ) !important;
+  }
+
+}
