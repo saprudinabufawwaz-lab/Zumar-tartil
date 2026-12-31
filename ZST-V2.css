@@ -5552,3 +5552,22 @@ body {
 .reader {
   background: #FFFFFF !important;
 }
+/* ==========================================
+   CANVAS MUSHAF — PUTIH BERSIH
+========================================== */
+
+.page-container {
+  background: #FFFFFF !important;
+}
+
+#mushaf {
+  background: #FFFFFF !important;
+}
+
+#surahHeaders {
+  background: transparent !important;
+}
+
+.mushaf-container canvas {
+  background: #FFFFFF !important;
+}
