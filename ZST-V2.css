@@ -5640,3 +5640,48 @@ body {
 
   pointer-events: none;
 }
+/* ==========================================
+   TOOLBAR ATAS MENYATU DENGAN CANVAS MUSHAF
+========================================== */
+
+@media (max-width: 900px) {
+
+  .reader {
+    padding-top: 0 !important;
+  }
+
+  .mushaf-top-toolbar {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+
+    border-radius: 0 !important;
+    box-sizing: border-box;
+  }
+
+  /* Hilangkan jarak antara toolbar dan canvas */
+  .page-container {
+    margin-top: 0 !important;
+  }
+
+}
+
+/* HP portrait */
+@media (max-width: 600px) {
+
+  .reader {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .mushaf-top-toolbar {
+    width: 100vw !important;
+  }
+
+  .page-container {
+    width: min(100vw, calc((100dvh - 132px) / 1.70)) !important;
+  }
+
+}
