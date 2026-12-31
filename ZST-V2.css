@@ -5714,16 +5714,20 @@ body {
     transform: translateX(-50%);
   }
 
-  /* Header surah mengikuti lebar canvas */
-  #surahHeaders {
-    width: min(
-      calc(100vw - 16px),
-      calc((100dvh - 132px) / 1.70)
-    ) !important;
+   #surahHeaders {
+    position: absolute !important;
 
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%);
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    transform: none !important;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2 !important;
   }
 
 }
