@@ -5435,6 +5435,20 @@ html {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Informasi tambahan surah pada toolbar atas */
+.top-toolbar-surah-info {
+  display: block;
+  margin-top: 2px;
+  color: #718087;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .15px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* Canvas mengikuti ruang layar, dengan rasio tinggi 1.70 yang
    digunakan renderPage() agar layout QVP tidak berubah bentuk. */

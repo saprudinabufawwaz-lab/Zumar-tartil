@@ -46,8 +46,9 @@
       </button>
 
       <div class="top-toolbar-surah" aria-live="polite">
-        <span class="top-toolbar-surah-name">Al-Fatihah</span>
-      </div>
+  <span class="top-toolbar-surah-name">Al-Fatihah</span>
+  <span class="top-toolbar-surah-info">Pembukaan · Makkiyah</span>
+</div>
 
       <button type="button" id="topMenuBtn" class="top-toolbar-btn top-toolbar-menu"
         aria-label="Buka menu Mushaf" title="Menu">
@@ -1630,7 +1631,40 @@ saveLastReading(number);
   }
 }
 const LAST_READING_KEY = "zst_last_reading";
+// Metadata surah untuk toolbar atas
+let topSurahMetadataPromise = null;
 
+async function updateTopSurahInfo(surahNumber, element) {
+  try {
+    if (!topSurahMetadataPromise) {
+      topSurahMetadataPromise = fetch(
+        "https://api.quran.com/api/v4/chapters?language=id"
+      ).then(response => {
+        if (!response.ok) {
+          throw new Error("Gagal mengambil metadata surah");
+        }
+        return response.json();
+      });
+    }
+
+    const result = await topSurahMetadataPromise;
+    const surah = result.chapters?.find(
+      item => item.id === surahNumber
+    );
+
+    if (!surah || !element.isConnected) return;
+
+    const arti = surah.translated_name?.name || "";
+    const wahyu = surah.revelation_place === "makkah"
+      ? "Makkiyah"
+      : "Madaniyah";
+
+    element.textContent = `${arti} · ${wahyu}`;
+
+  } catch (error) {
+    console.warn("Metadata surah tidak tersedia:", error);
+  }
+}
 
 async function saveLastReading(number) {
   try {
@@ -1665,6 +1699,17 @@ async function saveLastReading(number) {
     if (toolbarName) {
       toolbarName.textContent = surahName;
     }
+    // Perbarui arti dan klasifikasi surah
+const topToolbarInfo = document.querySelector(
+  ".top-toolbar-surah-info"
+);
+
+if (topToolbarInfo) {
+  updateTopSurahInfo(
+    firstAyah.surah.number,
+    topToolbarInfo
+  );
+}
 
     const topToolbarName = document.querySelector(
       ".top-toolbar-surah-name"
