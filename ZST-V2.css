@@ -5571,3 +5571,42 @@ body {
 .mushaf-container canvas {
   background: #FFFFFF !important;
 }
+/* ==========================================
+   TOOLBAR ATAS — BACKGROUND ABU-ABU
+========================================== */
+
+.mushaf-top-toolbar {
+  width: 100% !important;
+  max-width: 100% !important;
+
+  min-height: 58px;
+  flex-basis: 58px;
+
+  margin: 0 0 8px !important;
+  padding: 0 12px !important;
+
+  background: #E5E7EB !important;
+
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  box-sizing: border-box;
+}
+
+.mushaf-top-toolbar .top-toolbar-btn {
+  background: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.08) !important;
+}
+
+.mushaf-top-toolbar .top-toolbar-surah-name {
+  color: #263B46 !important;
+}
+
+@media (max-width: 900px) {
+  .mushaf-top-toolbar {
+    min-height: 54px;
+    flex-basis: 54px;
+  }
+}
