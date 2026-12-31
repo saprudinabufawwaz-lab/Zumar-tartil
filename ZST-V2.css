@@ -5610,3 +5610,33 @@ body {
     flex-basis: 54px;
   }
 }
+/* ==========================================
+   PERBAIKAN LAPISAN HEADER SURAH QALON
+========================================== */
+
+#mushaf {
+  position: absolute;
+  z-index: 1;
+}
+
+#surahHeaders {
+  position: absolute;
+  inset: 0;
+  z-index: 2 !important;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#surahHeaders .surah-header-auto {
+  position: absolute;
+  display: block;
+
+  max-width: none;
+  object-fit: fill;
+
+  pointer-events: none;
+}
