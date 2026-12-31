@@ -1790,14 +1790,23 @@ async function buildSurahPageIndex() {
 
 
 
+
 function renderSurahHeaders() {
   const container = document.getElementById("surahHeaders");
+  if (!container || !page) return;
+
   container.innerHTML = "";
 
-  if (!page) return;
-
   const headers = page.surahHeadersView();
-  console.log("DATA HEADER SURAH:", headers);
+  if (!headers?.length) return;
+
+  // Lebar viewport aktual, bukan lebar canvas mushaf
+  const viewportWidth = document.documentElement.clientWidth;
+  const containerRect = container.getBoundingClientRect();
+
+  // Posisi tengah viewport relatif terhadap container
+  const left = (viewportWidth - containerRect.width) / 2
+    - containerRect.left;
 
   headers.forEach(header => {
     const image = document.createElement("img");
@@ -1805,19 +1814,22 @@ function renderSurahHeaders() {
     image.src = "/assets/mushaf/surah-header-qalon.svg";
     image.className = "surah-header-auto";
 
-    const width = container.clientWidth;
+    const width = viewportWidth;
     const height = width * 100 / 863.429;
 
     const titleCenterY = (header.titleY0 + header.titleY1) / 2;
 
-    image.style.left = "0px";
-    image.style.top = `${titleCenterY - (50.1429 / 100) * height}px`;
+    image.style.left = `${left}px`;
+    image.style.top =
+      `${titleCenterY - (50.1429 / 100) * height}px`;
+
     image.style.width = `${width}px`;
     image.style.height = `${height}px`;
 
     container.appendChild(image);
   });
 }
+
 function renderPage() {
   if (!page) return;
 
