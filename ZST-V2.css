@@ -5539,3 +5539,16 @@ html {
   }
 
 }
+/* ==========================================
+   BACKGROUND UTAMA — PUTIH BERSIH
+   ZUMAR SMART TARTIL
+========================================== */
+
+html,
+body {
+  background: #FFFFFF !important;
+}
+
+.reader {
+  background: #FFFFFF !important;
+}
