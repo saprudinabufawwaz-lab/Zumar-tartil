@@ -3315,6 +3315,13 @@ console.log("[TILAWA TARGET MEMORIZATION]", {
 if (!targetSurah || !targetToAyah) {
   throw new Error("Data surah untuk target Memorization tidak valid.");
 }
+// Warnai kata pertama Surah target dengan warna hijau
+colorQuranWordByPosition(
+  targetSurah,
+  1,
+  1,
+  INK_COLORS.active
+);
 tilawaSession = tilawaEngine.startMemorization(
   {
     surah: targetSurah,
