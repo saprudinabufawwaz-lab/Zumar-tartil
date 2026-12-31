@@ -5890,7 +5890,7 @@ body {
 }
 /* Geser tulisan Arab Surah terpilih ke kiri */
 #murojaahSurahPicker .murojaah-wheel-item.selected .arabic {
-  translate: -8px 0 !important;
+  translate: -12px 0 !important;
 }
 /* Ikon menu floating: turquoise dan lebih kecil */
 #quickMenu .quick-icon {
@@ -5911,7 +5911,6 @@ body {
    TOOLBAR TETAP + KONTROL SCROLL
    ========================================== */
 
-/* Toolbar atas dan bawah tetap pada layar */
 @media (max-width: 900px) {
 
   .mushaf-top-toolbar {
@@ -5926,20 +5925,18 @@ body {
     background: #E5E7EB !important;
   }
 
+  /* Pertahankan posisi toolbar bawah dari CSS sebelumnya */
   .mushaf-bottom-toolbar {
-    position: fixed !important;
-    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
     z-index: 2000 !important;
   }
 
-  /* Sisakan ruang agar mushaf tidak tertutup toolbar */
+  /* Ruang hanya untuk toolbar atas */
   .reader {
     padding-top: 54px !important;
-    padding-bottom: 78px !important;
   }
 }
 
-/* KHUSUS HP: halaman tidak dapat digulir */
+/* KHUSUS HP */
 @media (max-width: 600px) {
 
   html,
