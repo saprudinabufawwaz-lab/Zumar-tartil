@@ -1814,17 +1814,30 @@ function renderSurahHeaders() {
     image.src = "/assets/mushaf/surah-header-qalon.svg";
     image.className = "surah-header-auto";
 
-    const width = viewportWidth;
-    const height = width * 100 / 863.429;
+    
+// Ukuran area bingkai sebenarnya di dalam SVG
+const svgWidth = 863.429;
+const svgHeight = 100;
+const slotLeft = 180.8571;
+const slotWidth = 501.4286;
 
-    const titleCenterY = (header.titleY0 + header.titleY1) / 2;
+// Perbesar SVG agar area bingkainya memenuhi viewport
+const scale = viewportWidth / slotWidth;
+const width = svgWidth * scale;
+const height = svgHeight * scale;
 
-    image.style.left = `${left}px`;
-    image.style.top =
-      `${titleCenterY - (50.1429 / 100) * height}px`;
+// Geser SVG agar batas kiri area bingkai tepat di sisi layar
+const imageLeft = -slotLeft * scale;
 
-    image.style.width = `${width}px`;
-    image.style.height = `${height}px`;
+const titleCenterY = (header.titleY0 + header.titleY1) / 2;
+
+image.style.left = `${imageLeft}px`;
+image.style.top =
+  `${titleCenterY * scale - (50.1429 / 100) * height}px`;
+
+image.style.width = `${width}px`;
+image.style.height = `${height}px`;
+
 
     container.appendChild(image);
   });
