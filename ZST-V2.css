@@ -5565,7 +5565,7 @@ body {
 }
 
 #surahHeaders {
-  background: transparent !important;
+  background: none !important;
 }
 
 .mushaf-container canvas {
