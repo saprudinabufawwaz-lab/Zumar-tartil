@@ -5890,7 +5890,7 @@ body {
 }
 /* Geser tulisan Arab Surah terpilih ke kiri */
 #murojaahSurahPicker .murojaah-wheel-item.selected .arabic {
-  translate: -12px 0 !important;
+  translate: -18px 0 !important;
 }
 /* Ikon menu floating: turquoise dan lebih kecil */
 #quickMenu .quick-icon {
