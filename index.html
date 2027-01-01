@@ -591,8 +591,7 @@
     <small class="murojaah-hadith-source">
       HR. Al-Bukhari
     </small>
-  </span>
-</div>
+  </div>
       </div>
 
       <button type="button" id="closeMurojaahPicker" aria-label="Tutup">
@@ -2306,6 +2305,7 @@ let tilawaDebugPanel = null;
 let tilawaCheckerDebug = [];
 let tilawaHighlightHandle = null;
 let tilawaPageSwitchTimer = null;
+let murojaahAutoStopTimer = null;
 let tilawaLastWordKey = null;
 let tilawaInkLastWordKey = null;
 let tilawaInkReadWords = new Set();
@@ -3267,6 +3267,8 @@ floatingMenuBtn.classList.add("loading");
   tilawaInkReadWords.clear();
   clearTimeout(tilawaPageSwitchTimer);
   tilawaPageSwitchTimer = null;
+  clearTimeout(murojaahAutoStopTimer);
+  murojaahAutoStopTimer = null;
   clearTimeout(tilawaWordDisplayTimer);
   tilawaWordDisplayTimer = null;
 
@@ -3419,7 +3421,7 @@ if (!targetSurah || !targetToAyah) {
 // Warnai kata pertama Surah target dengan warna hijau
 colorQuranWordByPosition(
   targetSurah,
-  1,
+  targetFromAyah,
   1,
   INK_COLORS.active
 );
@@ -3490,6 +3492,36 @@ if (!existsOnPage) {
   );
 } else {
         const position = event.observed[0].word;
+
+        // Akhiri sesi tepat setelah kata terakhir ayat akhir target dikenali.
+        // Pemeriksaan ini tidak bergantung pada persentase cakupan halaman QVP.
+        const activeTarget = window.selectedMurojaahTarget;
+        if (
+          recitationRecording &&
+          activeTarget &&
+          Number(position.surah) === Number(activeTarget.surah) &&
+          Number(position.ayah) === Number(activeTarget.toAyah)
+        ) {
+          const finalAyahWords = (page?.words || []).filter(word =>
+            Number(word.surah) === Number(activeTarget.surah) &&
+            Number(word.ayah) === Number(activeTarget.toAyah)
+          );
+          const finalWordNumber = finalAyahWords.reduce(
+            (max, word) => Math.max(max, Number(word.word) || 0), 0
+          );
+
+          if (finalWordNumber > 0 && Number(position.word) === finalWordNumber) {
+            clearTimeout(murojaahAutoStopTimer);
+            murojaahAutoStopTimer = setTimeout(async () => {
+              murojaahAutoStopTimer = null;
+              if (recitationRecording) {
+                status.textContent = "Target bacaan selesai. Menyiapkan hasil murojaah…";
+                await stopRecitationRecording();
+              }
+            }, 1500);
+          }
+        }
+
         // DIAGNOSTIK PROGRES PENGENALAN KATA
 const candidate = event.observed[0];
 console.log("[POSITION SETELAH CHECKER]", JSON.stringify({
@@ -3628,6 +3660,8 @@ tilawaLastWordKey = null;
 async function stopRecitationRecording() {
   if (!recitationRecording) return;
 
+  clearTimeout(murojaahAutoStopTimer);
+  murojaahAutoStopTimer = null;
   showMurojaahAnalysis();
   recitationRecording = false;
   updateFloatingPlaybackIcon();
@@ -5146,6 +5180,8 @@ const murojaahTargetToSelect = document.getElementById("murojaahTargetTo");
 const murojaahTargetSummary = document.getElementById("murojaahTargetSummary");
 
 function renderMurojaahTargetRange() {
+  const targetPanel = document.getElementById("murojaahTargetRange");
+  if (targetPanel) targetPanel.hidden = murojaahLocationMode !== "surah";
   if (!murojaahTargetFromSelect || !murojaahTargetToSelect) return;
   const surah = window.listeningSurahs?.[selectedMurojaahLocationNumber - 1];
   const total = surah?.ayahs?.length || 7;
