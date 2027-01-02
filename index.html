@@ -363,6 +363,7 @@
     <p id="murojaahFeedbackText">Tunggu sebentar, hasil latihan sedang disiapkan.</p>
     <div class="murojaah-feedback-progress" id="murojaahFeedbackProgress"><span></span></div>
     <div class="murojaah-result-stats" id="murojaahResultStats" hidden></div>
+    <section class="murojaah-mistake-details" id="murojaahMistakeDetails" hidden aria-live="polite"></section>
     <button type="button" id="murojaahFeedbackDone" class="murojaah-feedback-done" hidden>Kembali ke Mushaf</button>
   </section>
 </div>
@@ -2238,6 +2239,7 @@ let recitationRecording = false;
 let tilawaAudioEvidence = [];
 let recitationSeconds = 0;
 let murojaahResultDismissed = false;
+let murojaahAnalysisStartedAt = 0;
 
 const murojaahAnalysisLayer = document.getElementById("murojaahAnalysisLayer");
 const murojaahFeedbackClose = document.getElementById("murojaahFeedbackClose");
@@ -2246,31 +2248,217 @@ const murojaahFeedbackDone = document.getElementById("murojaahFeedbackDone");
 function showMurojaahAnalysis() {
   if (!murojaahAnalysisLayer) return;
   murojaahResultDismissed = false;
+  murojaahAnalysisStartedAt = Date.now();
   document.getElementById("murojaahFeedbackEyebrow").textContent = "MOHON TUNGGU";
   document.getElementById("murojaahFeedbackTitle").textContent = "Menganalisis bacaan";
-  document.getElementById("murojaahFeedbackText").textContent = "Tilawa sedang merapikan hasil pengenalan dan pemeriksaan bacaan.";
+  document.getElementById("murojaahFeedbackText").textContent = "Menunggu Tilawa menyelesaikan pemeriksaan, mengumpulkan catatan kesalahan, dan menyusun hasil bacaan.";
   document.getElementById("murojaahFeedbackMark").textContent = "✦";
   document.getElementById("murojaahFeedbackProgress").hidden = false;
   document.getElementById("murojaahResultStats").hidden = true;
+  const details = document.getElementById("murojaahMistakeDetails");
+  if (details) { details.hidden = true; details.replaceChildren(); }
   murojaahFeedbackDone.hidden = true;
   murojaahFeedbackClose.hidden = false;
   murojaahAnalysisLayer.classList.add("active", "is-processing");
   murojaahAnalysisLayer.setAttribute("aria-hidden", "false");
 }
 
-function showMurojaahResult() {
+const TILAWA_ERROR_INFO = {
+  wrong_word: { group: "hafalan", title: "Kata tertukar", description: "Kata yang terdengar berbeda dari kata pada target bacaan." },
+  omitted_word: { group: "hafalan", title: "Kata terlewat", description: "Ada kata target yang tidak terbaca pada urutan bacaan." },
+  added_word: { group: "hafalan", title: "Kata tambahan", description: "Terdengar kata yang tidak termasuk dalam target bacaan." },
+  skipped_passage: { group: "hafalan", title: "Bagian terlewati", description: "Ada bagian target yang dilewati dalam urutan bacaan." },
+  short_vowel: { group: "pronunciation", title: "Harakat pendek", description: "Tilawa menandai kemungkinan perbedaan bunyi harakat pendek." },
+  missing_shadda: { group: "pronunciation", title: "Syaddah", description: "Tilawa menandai kemungkinan syaddah yang tidak terdengar sesuai target." },
+  madd_natural: { group: "pronunciation", title: "Panjang bacaan (madd)", description: "Tilawa menandai kemungkinan pemanjangan madd yang diperiksa model." },
+  tafkheem: { group: "pronunciation", title: "Tafkhim", description: "Tilawa menandai karakteristik bunyi tebal yang perlu diperhatikan." },
+  ghunna: { group: "pronunciation", title: "Ghunnah", description: "Tilawa menandai karakteristik dengung yang perlu diperhatikan." },
+  qalqalah: { group: "pronunciation", title: "Qalqalah", description: "Tilawa menandai karakteristik pantulan bunyi yang perlu diperhatikan." }
+};
+
+function getMistakeValue(mistake, keys) {
+  if (!mistake || typeof mistake !== "object") return "";
+  for (const key of keys) {
+    const value = mistake[key];
+    if (value !== undefined && value !== null && String(value).trim() !== "") {
+      if (typeof value === "object") return JSON.stringify(value);
+      return String(value);
+    }
+  }
+  return "";
+}
+
+function getTilawaErrorInfo(errorClass) {
+  if (TILAWA_ERROR_INFO[errorClass]) return TILAWA_ERROR_INFO[errorClass];
+  if (typeof errorClass === "string" && errorClass.startsWith("consonant_")) {
+    return {
+      group: "pronunciation",
+      title: "Perbedaan bunyi huruf",
+      description: "Tilawa menandai kemungkinan bunyi konsonan/huruf yang terdengar seperti bunyi lain."
+    };
+  }
+  return {
+    group: "other",
+    title: errorClass || "Catatan Tilawa",
+    description: "Kategori ini dikembalikan oleh mesin Tilawa; arti khususnya belum dipetakan oleh aplikasi."
+  };
+}
+
+function formatTilawaLocation(location) {
+  if (!location) return "Tidak tersedia";
+  if (typeof location === "string") return location;
+  if (typeof location !== "object") return String(location);
+  const surah = location.surah ?? location.surahNumber;
+  const ayah = location.ayah ?? location.ayahNumber;
+  const word = location.word ?? location.wordNumber;
+  if (surah != null && ayah != null) {
+    return `Surah ${surah}, ayat ${ayah}${word != null ? `, kata ${word}` : ""}`;
+  }
+  return JSON.stringify(location);
+}
+
+function appendTilawaCapabilitySummary(container) {
+  if (!tilawaCapabilities || typeof tilawaCapabilities !== "object") return;
+  const section = document.createElement("div");
+  section.className = "murojaah-capability-summary";
+  const title = document.createElement("strong");
+  title.textContent = "Cakupan pemeriksaan model";
+  section.appendChild(title);
+
+  const supported = Array.isArray(tilawaCapabilities.supported) ? tilawaCapabilities.supported : [];
+  const unsupported = Array.isArray(tilawaCapabilities.unsupported) ? tilawaCapabilities.unsupported : [];
+  const supportedText = document.createElement("p");
+  supportedText.textContent = supported.length
+    ? `Didukung: ${supported.map(code => getTilawaErrorInfo(code).title).join(", ")}.`
+    : "Daftar kategori yang didukung tidak diberikan oleh event capabilities.";
+  section.appendChild(supportedText);
+  if (unsupported.length) {
+    const unsupportedText = document.createElement("p");
+    unsupportedText.textContent = `Tidak didukung pada konfigurasi model ini: ${unsupported.map(code => getTilawaErrorInfo(code).title).join(", ")}.`;
+    section.appendChild(unsupportedText);
+  }
+  container.appendChild(section);
+}
+
+function renderMurojaahMistakeDetails() {
+  const container = document.getElementById("murojaahMistakeDetails");
+  if (!container) return;
+  container.replaceChildren();
+  container.hidden = false;
+
+  const heading = document.createElement("h3");
+  heading.textContent = "Rincian pemeriksaan Tilawa";
+  container.appendChild(heading);
+  appendTilawaCapabilitySummary(container);
+
+  const allMistakes = Array.isArray(tilawaMistakes) ? tilawaMistakes : [];
+  const confirmed = allMistakes.filter(item => !item?.state || item.state === "confirmed");
+  const intro = document.createElement("p");
+  intro.className = "murojaah-mistake-intro";
+  intro.textContent = "Daftar berikut berisi catatan final yang dikembalikan Tilawa. Catatan yang masih dicurigai, sudah dikoreksi, atau audionya tidak cukup jelas tidak ditampilkan sebagai kesalahan terkonfirmasi.";
+  container.appendChild(intro);
+
+  if (!confirmed.length) {
+    const empty = document.createElement("p");
+    empty.className = "murojaah-mistake-empty";
+    empty.textContent = "Tidak ada kesalahan terkonfirmasi yang dikembalikan Tilawa pada sesi ini. Ini bukan jaminan seluruh aspek tajwid, makhraj, atau panjang-pendek sudah benar.";
+    container.appendChild(empty);
+    return;
+  }
+
+  const groups = [
+    { id: "hafalan", title: "Ketepatan hafalan", subtitle: "Pemeriksaan kata dan urutan ayat." },
+    { id: "pronunciation", title: "Pengucapan dan tajwid", subtitle: "Pemeriksaan bunyi huruf dan karakteristik pengucapan yang didukung model." },
+    { id: "other", title: "Catatan lainnya", subtitle: "Kategori tambahan yang dikembalikan oleh mesin." }
+  ];
+
+  groups.forEach(group => {
+    const entries = confirmed.filter(mistake => {
+      const info = getTilawaErrorInfo(mistake?.errorClass || mistake?.type || mistake?.category);
+      return info.group === group.id;
+    });
+    if (!entries.length) return;
+
+    const groupSection = document.createElement("section");
+    groupSection.className = "murojaah-mistake-group";
+    const groupHeading = document.createElement("h4");
+    groupHeading.textContent = `${group.title} · ${entries.length}`;
+    groupSection.appendChild(groupHeading);
+    const groupIntro = document.createElement("p");
+    groupIntro.className = "murojaah-mistake-group-intro";
+    groupIntro.textContent = group.subtitle;
+    groupSection.appendChild(groupIntro);
+
+    const list = document.createElement("ol");
+    list.className = "murojaah-mistake-list";
+    entries.forEach((mistake, index) => {
+      const errorClass = mistake?.errorClass || mistake?.type || mistake?.category || "";
+      const info = getTilawaErrorInfo(errorClass);
+      const item = document.createElement("li");
+      const title = document.createElement("strong");
+      title.textContent = info.title;
+      item.appendChild(title);
+
+      const description = document.createElement("p");
+      description.className = "murojaah-mistake-description";
+      description.textContent = info.description;
+      item.appendChild(description);
+
+      const fields = [
+        ["Lokasi", formatTilawaLocation(mistake?.location)],
+        ["Fonem target", getMistakeValue(mistake, ["expected"])],
+        ["Fonem terdengar", getMistakeValue(mistake, ["observed"])],
+        ["Keyakinan model", typeof mistake?.confidence === "number" ? `${(mistake.confidence * 100).toFixed(1)}%` : getMistakeValue(mistake, ["confidence"])],
+        ["Pengulangan", getMistakeValue(mistake, ["occurrence"]) ]
+      ].filter(([, value]) => value !== "");
+
+      const dl = document.createElement("dl");
+      fields.forEach(([label, value]) => {
+        const row = document.createElement("div");
+        const dt = document.createElement("dt"); dt.textContent = label;
+        const dd = document.createElement("dd"); dd.textContent = value;
+        row.append(dt, dd); dl.appendChild(row);
+      });
+      if (fields.length) item.appendChild(dl);
+
+      const code = document.createElement("small");
+      code.className = "murojaah-mistake-code";
+      code.textContent = `Kode mesin: ${errorClass || "tidak tersedia"}`;
+      item.appendChild(code);
+      list.appendChild(item);
+    });
+    groupSection.appendChild(list);
+    container.appendChild(groupSection);
+  });
+}
+
+async function showMurojaahResult() {
   if (!murojaahAnalysisLayer || murojaahResultDismissed) return;
+  // Keep the loading state visible long enough to communicate that Tilawa is processing.
+  const elapsed = Date.now() - murojaahAnalysisStartedAt;
+  if (elapsed < 1100) {
+    await new Promise(resolve => setTimeout(resolve, 1100 - elapsed));
+  }
+  if (murojaahResultDismissed) return;
+
   const words = murojaahReadWords.size;
   const points = murojaahTotalPoints;
   const mistakes = tilawaMistakes.length;
   document.getElementById("murojaahFeedbackEyebrow").textContent = "SESI SELESAI";
-  document.getElementById("murojaahFeedbackTitle").textContent = "Alhamdulillah, latihan selesai";
-  document.getElementById("murojaahFeedbackText").textContent = "Terus jaga hafalanmu. Setiap pengulangan adalah kemajuan.";
+  document.getElementById("murojaahFeedbackTitle").textContent = "Hasil Murojaah";
+  document.getElementById("murojaahFeedbackText").textContent = "Berikut ringkasan kata yang dikenali dan catatan pemeriksaan yang dikembalikan Tilawa.";
   document.getElementById("murojaahFeedbackMark").textContent = "✓";
   document.getElementById("murojaahFeedbackProgress").hidden = true;
   const stats = document.getElementById("murojaahResultStats");
-  stats.innerHTML = `<div><strong>${words}</strong><span>Kata terbaca</span></div><div><strong>${mistakes}</strong><span>Catatan Tilawa</span></div><div><strong>${points}</strong><span>Total poin</span></div>`;
+  stats.replaceChildren();
+  [[words, "Kata terbaca"], [mistakes, "Catatan Tilawa"], [points, "Total poin"]].forEach(([value, label]) => {
+    const cell = document.createElement("div");
+    const strong = document.createElement("strong"); strong.textContent = String(value);
+    const span = document.createElement("span"); span.textContent = label;
+    cell.append(strong, span); stats.appendChild(cell);
+  });
   stats.hidden = false;
+  renderMurojaahMistakeDetails();
   murojaahFeedbackClose.hidden = false;
   murojaahFeedbackDone.hidden = false;
   murojaahAnalysisLayer.classList.remove("is-processing");
@@ -2299,6 +2487,7 @@ let tilawaSession = null;
 let tilawaMic = null;
 let tilawaUnsubscribe = null;
 let tilawaMistakes = [];
+let tilawaCapabilities = null;
 let tilawaCheckerEvents = [];
 let tilawaDebugEvents = [];
 let tilawaDebugPanel = null;
@@ -3256,6 +3445,7 @@ floatingMenuBtn.classList.add("loading");
   tilawaCheckerEvents = [];
   recitationSeconds = 0;
   tilawaMistakes = [];
+  tilawaCapabilities = null;
   tilawaAudioEvidence = [];
   tilawaEventTypeCounts = {};
   tilawaWordQueue = [];
@@ -3449,6 +3639,13 @@ console.log("[TILAWA TARGET MEMORIZATION]", {
     tilawaUnsubscribe = tilawaSession.subscribe(async (event) => {
       recordTilawaDebugEvent(event);
       const eventType = event?.type || "unknown";
+      if (eventType === "capabilities") {
+        tilawaCapabilities = event;
+        console.log("[TILAWA CAPABILITIES]", event);
+      }
+      if (eventType === "checker") {
+        tilawaCheckerEvents.push(event);
+      }
 
 tilawaEventTypeCounts[eventType] =
   (tilawaEventTypeCounts[eventType] || 0) + 1;
@@ -3961,7 +4158,7 @@ evidenceOutput.textContent = JSON.stringify({
 
 tilawaHighlightHandle = null;
 
-  showMurojaahResult();
+  await showMurojaahResult();
 }
 
 function toggleRecitationRecording() {

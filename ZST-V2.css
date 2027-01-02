@@ -6233,3 +6233,118 @@ html[data-theme="lailan"] .murojaah-result-stats > div,
 html[data-theme="lailan"] .murojaah-result-stats span,
 [data-theme="lailan"] .murojaah-feedback-card > p:not(.murojaah-feedback-eyebrow),
 [data-theme="lailan"] .murojaah-result-stats span { color: #b6c7ce !important; }
+
+
+/* =========================================================
+   ZST FOLLOW-UP: SELECTED SURAH LABEL + TILAWA DETAILS
+   ========================================================= */
+@media (max-width: 900px) {
+  #murojaahSurahPicker .murojaah-wheel-item.selected {
+    left: 61% !important;
+    width: max-content !important;
+    max-width: 38% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 4px 2px !important;
+    gap: 7px !important;
+    transform: translate(-8%, -50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+  #murojaahSurahPicker .murojaah-wheel-item.selected img {
+    width: clamp(42px, 11vw, 66px) !important;
+    height: 34px !important;
+    max-height: 34px !important;
+    flex: 0 0 auto !important;
+    translate: 0 0 !important;
+  }
+  #murojaahSurahPicker .murojaah-wheel-item.selected span {
+    display: block !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: clamp(13px, 3.6vw, 17px) !important;
+    line-height: 1.2 !important;
+    translate: 0 0 !important;
+  }
+}
+.murojaah-mistake-details {
+  width: 100%;
+  max-height: min(32vh, 250px);
+  overflow: auto;
+  margin: 12px 0 16px;
+  padding: 12px;
+  border: 1px solid rgba(53,170,157,.18);
+  border-radius: 14px;
+  background: #f4fbfa;
+  text-align: left;
+  box-sizing: border-box;
+}
+.murojaah-mistake-details h3 {
+  margin: 0 0 7px;
+  font-size: 13px;
+  color: #187f78;
+}
+.murojaah-mistake-intro,
+.murojaah-mistake-empty {
+  margin: 0 0 9px;
+  color: #60747a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.murojaah-mistake-list { margin: 0; padding-left: 20px; }
+.murojaah-mistake-list li {
+  margin: 8px 0;
+  padding: 9px;
+  border: 1px solid rgba(53,170,157,.14);
+  border-radius: 10px;
+  background: #fff;
+  color: #25434a;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.murojaah-mistake-list li > strong { display: block; margin-bottom: 5px; color: #187f78; }
+.murojaah-mistake-list dl { margin: 0; }
+.murojaah-mistake-list dl > div { display: grid; grid-template-columns: 82px minmax(0,1fr); gap: 6px; margin-top: 4px; }
+.murojaah-mistake-list dt { color: #718096; }
+.murojaah-mistake-list dd { margin: 0; color: #253b42; }
+.murojaah-mistake-list pre { margin: 0; white-space: pre-wrap; font-size: 10px; }
+html[data-theme="lailan"] .murojaah-mistake-details,
+[data-theme="lailan"] .murojaah-mistake-details { background: #20343d; border-color: rgba(91,202,190,.22); }
+html[data-theme="lailan"] .murojaah-mistake-details h3,
+[data-theme="lailan"] .murojaah-mistake-list li > strong,
+[data-theme="lailan"] .murojaah-mistake-list dd,
+[data-theme="lailan"] .murojaah-mistake-list li,
+[data-theme="lailan"] .murojaah-mistake-list pre { color: #e1f3f1; }
+html[data-theme="lailan"] .murojaah-mistake-list li,
+[data-theme="lailan"] .murojaah-mistake-list li { background: #263c48; }
+html[data-theme="lailan"] .murojaah-mistake-intro,
+html[data-theme="lailan"] .murojaah-mistake-empty,
+html[data-theme="lailan"] .murojaah-mistake-list dt { color: #afc4ca; }
+
+
+/* RINCIAN HASIL TILAWA — PEMISAHAN HAFALAN & PENGUCAPAN */
+.murojaah-capability-summary {
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(39, 160, 148, .18);
+  border-radius: 14px;
+  background: rgba(39, 160, 148, .07);
+}
+.murojaah-capability-summary > strong { display:block; margin-bottom:6px; color:var(--error-green, #168b82); }
+.murojaah-capability-summary p { margin:5px 0 0; font-size:12px; line-height:1.5; color:var(--error-muted, #718096); }
+.murojaah-mistake-group { margin-top:16px; }
+.murojaah-mistake-group h4 { margin:0 0 4px; font-size:14px; font-weight:800; color:var(--error-green, #168b82); }
+.murojaah-mistake-group-intro { margin:0 0 9px; color:var(--error-muted, #718096); font-size:12px; line-height:1.45; }
+.murojaah-mistake-description { margin:0 0 8px; color:var(--error-muted, #718096); font-size:12px; line-height:1.45; }
+.murojaah-mistake-code { display:inline-block; margin-top:9px; color:var(--error-muted, #718096); font-size:10px; opacity:.85; }
+.murojaah-mistake-list li { overflow-wrap:anywhere; }
+.murojaah-mistake-list dd { overflow-wrap:anywhere; }
+html[data-theme="lailan"] .murojaah-capability-summary,
+[data-theme="lailan"] .murojaah-capability-summary { background:rgba(91,202,190,.08); border-color:rgba(91,202,190,.2); }
+html[data-theme="lailan"] .murojaah-capability-summary p,
+[data-theme="lailan"] .murojaah-mistake-description,
+[data-theme="lailan"] .murojaah-mistake-code,
+[data-theme="lailan"] .murojaah-mistake-group-intro { color:#afc4ca; }
